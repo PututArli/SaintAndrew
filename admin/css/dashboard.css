@@ -4,22 +4,26 @@
    ============================================================= */
 
   :root {
-    --gold:       #B8860B;
-    --gold-lt:    #D4A017;
-    --gold-pale:  rgba(184,134,11,0.10);
-    --ink:        #111;
-    --ink-mid:    #444;
-    --ink-soft:   #888;
-    --bg:         #F5F3EF;
-    --bg-alt:     #EDEAE4;
+    --gold:       #855E08;
+    --gold-lt:    #C89B3C;
+    --gold-pale:  rgba(133,94,8,0.10);
+    --ink:        #181614;
+    --ink-mid:    #3F3A34;
+    --ink-soft:   #5E574F;
+    --bg:         #F6F3EC;
+    --bg-alt:     #ECE7DC;
     --surface:    #FFFFFF;
-    --border:     rgba(0,0,0,0.08);
-    --danger:     #DC2626;
+    --border:     rgba(24,22,20,0.09);
+    --danger:     #B91C1C;
     --danger-bg:  #FEF2F2;
-    --success:    #059669;
+    --success:    #047857;
     --success-bg: #ECFDF5;
     --sw: 256px;
   }
+
+  a[href], button:not(:disabled), select:not(:disabled), label[for] { cursor: pointer; }
+  :disabled { cursor: not-allowed; }
+  *:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 

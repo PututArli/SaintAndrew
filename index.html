@@ -4,280 +4,300 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Paroki Santo Andreas Rasul Margo Agung</title>
-<meta name="description" content="Website resmi Paroki Santo Andreas Rasul Margo Agung, Jati Agung, Lampung Selatan. Informasi jadwal misa, stasi, dan pelayanan pastoral.">
+<meta name="description" content="Website resmi Paroki Santo Andreas Rasul Margo Agung, Jati Agung, Lampung Selatan. Informasi jadwal misa, stasi, renungan harian, dan pelayanan pastoral.">
 <link rel="icon" href="assets/crossIcon.png" type="image/png">
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="css/style.css?v=1787122903">
+<link rel="stylesheet" href="css/style.css?v=20261127">
 </head>
 <body class="flex flex-col min-h-screen">
-<script src="js/page-loader.js?v=1787122903"></script>
+<script src="js/page-loader.js?v=20261127"></script>
 
 <modern-navbar active-page="index.html"></modern-navbar>
 
-<main class="flex-grow">
+<main id="main-content" class="flex-grow">
 
-  <!-- ═══════════════════════════════════════════
-       HERO SECTION
-  ═══════════════════════════════════════════ -->
   <section class="hero-section">
-    <!-- Background decorations -->
-    <div class="hero-bg-orb hero-bg-orb-1"></div>
-    <div class="hero-bg-orb hero-bg-orb-2"></div>
-    <div class="hero-bg-orb hero-bg-orb-3"></div>
-    <div class="hero-grid-pattern"></div>
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
-    <div class="max-w-7xl mx-auto px-6 py-20 w-full relative z-10">
-      <div class="max-w-2xl animate-fade-in">
-        <!-- Badge -->
-        <!-- Title -->
-        <h1 class="hero-title mb-6">
-          <span id="hero-line-1">Paroki</span><br>
-          <span id="hero-line-2">Santo Andreas</span><br>
-          <span id="hero-line-3">Rasul</span>
-        </h1>
+        <div class="lg:col-span-7">
+          <span class="hero-kicker" id="hero-badge">Keuskupan Tanjungkarang · Lampung Selatan</span>
+          <h1 class="hero-title mb-5">
+            <span id="hero-line-1">Paroki</span>
+            <span id="hero-line-2" class="hero-accent block">Santo Andreas Rasul</span>
+            <span id="hero-line-3" class="block">Margo Agung</span>
+          </h1>
+          <p class="hero-subtitle mb-8" id="hero-subtitle">
+            Gereja Katolik Paroki Santo Andreas Rasul Margo Agung hadir melayani umat dengan kasih, membangun persaudaraan sejati lintas lingkungan, dan menghidupi sabda Tuhan.
+          </p>
 
-        <!-- Subtitle -->
-        <p class="hero-subtitle mb-10">
-          <span id="hero-subtitle">Gereja Katolik Paroki Santo Andreas Rasul Margo Agung hadir untuk melayani umat dengan penuh kasih, membangun persaudaraan sejati, dan menghidupi sabda Tuhan.</span>
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a href="jadwal.html" class="btn-primary" id="hero-cta-primary">
+              <span id="hero-cta-primary-text">Lihat Jadwal Misa</span>
+            </a>
+            <a href="#stasi-section" class="btn-secondary" id="hero-cta-secondary">
+              <span id="hero-cta-secondary-text">Kenali 9 Stasi</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <figure class="hero-photo-frame">
+            <img
+              src="assets/img/stasi/marga-agung.jpg"
+              alt="Gedung Gereja Katolik Paroki Santo Andreas Rasul Margo Agung"
+              width="960"
+              height="720"
+              fetchpriority="high">
+            <figcaption class="hero-photo-caption">
+              <span>Gereja Paroki Margo Agung</span>
+              <span style="color:var(--gold-light);font-weight:600">Diresmikan 1964</span>
+            </figcaption>
+          </figure>
+        </div>
+
+      </div>
+
+      <div class="mt-10 lg:mt-14">
+        <div class="hero-stats-grid">
+          <div class="stat-item">
+            <span class="stat-number" id="home-stat-1-value">1961</span>
+            <span class="stat-label" id="home-stat-1-label">Awal Komunitas Umat</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="home-stat-2-value">2005</span>
+            <span class="stat-label" id="home-stat-2-label">Berdiri Sebagai Paroki</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="home-stat-3-value">9</span>
+            <span class="stat-label" id="home-stat-3-label">Gereja &amp; Stasi</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="home-stat-4-value">9</span>
+            <span class="stat-label" id="home-stat-4-label">Lingkungan Umat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-20 px-5 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-10 reveal">
+        <span class="section-kicker" id="home-announcement-badge">Warta &amp; Sabda</span>
+        <h2 class="section-title" id="home-announcement-title">Pengumuman &amp; <span>Renungan</span></h2>
+        <p class="text-sm mt-2 max-w-xl" style="color:var(--ink-soft)" id="home-announcement-subtitle">
+          Informasi kegiatan paroki dan permenungan sabda harian bagi umat.
         </p>
-
-        <!-- CTA Actions (Focused & Clean) -->
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="jadwal.html" class="btn-primary" id="hero-cta-primary">
-            <span id="hero-cta-primary-text">Jadwal Misa</span>
-            <span>→</span>
-          </a>
-          <a href="#stasi-section" class="btn-secondary" id="hero-cta-secondary">
-            <span id="hero-cta-secondary-text">Jelajahi 9 Stasi</span>
-            <span>↓</span>
-          </a>
-        </div>
       </div>
 
-      <!-- Stats bar -->
-      <div class="mt-12 md:mt-20 max-w-3xl animate-fade-in" style="animation-delay:0.1s">
-        <div class="glass-card-dark rounded-2xl overflow-hidden">
-          <div class="hero-stats-grid">
-            <div class="stat-item">
-              <span class="stat-number" id="home-stat-1-value">9</span>
-              <span class="stat-label" id="home-stat-1-label">Stasi</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+        <div class="lg:col-span-7 reveal">
+          <div class="card p-6 sm:p-8 h-full flex flex-col">
+            <div class="flex items-center justify-between gap-3 pb-4 mb-5" style="border-bottom:1px solid var(--border)">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold flex-shrink-0" style="background:var(--gold-muted);color:var(--gold);border:1px solid rgba(133,94,8,0.22)" aria-hidden="true">✝</div>
+                <h3 class="font-bold text-lg" style="color:var(--ink)" id="home-announcement-card-title">Pengumuman Paroki</h3>
+              </div>
+              <a href="kontak.html" class="text-xs font-semibold hover:underline" style="color:var(--gold)">Kirim Intensi Misa</a>
             </div>
-            <div class="stat-item">
-              <span class="stat-number" id="home-stat-2-value">217+</span>
-              <span class="stat-label" id="home-stat-2-label">Kepala Keluarga</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number" id="home-stat-3-value">2005</span>
-              <span class="stat-label" id="home-stat-3-label">Tahun Berdiri</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number" id="home-stat-4-value">60+</span>
-              <span class="stat-label" id="home-stat-4-label">Tahun Melayani</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bottom wave -->
-    <div class="absolute bottom-0 left-0 right-0">
-      <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:60px;width:100%;display:block;">
-        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#F5F3EF"/>
-      </svg>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════
-       PENGUMUMAN & RENUNGAN
-  ═══════════════════════════════════════════ -->
-  <section class="py-20 px-6">
-    <div class="max-w-7xl mx-auto">
-
-      <div class="text-center mb-14 reveal">
-        <h2 class="section-title mt-3" id="home-announcement-title">Pengumuman &amp; <span>Renungan</span></h2>
-        <p class="text-gray-500 text-sm mt-2 max-w-lg mx-auto" id="home-announcement-subtitle">Tetap terhubung dengan kegiatan dan pesan rohani paroki kita.</p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
-
-        <!-- Pengumuman (left, bigger) -->
-        <div class="lg:col-span-3 reveal reveal-left">
-          <div class="glass-card p-8 h-full">
-            <h3 class="font-bold text-lg mb-6 flex items-center gap-3" style="color:var(--ink)">
-              <span class="w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold" style="background:var(--gold-muted);color:var(--gold);border:1px solid rgba(184,134,11,0.25)">✝</span>
-              <span id="home-announcement-card-title">Pengumuman Paroki</span>
-            </h3>
-            <div id="pengumumanList" class="space-y-4">
-              <div class="text-center py-8" style="color:var(--ink-soft);font-size:0.85rem">
-                Memuat pengumuman…
+            <div id="pengumumanList" class="space-y-3.5 flex-grow">
+              <div class="py-8 text-center text-sm" style="color:var(--ink-soft)">
+                Memuat pengumuman paroki...
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Renungan Harian (right) -->
-        <div class="lg:col-span-2 reveal reveal-right" id="dailyDevotionContainer">
+        <div class="lg:col-span-5 reveal" id="dailyDevotionContainer">
           <div class="devotion-card h-full flex flex-col justify-between">
-            <div class="mb-4 flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold" style="background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);color:var(--gold)">✝</div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold" style="background:rgba(229,193,88,0.16);border:1px solid rgba(229,193,88,0.34);color:#E5C158" aria-hidden="true">✝</div>
               <div>
-                <div class="text-xs font-bold uppercase tracking-widest text-yellow-400/80" id="home-renungan-label">Renungan Harian</div>
-                <div class="font-bold text-white text-base mt-0.5">Memuat Sabda Hari Ini…</div>
+                <div class="text-xs font-bold uppercase tracking-widest" style="color:#E5C158" id="home-renungan-label">Renungan Harian</div>
+                <div class="font-bold text-white text-base mt-0.5">Memuat Sabda Hari Ini...</div>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-20 px-5 sm:px-6" style="background:var(--bg-alt)">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+        <div class="lg:col-span-5 reveal">
+          <span class="section-kicker" id="home-schedule-badge">Jadwal Mingguan</span>
+          <h2 class="section-title" id="home-schedule-title">Jadwal Misa <span>Gereja Paroki</span></h2>
+          <div class="section-divider"></div>
+          <p class="text-sm mt-4 leading-relaxed" style="color:var(--ink-soft)" id="home-schedule-subtitle">
+            Perayaan Ekaristi mingguan di Gereja Paroki Santo Andreas Rasul Margo Agung serta informasi Misa Jumat Pertama dan pelayanan stasi.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="jadwal.html" class="btn-primary" id="home-schedule-link">
+              <span id="home-schedule-link-text">Lihat Jadwal Lengkap</span>
+            </a>
+            <a href="profil.html" class="btn-secondary">Profil &amp; Pelindung</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-3.5 reveal" id="home-schedule-grid">
+          <div class="timetable-row schedule-skeleton" aria-hidden="true">
+            <div class="h-4 rounded w-28"></div>
+            <div class="h-6 rounded w-24"></div>
+          </div>
+          <div class="timetable-row schedule-skeleton" aria-hidden="true">
+            <div class="h-4 rounded w-36"></div>
+            <div class="h-6 rounded w-24"></div>
+          </div>
+        </div>
 
       </div>
     </div>
   </section>
 
-  <!-- ── Aesthetic Divider ── -->
-  <!-- ═══════════════════════════════════════════
-       QUICK ACCESS (Jadwal Singkat)
-  ═══════════════════════════════════════════ -->
-  <section class="py-16 px-6" style="background:var(--bg-alt)">
+  <section class="py-14 sm:py-20 px-5 sm:px-6">
     <div class="max-w-7xl mx-auto">
-
-      <div class="text-center mb-12 reveal">
-        <h2 class="section-title mt-3" id="home-schedule-title">Jadwal Misa <span>Gereja Paroki</span></h2>
-        </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8 reveal" id="home-schedule-grid">
-        <!-- Skeleton loading — diganti JS setelah data Supabase dimuat -->
-        <div class="info-card text-center schedule-skeleton" aria-hidden="true">
-          <div class="w-12 h-12 mx-auto mb-3 rounded-2xl" style="background:var(--bg-alt)"></div>
-          <div class="h-3 rounded mx-auto mb-2" style="width:60%;background:var(--bg-alt)"></div>
-          <div class="h-7 rounded mx-auto mb-2" style="width:45%;background:var(--bg-alt)"></div>
-          <div class="h-3 rounded mx-auto" style="width:70%;background:var(--bg-alt)"></div>
-        </div>
-        <div class="info-card text-center schedule-skeleton" aria-hidden="true">
-          <div class="w-12 h-12 mx-auto mb-3 rounded-2xl" style="background:var(--bg-alt)"></div>
-          <div class="h-3 rounded mx-auto mb-2" style="width:60%;background:var(--bg-alt)"></div>
-          <div class="h-7 rounded mx-auto mb-2" style="width:45%;background:var(--bg-alt)"></div>
-          <div class="h-3 rounded mx-auto" style="width:70%;background:var(--bg-alt)"></div>
-        </div>
-        <div class="info-card text-center schedule-skeleton" aria-hidden="true">
-          <div class="w-12 h-12 mx-auto mb-3 rounded-2xl" style="background:var(--bg-alt)"></div>
-          <div class="h-3 rounded mx-auto mb-2" style="width:60%;background:var(--bg-alt)"></div>
-          <div class="h-7 rounded mx-auto mb-2" style="width:45%;background:var(--bg-alt)"></div>
-          <div class="h-3 rounded mx-auto" style="width:70%;background:var(--bg-alt)"></div>
-        </div>
-      </div>
-
-      <div class="text-center reveal">
-        <a href="jadwal.html" class="btn-primary inline-flex" id="home-schedule-link">
-          <span id="home-schedule-link-text">Lihat Jadwal Lengkap</span>
-          <span>→</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Aesthetic Divider ── -->
-  <!-- ═══════════════════════════════════════════
-       GALERI
-  ═══════════════════════════════════════════ -->
-  <section class="py-20 px-6">
-    <div class="max-w-7xl mx-auto">
-
-      <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-10 reveal">
+      <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8 reveal">
         <div>
-          <h2 class="section-title mt-3" id="home-gallery-title">Galeri <span>Paroki</span></h2>
-          </div>
-        <a href="galeri.html" class="flex items-center gap-2 text-sm font-semibold hover:opacity-70 transition-opacity" style="color:var(--gold)">
-          <span id="home-gallery-link">Lihat Semua Foto</span> <span>→</span>
-        </a>
+          <span class="section-kicker" id="home-gallery-badge">Dokumentasi</span>
+          <h2 class="section-title" id="home-gallery-title">Galeri <span>Paroki</span></h2>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="homeGalleryPrev" class="w-11 h-11 rounded-full border flex items-center justify-center bg-white hover:bg-[#ECE7DC] transition-colors" style="border-color:var(--border-dark);color:var(--ink)" aria-label="Geser galeri ke kiri">
+            &#10094;
+          </button>
+          <button type="button" id="homeGalleryNext" class="w-11 h-11 rounded-full border flex items-center justify-center bg-white hover:bg-[#ECE7DC] transition-colors" style="border-color:var(--border-dark);color:var(--ink)" aria-label="Geser galeri ke kanan">
+            &#10095;
+          </button>
+          <a href="galeri.html" class="text-sm font-semibold hover:underline ml-2 py-2.5" style="color:var(--gold)">
+            <span id="home-gallery-link">Lihat Semua Foto</span>
+          </a>
+        </div>
       </div>
 
-      <!-- Horizontal scroll gallery -->
-      <div class="flex overflow-x-auto gap-4 pb-4 snap-x snap-mandatory -mx-2 px-2 reveal" id="gallery-container" style="-webkit-overflow-scrolling:touch;scrollbar-width:none;overflow-y:hidden;touch-action:pan-x pan-y">
-        <div class="text-sm text-gray-500 italic p-4">Memuat foto kegiatan...</div>
+      <div class="flex overflow-x-auto gap-4 pb-3 snap-x snap-mandatory reveal" id="gallery-container" style="scrollbar-width:none">
+        <div class="text-sm py-8" style="color:var(--ink-soft)">Memuat foto kegiatan paroki...</div>
       </div>
     </div>
   </section>
 
-  <!-- ── Aesthetic Divider ── -->
-  <!-- ═══════════════════════════════════════════
-       STASI HIGHLIGHT
-  ═══════════════════════════════════════════ -->
-  <section id="stasi-section" class="py-16 px-6" style="background:var(--bg-alt);scroll-margin-top:5rem">
+  <section id="stasi-section" class="py-14 sm:py-20 px-5 sm:px-6" style="background:var(--bg-alt);scroll-margin-top:5rem">
     <div class="max-w-7xl mx-auto">
-      <div class="text-center mb-12 reveal">
-        <h2 class="section-title mt-3" id="home-stasi-title">9 <span>Stasi</span> Paroki</h2>
-        <p class="text-gray-500 text-sm mt-3 max-w-md mx-auto" id="home-stasi-subtitle">Paroki Margo Agung menaungi 9 stasi dengan sejarah yang kaya di Lampung Selatan.</p>
-      </div>
-
-      <div class="flex overflow-x-auto gap-4 pb-4 snap-x snap-mandatory -mx-2 px-2 mb-8" style="-webkit-overflow-scrolling:touch;scrollbar-width:none;overflow-y:hidden;touch-action:pan-x pan-y" id="home-stasi-container">
-        <button type="button" onclick="openStasiModal('margo-agung')" class="card flex-none w-[160px] snap-center p-3.5 text-center hover:scale-105 transition-transform block no-underline reveal">
-          <div class="w-14 h-14 mx-auto mb-2.5 rounded-2xl overflow-hidden border border-black/5 shadow-sm bg-stone-100 flex items-center justify-center">
-            <img src="assets/img/stasi/marga-agung.jpg" alt="Margo Agung" class="w-full h-full object-cover">
-          </div>
-          <div class="font-bold text-sm" style="color:var(--ink)">Margo Agung</div>
-          <div class="text-[11px] font-medium mt-0.5" style="color:var(--gold)">S. Andreas Rasul</div>
-        </button>
-        <button type="button" onclick="openStasiModal('marga-lestari')" class="card flex-none w-[160px] snap-center p-3.5 text-center hover:scale-105 transition-transform block no-underline reveal">
-          <div class="w-14 h-14 mx-auto mb-2.5 rounded-2xl overflow-hidden border border-black/5 shadow-sm bg-stone-100 flex items-center justify-center">
-            <img src="assets/img/stasi/marga-lestari.jpg" alt="Marga Lestari" class="w-full h-full object-cover">
-          </div>
-          <div class="font-bold text-sm" style="color:var(--ink)">Marga Lestari</div>
-          <div class="text-[11px] font-medium mt-0.5" style="color:var(--gold)">Santa Maria</div>
-        </button>
-        <button type="button" onclick="openStasiModal('rejomulyo')" class="card flex-none w-[160px] snap-center p-3.5 text-center hover:scale-105 transition-transform block no-underline reveal">
-          <div class="w-14 h-14 mx-auto mb-2.5 rounded-2xl overflow-hidden border border-black/5 shadow-sm bg-stone-100 flex items-center justify-center">
-            <img src="assets/img/stasi/rejomulyo.jpg" alt="Rejomulyo" class="w-full h-full object-cover">
-          </div>
-          <div class="font-bold text-sm" style="color:var(--ink)">Rejomulyo</div>
-          <div class="text-[11px] font-medium mt-0.5" style="color:var(--gold)">Tritunggal Mahakudus</div>
-        </button>
-        <button type="button" onclick="openStasiModal('sindang-sari')" class="card flex-none w-[160px] snap-center p-3.5 text-center hover:scale-105 transition-transform block no-underline reveal">
-          <div class="w-14 h-14 mx-auto mb-2.5 rounded-2xl overflow-hidden border border-black/5 shadow-sm bg-stone-100 flex items-center justify-center">
-            <img src="assets/img/stasi/sindang-sari.jpg" alt="Sindangsari" class="w-full h-full object-cover">
-          </div>
-          <div class="font-bold text-sm" style="color:var(--ink)">Sindangsari</div>
-          <div class="text-[11px] font-medium mt-0.5" style="color:var(--gold)">S. Stefanus</div>
-        </button>
-        <button type="button" onclick="openStasiModal('jatimulyo')" class="card flex-none w-[160px] snap-center p-3.5 text-center hover:scale-105 transition-transform block no-underline reveal">
-          <div class="w-14 h-14 mx-auto mb-2.5 rounded-2xl overflow-hidden border border-black/5 shadow-sm bg-stone-100 flex items-center justify-center">
-            <img src="assets/img/stasi/jatimulyo.jpg" alt="Jatimulyo" class="w-full h-full object-cover">
-          </div>
-          <div class="font-bold text-sm" style="color:var(--ink)">Jatimulyo</div>
-          <div class="text-[11px] font-medium mt-0.5" style="color:var(--gold)">S. F. Xaverius</div>
-        </button>
-        <button type="button" onclick="openStasiModal('way-galih')" class="card flex-none w-[160px] snap-center p-3.5 text-center hover:scale-105 transition-transform block no-underline reveal">
-          <div class="w-14 h-14 mx-auto mb-2.5 rounded-2xl overflow-hidden border border-black/5 shadow-sm bg-stone-100 flex items-center justify-center">
-            <img src="assets/img/stasi/way-galih.jpg" alt="Way Galih" class="w-full h-full object-cover">
-          </div>
-          <div class="font-bold text-sm" style="color:var(--ink)">Way Galih</div>
-          <div class="text-[11px] font-medium mt-0.5" style="color:var(--gold)">S. Yoh. De Britto</div>
-        </button>
-        <button type="button" onclick="openStasiModal('sukadamai')" class="card flex-none w-[160px] snap-center p-3.5 text-center hover:scale-105 transition-transform block no-underline reveal">
-          <div class="w-14 h-14 mx-auto mb-2.5 rounded-2xl overflow-hidden border border-black/5 shadow-sm bg-stone-100 flex items-center justify-center">
-            <img src="assets/img/stasi/sukadamai.jpg" alt="Sukadamai" class="w-full h-full object-cover">
-          </div>
-          <div class="font-bold text-sm" style="color:var(--ink)">Sukadamai</div>
-          <div class="text-[11px] font-medium mt-0.5" style="color:var(--gold)">Santo Yusuf</div>
-        </button>
-        <button type="button" onclick="openStasiModal('pendowo')" class="card flex-none w-[160px] snap-center p-3.5 text-center hover:scale-105 transition-transform block no-underline reveal">
-          <div class="w-14 h-14 mx-auto mb-2.5 rounded-2xl overflow-hidden border border-black/5 shadow-sm bg-stone-100 flex items-center justify-center">
-            <img src="assets/img/stasi/pendowo.jpg" alt="Pendowo" class="w-full h-full object-cover">
-          </div>
-          <div class="font-bold text-sm" style="color:var(--ink)">Pendowo</div>
-          <div class="text-[11px] font-medium mt-0.5" style="color:var(--gold)">S. Aloysius</div>
-        </button>
-        <button type="button" onclick="openStasiModal('purwotani')" class="card flex-none w-[160px] snap-center p-3.5 text-center hover:scale-105 transition-transform block no-underline reveal">
-          <div class="w-14 h-14 mx-auto mb-2.5 rounded-2xl overflow-hidden border border-black/5 shadow-sm flex items-center justify-center text-xl" style="background:var(--gold-muted);color:var(--gold)">
-            ✝
-          </div>
-          <div class="font-bold text-sm" style="color:var(--ink)">Purwotani</div>
-          <div class="text-[11px] font-medium mt-0.5" style="color:var(--gold)">Santo Petrus</div>
-        </button>
-      </div>
-
-      <div class="text-center reveal">
-        <a href="stasi.html" class="btn-primary inline-flex" id="home-stasi-link">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="section-kicker" id="home-stasi-badge">Wilayah Pastoral</span>
+          <h2 class="section-title" id="home-stasi-title">9 <span>Stasi</span> Paroki</h2>
+          <p class="text-sm mt-2 max-w-xl" style="color:var(--ink-soft)" id="home-stasi-subtitle">
+            Paroki Margo Agung menaungi gereja paroki beserta delapan stasi dengan sejarah iman di Lampung Selatan.
+          </p>
+        </div>
+        <a href="stasi.html" class="btn-primary flex-shrink-0" id="home-stasi-link">
           <span id="home-stasi-link-text">Jelajahi Semua Stasi</span>
         </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 reveal" id="home-stasi-container">
+        <button type="button" data-stasi="margo-agung" class="stasi-card text-left w-full">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img src="assets/img/stasi/marga-agung.jpg" alt="Gereja Paroki Margo Agung" width="56" height="56" loading="lazy" class="w-14 h-14 rounded-xl object-cover flex-shrink-0 border border-black/10">
+            <div class="min-w-0">
+              <div class="font-bold text-sm truncate" style="color:var(--ink)">Margo Agung</div>
+              <div class="text-xs font-semibold truncate mt-0.5" style="color:var(--gold)">Santo Andreas Rasul · Paroki</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold flex-shrink-0" style="color:var(--ink-soft)">Detail</span>
+        </button>
+
+        <button type="button" data-stasi="marga-lestari" class="stasi-card text-left w-full">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img src="assets/img/stasi/marga-lestari.jpg" alt="Stasi Marga Lestari" width="56" height="56" loading="lazy" class="w-14 h-14 rounded-xl object-cover flex-shrink-0 border border-black/10">
+            <div class="min-w-0">
+              <div class="font-bold text-sm truncate" style="color:var(--ink)">Marga Lestari</div>
+              <div class="text-xs font-semibold truncate mt-0.5" style="color:var(--gold)">Santa Maria</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold flex-shrink-0" style="color:var(--ink-soft)">Detail</span>
+        </button>
+
+        <button type="button" data-stasi="rejomulyo" class="stasi-card text-left w-full">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img src="assets/img/stasi/rejomulyo.jpg" alt="Stasi Rejomulyo" width="56" height="56" loading="lazy" class="w-14 h-14 rounded-xl object-cover flex-shrink-0 border border-black/10">
+            <div class="min-w-0">
+              <div class="font-bold text-sm truncate" style="color:var(--ink)">Rejomulyo</div>
+              <div class="text-xs font-semibold truncate mt-0.5" style="color:var(--gold)">Tritunggal Mahakudus</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold flex-shrink-0" style="color:var(--ink-soft)">Detail</span>
+        </button>
+
+        <button type="button" data-stasi="sindang-sari" class="stasi-card text-left w-full">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img src="assets/img/stasi/sindang-sari.jpg" alt="Stasi Sindangsari" width="56" height="56" loading="lazy" class="w-14 h-14 rounded-xl object-cover flex-shrink-0 border border-black/10">
+            <div class="min-w-0">
+              <div class="font-bold text-sm truncate" style="color:var(--ink)">Sindangsari</div>
+              <div class="text-xs font-semibold truncate mt-0.5" style="color:var(--gold)">Santo Stefanus</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold flex-shrink-0" style="color:var(--ink-soft)">Detail</span>
+        </button>
+
+        <button type="button" data-stasi="jatimulyo" class="stasi-card text-left w-full">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img src="assets/img/stasi/jatimulyo.jpg" alt="Stasi Jatimulyo" width="56" height="56" loading="lazy" class="w-14 h-14 rounded-xl object-cover flex-shrink-0 border border-black/10">
+            <div class="min-w-0">
+              <div class="font-bold text-sm truncate" style="color:var(--ink)">Jatimulyo</div>
+              <div class="text-xs font-semibold truncate mt-0.5" style="color:var(--gold)">Santo Fransiskus Xaverius</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold flex-shrink-0" style="color:var(--ink-soft)">Detail</span>
+        </button>
+
+        <button type="button" data-stasi="way-galih" class="stasi-card text-left w-full">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img src="assets/img/stasi/way-galih.jpg" alt="Stasi Way Galih" width="56" height="56" loading="lazy" class="w-14 h-14 rounded-xl object-cover flex-shrink-0 border border-black/10">
+            <div class="min-w-0">
+              <div class="font-bold text-sm truncate" style="color:var(--ink)">Way Galih</div>
+              <div class="text-xs font-semibold truncate mt-0.5" style="color:var(--gold)">Santo Yohanes De Britto</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold flex-shrink-0" style="color:var(--ink-soft)">Detail</span>
+        </button>
+
+        <button type="button" data-stasi="sukadamai" class="stasi-card text-left w-full">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img src="assets/img/stasi/sukadamai.jpg" alt="Stasi Sukadamai" width="56" height="56" loading="lazy" class="w-14 h-14 rounded-xl object-cover flex-shrink-0 border border-black/10">
+            <div class="min-w-0">
+              <div class="font-bold text-sm truncate" style="color:var(--ink)">Sukadamai</div>
+              <div class="text-xs font-semibold truncate mt-0.5" style="color:var(--gold)">Santo Yusuf</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold flex-shrink-0" style="color:var(--ink-soft)">Detail</span>
+        </button>
+
+        <button type="button" data-stasi="pendowo" class="stasi-card text-left w-full">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img src="assets/img/stasi/pendowo.jpg" alt="Stasi Pendowo" width="56" height="56" loading="lazy" class="w-14 h-14 rounded-xl object-cover flex-shrink-0 border border-black/10">
+            <div class="min-w-0">
+              <div class="font-bold text-sm truncate" style="color:var(--ink)">Pendowo</div>
+              <div class="text-xs font-semibold truncate mt-0.5" style="color:var(--gold)">Santo Aloysius</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold flex-shrink-0" style="color:var(--ink-soft)">Detail</span>
+        </button>
+
+        <button type="button" data-stasi="purwotani" class="stasi-card text-left w-full">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center text-xl font-bold flex-shrink-0" style="background:var(--gold-muted);color:var(--gold);border:1px solid rgba(133,94,8,0.22)" aria-hidden="true">✝</div>
+            <div class="min-w-0">
+              <div class="font-bold text-sm truncate" style="color:var(--ink)">Purwotani</div>
+              <div class="text-xs font-semibold truncate mt-0.5" style="color:var(--gold)">Santo Petrus</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold flex-shrink-0" style="color:var(--ink-soft)">Detail</span>
+        </button>
       </div>
     </div>
   </section>
@@ -286,104 +306,120 @@
 
 <modern-footer></modern-footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-config.js?v=1787122903"></script>
-<script src="js/site-content.js?v=1787122903"></script>
-<script src="js/components/navbar.js?v=1787122903"></script>
-<script src="js/components/footer.js?v=1787122903"></script>
-<script src="js/components/ui-components.js?v=1787122903"></script>
-<script src="js/script.js?v=1787122903"></script>
-<script src="js/renungan.js?v=1787122903"></script>
+<script src="js/supabase-config.js?v=20261127"></script>
+<script src="js/site-content.js?v=20261127"></script>
+<script src="js/components/navbar.js?v=20261127"></script>
+<script src="js/components/footer.js?v=20261127"></script>
+<script src="js/components/ui-components.js?v=20261127"></script>
+<script src="js/script.js?v=20261127"></script>
+<script src="js/renungan.js?v=20261127"></script>
 <script>
-// Load all home data in parallel, then reveal page
-Promise.all([
+(function () {
+  const prevBtn = document.getElementById('homeGalleryPrev');
+  const nextBtn = document.getElementById('homeGalleryNext');
+  const galEl = document.getElementById('gallery-container');
+  if (prevBtn && nextBtn && galEl) {
+    prevBtn.addEventListener('click', () => galEl.scrollBy({ left: -320, behavior: 'smooth' }));
+    nextBtn.addEventListener('click', () => galEl.scrollBy({ left: 320, behavior: 'smooth' }));
+  }
 
-  // 1. Jadwal Misa
-  (async () => {
+  async function loadHomeSchedule() {
     const gridEl = document.getElementById('home-schedule-grid');
     if (!gridEl || typeof db === 'undefined') return;
     try {
       const { data, error } = await db.from('jadwal_misa').select('*').order('urutan').order('created_at');
       if (error) throw error;
-      if (!data || data.length === 0) return;
-      const isGerejaParoki = (s) => ['margo-agung','marga-agung'].includes((s||'').toLowerCase());
-      const rows = data.filter(r => isGerejaParoki(r.stasi)).slice(0, 3);
-      if (rows.length > 0) {
-        gridEl.innerHTML = rows.map(r => `
-          <div class="info-card text-center animate-fade-in">
-            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl flex items-center justify-center text-lg font-bold" style="background:var(--gold-muted);color:var(--gold)">&#x271D;</div>
-            <div class="text-xs font-bold uppercase tracking-widest mb-1" style="color:var(--gold)">${escapeHtml(r.hari)}</div>
-            <div class="text-2xl font-black" style="color:var(--ink)">${escapeHtml(r.waktu)}</div>
-            <div class="text-xs mt-1 font-medium" style="color:var(--stone)">${escapeHtml(r.keterangan || 'Misa Umat')}</div>
-          </div>`).join('');
+      const isGerejaParoki = (s) => ['margo-agung', 'marga-agung', 'misa-khusus'].includes((s || '').toLowerCase());
+      const rows = (data || []).filter(r => isGerejaParoki(r.stasi)).slice(0, 4);
+
+      if (!rows.length) {
+        gridEl.innerHTML = `<div class="card p-6 text-sm" style="color:var(--ink-soft)">Belum ada jadwal misa yang dipublikasikan.</div>`;
+        return;
       }
-    } catch(e) { 
+
+      gridEl.innerHTML = rows.map(r => `
+        <div class="timetable-row">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--gold)">${escapeHtml(r.stasi === 'misa-khusus' ? 'Misa Khusus' : 'Gereja Paroki')}</div>
+            <div class="font-bold text-base mt-0.5" style="color:var(--ink)">${escapeHtml(r.hari)}</div>
+            <div class="text-xs mt-0.5" style="color:var(--ink-soft)">${escapeHtml(r.keterangan || 'Misa Umat')}</div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span class="inline-block font-extrabold text-base px-3.5 py-1.5 rounded-lg" style="background:var(--bg-alt);color:var(--ink)">${escapeHtml(r.waktu)}</span>
+          </div>
+        </div>
+      `).join('');
+    } catch (e) {
       gridEl.innerHTML = `
-        <div class="info-card text-center" style="grid-column: 1/-1">
-          <div class="text-3xl mb-2 opacity-50">📡</div>
-          <div class="text-sm font-medium" style="color:var(--ink)">Gagal memuat jadwal</div>
-          <div class="text-xs mt-1" style="color:var(--ink-soft)">Silakan periksa koneksi internet Anda.</div>
+        <div class="card p-6 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--gold)" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <div>
+              <div class="text-sm font-bold" style="color:var(--ink)">Gagal memuat jadwal</div>
+              <div class="text-xs" style="color:var(--ink-soft)">Periksa koneksi internet Anda lalu muat ulang.</div>
+            </div>
+          </div>
+          <button type="button" onclick="location.reload()" class="btn-secondary text-xs">Muat Ulang</button>
         </div>`;
     }
-  })(),
+  }
 
-  // 2. Galeri
-  (async () => {
+  async function loadHomeGallery() {
     const el = document.getElementById('gallery-container');
     if (!el || typeof db === 'undefined') return;
     try {
-      const { data, error } = await db.from('galeri').select('*').order('tanggal', { ascending: false }).limit(6);
+      const { data, error } = await db.from('galeri').select('*').order('urutan').order('tanggal', { ascending: false }).limit(8);
       if (error) throw error;
-      if (!data || data.length === 0) { el.innerHTML = '<div class="text-sm text-gray-500 italic p-4">Belum ada foto kegiatan.</div>'; return; }
+      if (!data || data.length === 0) {
+        el.innerHTML = '<div class="text-sm py-8" style="color:var(--ink-soft)">Belum ada foto kegiatan paroki.</div>';
+        return;
+      }
       el.innerHTML = data.map(item => `
-        <div class="flex-none w-64 sm:w-72 md:w-80 snap-start animate-fade-in group cursor-pointer" onclick="openLightbox('${escapeHtml(item.foto_url)}')">
-          <div class="relative w-full aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm">
-            <img src="${escapeHtml(item.foto_url)}" alt="${escapeHtml(item.judul)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-90"></div>
-            <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-5 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-              <div class="text-xs font-semibold text-white/80 mb-1 tracking-wider uppercase">${escapeHtml(item.kategori || 'Kegiatan')}</div>
-              <h3 class="text-white font-bold text-sm sm:text-base leading-snug">${escapeHtml(item.judul)}</h3>
-            </div>
+        <div class="gallery-item flex-none w-72 sm:w-80 snap-start" tabindex="0" role="button" aria-label="Lihat foto: ${escapeHtml(item.judul)}">
+          <img src="${escapeHtml(item.foto_url)}" alt="${escapeHtml(item.judul)}" width="640" height="480" loading="lazy">
+          <div class="gallery-overlay">
+            <div class="gallery-sub uppercase tracking-wider mb-0.5">${escapeHtml(item.kategori || 'Kegiatan')}</div>
+            <div class="gallery-title">${escapeHtml(item.judul)}</div>
           </div>
-        </div>`).join('');
-    } catch(e) { 
-      console.error('gallery:', e); 
+        </div>
+      `).join('');
+    } catch (e) {
       el.innerHTML = `
-        <div class="w-full text-center py-8">
-          <div class="text-3xl mb-2 opacity-50">🖼️</div>
-          <div class="text-sm font-medium" style="color:var(--ink)">Gagal memuat galeri</div>
-          <div class="text-xs mt-1" style="color:var(--ink-soft)">Silakan periksa koneksi internet Anda.</div>
+        <div class="card p-6 w-full flex items-center justify-between gap-4">
+          <div class="text-sm" style="color:var(--ink-soft)">Gagal memuat foto galeri. Periksa koneksi Anda.</div>
+          <button type="button" onclick="location.reload()" class="btn-secondary text-xs">Muat Ulang</button>
         </div>`;
     }
-  })(),
+  }
 
-  // 3. Pengumuman
-  (async () => {
+  async function loadHomeAnnouncements() {
     const listEl = document.getElementById('pengumumanList');
     if (!listEl || typeof db === 'undefined') return;
     try {
       const { data, error } = await db.from('pengumuman').select('*').eq('aktif', true).order('tanggal', { ascending: false }).limit(5);
       if (error) throw error;
-      if (!data || data.length === 0) { listEl.innerHTML = '<div class="text-center py-8" style="color:var(--ink-soft);font-size:0.85rem">Belum ada pengumuman terbaru.</div>'; return; }
+      if (!data || data.length === 0) {
+        listEl.innerHTML = '<div class="py-8 text-center text-sm" style="color:var(--ink-soft)">Belum ada pengumuman terbaru saat ini.</div>';
+        return;
+      }
       listEl.innerHTML = data.map(p => {
         const tgl = new Date(p.tanggal).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-        return `<div class="announcement-card animate-fade-in">
-          <span class="announcement-date">${tgl}</span>
-          <h4 class="font-bold text-base mt-1" style="color:var(--ink)">${escapeHtml(p.judul)}</h4>
-          <p class="text-sm mt-1.5 leading-relaxed" style="color:var(--ink-soft)">${escapeHtml(p.isi)}</p>
-        </div>`;
+        return `
+          <article class="announcement-card">
+            <div class="announcement-date">${tgl}</div>
+            <h4 class="font-bold text-base mt-1" style="color:var(--ink)">${escapeHtml(p.judul)}</h4>
+            <p class="text-sm mt-1.5 leading-relaxed" style="color:var(--ink-soft)">${escapeHtml(p.isi)}</p>
+          </article>`;
       }).join('');
-    } catch(e) { 
-      listEl.innerHTML = `
-        <div class="text-center py-8">
-          <div class="text-3xl mb-2 opacity-50">📢</div>
-          <div class="text-sm font-medium" style="color:var(--ink)">Gagal memuat pengumuman</div>
-          <div class="text-xs mt-1" style="color:var(--ink-soft)">Silakan periksa koneksi internet Anda.</div>
-        </div>`;
+    } catch (e) {
+      listEl.innerHTML = '<div class="py-8 text-center text-sm" style="color:var(--ink-soft)">Gagal memuat pengumuman. Periksa koneksi internet Anda.</div>';
     }
-  })()
+  }
 
-]).finally(function() {
-  if (typeof window.hidePageLoader === 'function') window.hidePageLoader();
-});
+  Promise.all([loadHomeSchedule(), loadHomeGallery(), loadHomeAnnouncements()]).finally(() => {
+    if (typeof window.hidePageLoader === 'function') window.hidePageLoader();
+  });
+})();
 </script>
+</body>
+</html>

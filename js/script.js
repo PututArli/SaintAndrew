@@ -4,7 +4,7 @@ const stasiData = {
         patron: 'Santo Andreas Rasul',
         patronFeast: '30 November',
         patronRole: 'Rasul Pertama & Saudara Simon Petrus',
-        patronBio: 'Santo Andreas adalah seorang nelayan asal Betsaida dan saudara kandung Simon Petrus. Ia merupakan murid pertama yang mengikuti Yesus setelah mendengar kesaksian Yohanes Pembaptis. Andreas memiliki keteladanan dalam membawa sesama kepada Kristus—mengajak Petrus dan mempertemukan anak pembawa lima roti serta dua ikan kepada Yesus. Ia mewartakan Injil hingga Yunani dan wafat sebagai martir disalibkan pada kayu silang berbentuk huruf "X" (Salib Santo Andreas).',
+        patronBio: 'Santo Andreas adalah seorang nelayan asal Betsaida dan saudara kandung Simon Petrus. Ia merupakan murid pertama yang mengikuti Yesus setelah mendengar kesaksian Yohanes Pembaptis. Andreas memiliki keteladanan dalam membawa sesama kepada Kristus, yaitu mengajak Petrus dan mempertemukan anak pembawa lima roti serta dua ikan kepada Yesus. Ia mewartakan Injil hingga Yunani dan wafat sebagai martir disalibkan pada kayu silang berbentuk huruf "X" (Salib Santo Andreas).',
         address: 'Jl. Margo Agung, Marga Kaya, Kec. Jati Agung, Kab. Lampung Selatan, Lampung 35365',
         gmapsUrl: 'https://www.google.com/maps/search/?api=1&query=Gereja+Katolik+Santo+Andreas+Rasul+Marga+Agung+Lampung+Selatan',
         image: 'assets/img/stasi/marga-agung.jpg',
@@ -28,7 +28,7 @@ const stasiData = {
         patron: 'Santo Stefanus',
         patronFeast: '26 Desember',
         patronRole: 'Protomartir (Martir Pertama) & Diakon Gereja',
-        patronBio: 'Santo Stefanus adalah protomartir (martir pertama dalam sejarah Gereja) dan satu dari tujuh diakon pertama yang dipilih para rasul di Yerusalem. Dipenuhi karunia Roh Kudus, ia berkhotbah dengan hikmat yang luar biasa. Saat dirajam batu hingga wafat, ia meneladani Kristus dengan berseru mendoakan musuhnya: "Tuhan, janganlah tanggungkan dosa ini kepada mereka!"—teladan luhur pengampunan tanpa batas.',
+        patronBio: 'Santo Stefanus adalah protomartir (martir pertama dalam sejarah Gereja) dan satu dari tujuh diakon pertama yang dipilih para rasul di Yerusalem. Dipenuhi karunia Roh Kudus, ia berkhotbah dengan hikmat yang luar biasa. Saat dirajam batu hingga wafat, ia meneladani Kristus dengan berseru mendoakan musuhnya: "Tuhan, janganlah tanggungkan dosa ini kepada mereka!" sebagai teladan luhur pengampunan tanpa batas.',
         address: 'Dusun Umbul Kapuk, Desa Sindangsari, Kec. Tanjung Bintang, Kab. Lampung Selatan',
         gmapsUrl: 'https://www.google.com/maps/search/?api=1&query=Gereja+Katolik+Santo+Stefanus+Sindang+Sari+Tanjung+Bintang',
         image: 'assets/img/stasi/sindang-sari.jpg',
@@ -40,11 +40,11 @@ const stasiData = {
         patron: 'Tritunggal Mahakudus',
         patronFeast: 'Minggu I stl. Pentakosta (Mei/Juni)',
         patronRole: 'Misteri Sentral Iman Katolik (Bapa, Putra, & Roh Kudus)',
-        patronBio: 'Tritunggal Mahakudus adalah misteri iman sentral Gereja Katolik: Satu Allah dalam Tiga Pribadi Ilahi yang sehakikat—Allah Bapa Sang Pencipta, Allah Putra Sang Penebus, dan Allah Roh Kudus Sang Pengudus. Hari rayanya dirayakan pada hari Minggu pertama setelah Pentakosta (antara akhir Mei hingga Juni). Persekutuan kasih ini dihayati umat Stasi Rejomulyo dalam membangun kerukunan hidup bersama.',
+        patronBio: 'Tritunggal Mahakudus adalah misteri iman sentral Gereja Katolik: Satu Allah dalam Tiga Pribadi Ilahi yang sehakikat, yakni Allah Bapa Sang Pencipta, Allah Putra Sang Penebus, dan Allah Roh Kudus Sang Pengudus. Hari rayanya dirayakan pada hari Minggu pertama setelah Pentakosta (antara akhir Mei hingga Juni). Persekutuan kasih ini dihayati umat Stasi Rejomulyo dalam membangun kerukunan hidup bersama.',
         address: 'Desa Rejomulyo, Kec. Jati Agung, Kab. Lampung Selatan',
         gmapsUrl: 'https://www.google.com/maps/search/?api=1&query=Gereja+Katolik+Tritunggal+Mahakudus+Rejomulyo+Jati+Agung',
         image: 'assets/img/stasi/rejomulyo.jpg',
-        history: '<strong>Asal Usul Desa Rejomulyo (1949–1951)</strong><br>Berdirinya Desa Rejomulyo bermula dari pasangan perantauan dari Jawa Tengah, yaitu Bapak Risman (beragama Islam) dan Ibu Jeane Lavre/Rasmani (beragama Katolik). Awalnya tinggal di Perkebunan Rotterdem (kini PRPN VII Unit Trikora). Pada tahun 1949, akibat situasi perang, keluarga ini bersama 135 pekerja lainnya mengungsi ke hutan pedalaman yang kini dikenal sebagai Rejomulyo. Pada tanggal 8 Januari 1951, Desa Rejomulyo diresmikan oleh negara. Nama Rejomulyo berarti "Makmur". Saat ini desa ini terletak di ujung utara Kecamatan Jati Agung, berbatasan dengan Kecamatan Natar.<br><br><strong>Perkembangan Iman Katolik dan Awal Stasi (1966–1970)</strong><br>Tahun 1966 menjadi cikal bakal berkembangnya Gereja Katolik di Rejomulyo, diawali dengan satu Keluarga Katolik, yaitu keluarga Bapak Sutrisno. Umat bertumbuh pesat akibat dampak pemberontakan PKI. Umat beribadah di rumah Bapak Kepala Desa, didampingi oleh Pastor Vrankeen. Pelayanan Ekaristi awalnya hanya dua bulan sekali. Stasi ini memiliki tradisi unik: sembayangan ibu-ibu setiap Jumat sore dan sembayangan bersama setiap Rabu malam, keduanya masih lestari hingga saat ini.<br><br><strong>Toleransi dan Pembangunan Gereja (1970)</strong><br>Pada tahun 1970, gereja Katolik didirikan bersamaan dengan pembangunan masjid atas iuran bersama warga—sebuah simbol toleransi yang kuat. Kebersamaan ini juga tampak dalam acara gugur gunung (gotong royong) dan pesta HUT RI.<br><br><strong>Statistik Umat (per November 2024)</strong><br>Jumlah umat: 101 jiwa dari 36 Keluarga Katolik (64 jiwa dewasa, 27 jiwa remaja, 10 jiwa anak-anak).',
+        history: '<strong>Asal Usul Desa Rejomulyo (1949–1951)</strong><br>Berdirinya Desa Rejomulyo bermula dari pasangan perantauan dari Jawa Tengah, yaitu Bapak Risman (beragama Islam) dan Ibu Jeane Lavre/Rasmani (beragama Katolik). Awalnya tinggal di Perkebunan Rotterdem (kini PRPN VII Unit Trikora). Pada tahun 1949, akibat situasi perang, keluarga ini bersama 135 pekerja lainnya mengungsi ke hutan pedalaman yang kini dikenal sebagai Rejomulyo. Pada tanggal 8 Januari 1951, Desa Rejomulyo diresmikan oleh negara. Nama Rejomulyo berarti "Makmur". Saat ini desa ini terletak di ujung utara Kecamatan Jati Agung, berbatasan dengan Kecamatan Natar.<br><br><strong>Perkembangan Iman Katolik dan Awal Stasi (1966–1970)</strong><br>Tahun 1966 menjadi cikal bakal berkembangnya Gereja Katolik di Rejomulyo, diawali dengan satu Keluarga Katolik, yaitu keluarga Bapak Sutrisno. Umat bertumbuh pesat akibat dampak pemberontakan PKI. Umat beribadah di rumah Bapak Kepala Desa, didampingi oleh Pastor Vrankeen. Pelayanan Ekaristi awalnya hanya dua bulan sekali. Stasi ini memiliki tradisi unik: sembayangan ibu-ibu setiap Jumat sore dan sembayangan bersama setiap Rabu malam, keduanya masih lestari hingga saat ini.<br><br><strong>Toleransi dan Pembangunan Gereja (1970)</strong><br>Pada tahun 1970, gereja Katolik didirikan bersamaan dengan pembangunan masjid atas iuran bersama warga, sebuah simbol toleransi yang kuat. Kebersamaan ini juga tampak dalam acara gugur gunung (gotong royong) dan pesta HUT RI.<br><br><strong>Statistik Umat (per November 2024)</strong><br>Jumlah umat: 101 jiwa dari 36 Keluarga Katolik (64 jiwa dewasa, 27 jiwa remaja, 10 jiwa anak-anak).',
         chairmen: ['Sutrisno (1966–1980)', 'Sujiman (1981–2000)', 'Dewan Stasi (2001–Sekarang)']
     },
     'jatimulyo': {
@@ -80,7 +80,7 @@ const stasiData = {
         address: 'RT 006, Dusun II, Desa Sukadamai, Kec. Natar, Kab. Lampung Selatan',
         gmapsUrl: 'https://www.google.com/maps/search/?api=1&query=Gereja+Katolik+Santo+Yusuf+Sukadamai+Lampung+Selatan',
         image: 'assets/img/stasi/sukadamai.jpg',
-        history: '<strong>Asal Usul Umat dan Masa Sulit Perintisan (1960–1972)</strong><br>Komunitas Umat Katolik di Sukadamai tidak lepas dari berdirinya desa tersebut. Warga, termasuk umat Katolik, adalah pendatang dari Lampung Timur dan Lampung Selatan yang bergotong royong membuka lahan—mayoritas berasal dari Marga Jaya. Pada tahun 1960-an, sengketa lahan dengan pemerintah daerah menyebabkan warga harus berpindah ke Way Abung. Banyak umat Katolik merasa kehilangan arah dan tercerai-berai. Meskipun demikian, enam Keluarga Katolik (KK) bertahan di Sukadamai: keluarga Mbah Pantun, Mbah Parto, Mbah Kamso, Mbah Tembeng, Mbah Lasmo, dan Mbah Sukiman.<br><br><strong>Pembangunan Gereja dan Penolakan Sosial (1972)</strong><br>Pada tahun 1972, Romo Vranken membeli sebidang tanah di RT 006, Dusun II, Desa Sukadamai, dan bersama umat mendirikan gereja permanen berbahan batu bata merah—seluruh biayanya ditanggung Romo Vranken. Di tahun yang sama, umat menghadapi penolakan peribadatan dari masyarakat setempat hingga melibatkan aparat desa. Mereka harus bertahan dan melakukan pendekatan hingga tahun 1983, ketika mediasi dengan tokoh agama dan aparat desa berhasil membuahkan kebebasan beribadah. Pembangunan kedua berlangsung pada tahun 2015–2016 melalui gotong royong umat, dengan Romo Hendri dan Romo Roy yang berupaya mendapatkan donatur untuk menyelesaikan pembangunan.<br><br><strong>Dinamika Pelayanan Pastoral dan Perubahan Administrasi (1969–2016)</strong><br>Stasi ini pertama kali masuk karya pastoral Paroki St. Yohanes Rasul, Kedaton pada tahun 1969 (Romo Vranken). Karena jarak yang terlalu jauh, Uskup memindahkan karya pastoral: (1) <em>1985</em>—dipindah ke Paroki Hati Kudus Metro, dilayani Romo Jo, Romo Suroyo, dan Romo Suwar; (2) <em>2005</em>—Paroki Margo Agung berdiri; (3) <em>20 April 2016</em>—Stasi St. Yusuf Sukadamai resmi masuk karya pastoral Paroki Margo Agung (Romo Widarman). Sepanjang perpindahan ini, pelayanan Ekaristi hanya satu bulan sekali, menyebabkan umat mengalami kekeringan rohani yang mendalam.<br><br><strong>Perpecahan Internal dan Isu Multikultural</strong><br>Setelah intoleransi terselesaikan (1983), anggota baru dari suku Batak bergabung. Pada tahun 1987, umat bersuku Jawa mendukung anggota Batak menjadi ketua stasi. Namun perselisihan muncul: umat Batak menginginkan Misa dalam tiga bahasa (Indonesia, Jawa, Batak), sementara umat Jawa hanya menginginkan satu bahasa. Akibatnya, umat bersuku Batak terpaksa berpindah dari Gereja St. Yusuf Sukadamai.<br><br><strong>Penamaan Gereja dan Data Umat</strong><br>Pada tahun 1995 disepakati nama pelindung Santo Yusuf—terinspirasi dari kebijaksanaan Santo Yusuf melindungi keluarganya, sebagai cerminan ketahanan umat menghadapi penolakan. Dari enam keluarga sesepuh di tahun 1960-an, hingga Desember 2025, jumlah umat hanya bertambah menjadi <strong>23 Kepala Keluarga</strong>.',
+        history: '<strong>Asal Usul Umat dan Masa Sulit Perintisan (1960–1972)</strong><br>Komunitas Umat Katolik di Sukadamai tidak lepas dari berdirinya desa tersebut. Warga, termasuk umat Katolik, adalah pendatang dari Lampung Timur dan Lampung Selatan yang bergotong royong membuka lahan, mayoritas berasal dari Marga Jaya. Pada tahun 1960-an, sengketa lahan dengan pemerintah daerah menyebabkan warga harus berpindah ke Way Abung. Banyak umat Katolik merasa kehilangan arah dan tercerai-berai. Meskipun demikian, enam Keluarga Katolik (KK) bertahan di Sukadamai: keluarga Mbah Pantun, Mbah Parto, Mbah Kamso, Mbah Tembeng, Mbah Lasmo, dan Mbah Sukiman.<br><br><strong>Pembangunan Gereja dan Penolakan Sosial (1972)</strong><br>Pada tahun 1972, Romo Vranken membeli sebidang tanah di RT 006, Dusun II, Desa Sukadamai, dan bersama umat mendirikan gereja permanen berbahan batu bata merah yang seluruh biayanya ditanggung Romo Vranken. Di tahun yang sama, umat menghadapi penolakan peribadatan dari masyarakat setempat hingga melibatkan aparat desa. Mereka harus bertahan dan melakukan pendekatan hingga tahun 1983, ketika mediasi dengan tokoh agama dan aparat desa berhasil membuahkan kebebasan beribadah. Pembangunan kedua berlangsung pada tahun 2015–2016 melalui gotong royong umat, dengan Romo Hendri dan Romo Roy yang berupaya mendapatkan donatur untuk menyelesaikan pembangunan.<br><br><strong>Dinamika Pelayanan Pastoral dan Perubahan Administrasi (1969–2016)</strong><br>Stasi ini pertama kali masuk karya pastoral Paroki St. Yohanes Rasul, Kedaton pada tahun 1969 (Romo Vranken). Karena jarak yang terlalu jauh, Uskup memindahkan karya pastoral: (1) <em>1985</em>, dipindah ke Paroki Hati Kudus Metro, dilayani Romo Jo, Romo Suroyo, dan Romo Suwar; (2) <em>2005</em>, Paroki Margo Agung berdiri; (3) <em>20 April 2016</em>, Stasi St. Yusuf Sukadamai resmi masuk karya pastoral Paroki Margo Agung (Romo Widarman). Sepanjang perpindahan ini, pelayanan Ekaristi hanya satu bulan sekali, menyebabkan umat mengalami kekeringan rohani yang mendalam.<br><br><strong>Perpecahan Internal dan Isu Multikultural</strong><br>Setelah intoleransi terselesaikan (1983), anggota baru dari suku Batak bergabung. Pada tahun 1987, umat bersuku Jawa mendukung anggota Batak menjadi ketua stasi. Namun perselisihan muncul: umat Batak menginginkan Misa dalam tiga bahasa (Indonesia, Jawa, Batak), sementara umat Jawa hanya menginginkan satu bahasa. Akibatnya, umat bersuku Batak terpaksa berpindah dari Gereja St. Yusuf Sukadamai.<br><br><strong>Penamaan Gereja dan Data Umat</strong><br>Pada tahun 1995 disepakati nama pelindung Santo Yusuf, terinspirasi dari kebijaksanaan Santo Yusuf melindungi keluarganya, sebagai cerminan ketahanan umat menghadapi penolakan. Dari enam keluarga sesepuh di tahun 1960-an, hingga Desember 2025, jumlah umat hanya bertambah menjadi <strong>23 Kepala Keluarga</strong>.',
         chairmen: ['Ketua dari Suku Batak (1987–Tdk Diketahui)', 'Dewan Stasi (Setelah 1987)']
     },
     'pendowo': {
@@ -92,7 +92,7 @@ const stasiData = {
         address: 'Desa Pancasila (Pendowo), Kec. Natar, Kab. Lampung Selatan',
         gmapsUrl: 'https://maps.app.goo.gl/mhdeNQXPXwW8WJtJ6',
         image: 'assets/img/stasi/pendowo.jpg',
-        history: '<strong>Awal Pembukaan Lahan dan Pembentukan Komunitas Umat (1969–1971)</strong><br>Desa Pancasila mulai dibuka sekitar tahun 1969. Pada masa pembukaan hutan, orang-orang berdatangan tanpa memandang latar belakang agama. Kegiatan keagamaan (ulangan/pengajaran) Katolik mulai dilakukan dengan pendampingan Pak Sutrisno (dari Rejomulyo), Simas (dari Metro), dan Jaiman (dari Natar). Umat Katolik asli desa hanya terdiri dari dua KK: keluarga Petrus Samulyo dan Yusuf Sulam—berasal dari Metro, Bedeng 20 Purwodadi, bukan dari program Transmigrasi. Karena sekitar 30 KK tertarik mengikuti pelajaran agama, pada tahun 1971 terjadi baptisan massal, termasuk orang tua narasumber.<br><br><strong>Dinamika Umat dan Status Awal Stasi (1971–1998)</strong><br>Beberapa tahun setelah baptisan massal, banyak dari 30 KK tersebut berpindah tempat. Sekitar tahun 1978–1979, hanya tersisa 15 KK—dan keturunan merekalah yang bertahan hingga saat ini. Jumlah umat kini stagnan, hanya bertambah dari keturunan. Berdasarkan data Biduk 2024, stasi ini memiliki <strong>13 Kepala Keluarga</strong>. Pada masa awal, komunitas ini belum berstatus stasi, melainkan masih berupa kring/lingkungan (ketua: Yakobus Natal). Sejak 1971, lingkungan ini menginduk langsung ke Katedral Kristus Raja (Romo Van Kamp, Romo Stan, Romo Laton, Romo Dwijo), lalu menjadi bagian dari Paroki St. Yohanes Rasul, Kedaton sekitar 1979–1980. Nama Stasi Santo Aloysius, Pendowo mulai dikenal sekitar tahun 1982.<br><br><strong>Sejarah Pembangunan dan Perpindahan Lokasi Gereja</strong><br>Sejak awal (1971), kapel telah dibangun dengan papan. Tanah gereja merupakan jatah pembagian bukaan lahan karena ketua RT/RW kala itu beragama Katolik. Lokasi gereja sempat berpindah akibat permintaan “tukar guling” dari Pak Sumo (warga non-Katolik), dan lahan gereja kini seluas kurang lebih setengah hektar berkat pembelian tambahan oleh Keuskupan dan yayasan pada masa Romo Hendri. Renovasi pertama (1991): kapel papan direhab dengan batu bata, dipimpin Romo Paul dan Romo Totok dari Paroki Kedaton. Administrasi berpindah ke Paroki Margo Agung sekitar 1998. Renovasi kedua/pembangunan total (2013–2014): kusen keropos mendorong rehabilitasi total. Pada <strong>tahun 2014, Gereja St. Aloysius, Stasi Pendowo diberkati oleh Mgr. Yohanes Harun Yuwono</strong>—momen bersejarah karena sejak awal gereja belum pernah diberkati secara resmi. Pemberkatan dihadiri umat dari hampir seluruh stasi di Paroki Margo Agung.',
+        history: '<strong>Awal Pembukaan Lahan dan Pembentukan Komunitas Umat (1969–1971)</strong><br>Desa Pancasila mulai dibuka sekitar tahun 1969. Pada masa pembukaan hutan, orang-orang berdatangan tanpa memandang latar belakang agama. Kegiatan keagamaan (ulangan/pengajaran) Katolik mulai dilakukan dengan pendampingan Pak Sutrisno (dari Rejomulyo), Simas (dari Metro), dan Jaiman (dari Natar). Umat Katolik asli desa hanya terdiri dari dua KK: keluarga Petrus Samulyo dan Yusuf Sulam, yang berasal dari Metro, Bedeng 20 Purwodadi, bukan dari program Transmigrasi. Karena sekitar 30 KK tertarik mengikuti pelajaran agama, pada tahun 1971 terjadi baptisan massal, termasuk orang tua narasumber.<br><br><strong>Dinamika Umat dan Status Awal Stasi (1971–1998)</strong><br>Beberapa tahun setelah baptisan massal, banyak dari 30 KK tersebut berpindah tempat. Sekitar tahun 1978–1979, hanya tersisa 15 KK, dan keturunan merekalah yang bertahan hingga saat ini. Jumlah umat kini stagnan, hanya bertambah dari keturunan. Berdasarkan data Biduk 2024, stasi ini memiliki <strong>13 Kepala Keluarga</strong>. Pada masa awal, komunitas ini belum berstatus stasi, melainkan masih berupa kring/lingkungan (ketua: Yakobus Natal). Sejak 1971, lingkungan ini menginduk langsung ke Katedral Kristus Raja (Romo Van Kamp, Romo Stan, Romo Laton, Romo Dwijo), lalu menjadi bagian dari Paroki St. Yohanes Rasul, Kedaton sekitar 1979–1980. Nama Stasi Santo Aloysius, Pendowo mulai dikenal sekitar tahun 1982.<br><br><strong>Sejarah Pembangunan dan Perpindahan Lokasi Gereja</strong><br>Sejak awal (1971), kapel telah dibangun dengan papan. Tanah gereja merupakan jatah pembagian bukaan lahan karena ketua RT/RW kala itu beragama Katolik. Lokasi gereja sempat berpindah akibat permintaan "tukar guling" dari Pak Sumo (warga non-Katolik), dan lahan gereja kini seluas kurang lebih setengah hektar berkat pembelian tambahan oleh Keuskupan dan yayasan pada masa Romo Hendri. Renovasi pertama (1991): kapel papan direhab dengan batu bata, dipimpin Romo Paul dan Romo Totok dari Paroki Kedaton. Administrasi berpindah ke Paroki Margo Agung sekitar 1998. Renovasi kedua/pembangunan total (2013–2014): kusen keropos mendorong rehabilitasi total. Pada <strong>tahun 2014, Gereja St. Aloysius, Stasi Pendowo diberkati oleh Mgr. Yohanes Harun Yuwono</strong>, momen bersejarah karena sejak awal gereja belum pernah diberkati secara resmi. Pemberkatan dihadiri umat dari hampir seluruh stasi di Paroki Margo Agung.',
         chairmen: ['Yakobus Natal (Ketua Kring, Awal)', 'Yuventius Prawoto (1982–...)', 'Pardi', 'Yuventius Prawoto (periode ke-2)', 'Martinus Satimin (1990–...)', 'Yohanes Robert Rebin', 'Markus Ponidi', 'Pardi (periode ke-2)', 'Yohanes Sukiran', 'Albertus Yanto (...–2025)', 'Markus Ruswantoro (2025–Sekarang)']
     },
     'purwotani': {
@@ -104,7 +104,7 @@ const stasiData = {
         address: 'Desa Purwotani, Kec. Jati Agung, Kab. Lampung Selatan',
         gmapsUrl: 'https://www.google.com/maps/search/?api=1&query=Gereja+Katolik+Purwotani+Jati+Agung+Lampung+Selatan',
         image: '',
-        history: '<strong>Awal Pembentukan Komunitas dan Perjuangan Toleransi (1984–1990-an)</strong><br>Desa Purwotani terbentuk sekitar tahun 1984. Sebagian besar penduduk, termasuk umat Katolik, adalah pendatang dalam proyek transmigrasi lokal karena bekerja di PT. Midsugoro (Jepang). Umat Katolik perdana berjumpa dan mulai beribadat tahun 1990-an, terdiri dari 8 Keluarga Katolik: Pak Surajan, Pak Albertus Kasimin, Pak Margono, Pak Karinus, Pak Bernardus, Mbah Kasimah, Mbah Petrus Murbadi, dan Mbah Yohanes Saleh. Awalnya merupakan lingkungan di Gereja St. Aloysius Bergen (Paroki Katedral). Pada awal 1990-an, Romo Peco dan katekis Pak Puspayuwono mulai memberikan pelayanan. Umat harus berjuang memperoleh izin dari Kepala Desa dan mendapat pengawasan ibadat karena kecurigaan, tetapi secara perlahan terjalin toleransi yang kuat hingga saat ini tanpa adanya benturan agama.<br><br><strong>Lahan Gereja dan Perpindahan Status Administratif (1992–2022)</strong><br>Sekitar tahun 1992, Romo Peco membeli tanah 3/4 hektar untuk gereja lalu ditukar guling oleh Pak Surajan dengan pekarangan 3 rante di tengah kampung. SKT lahan tersebut sekarang disimpan di Paroki Margo Agung atas nama Supriyanto. Menariknya, hingga saat ini umat belum memiliki bangunan gereja permanen; semua ibadat dan Misa diadakan bergiliran di rumah umat—yang juga berfungsi sebagai kunjungan pastoral langsung. Pada 2022, lingkungan tersebut pindah ke Paroki Margo Agung dan baru resmi ditetapkan sebagai <strong>Stasi Santo Petrus Purwotani</strong> oleh Romo Philipus Suroyo.<br><br><strong>Semangat Beribadat dan Data Umat Terkini</strong><br>Sebelumnya Misa hanya diterima pada Minggu ke-5 dan kini umat sering bergabung ke Stasi Marga Lestari di Hari Minggu. Semangat umat sangat tinggi, terbukti dengan partisipasi utuh saat ada ibadah lokal di stasi. Saat ini, jumlah umat Stasi Purwotani tercatat ada <strong>7 Kepala Keluarga (25 jiwa)</strong>.',
+        history: '<strong>Awal Pembentukan Komunitas dan Perjuangan Toleransi (1984–1990-an)</strong><br>Desa Purwotani terbentuk sekitar tahun 1984. Sebagian besar penduduk, termasuk umat Katolik, adalah pendatang dalam proyek transmigrasi lokal karena bekerja di PT. Midsugoro (Jepang). Umat Katolik perdana berjumpa dan mulai beribadat tahun 1990-an, terdiri dari 8 Keluarga Katolik: Pak Surajan, Pak Albertus Kasimin, Pak Margono, Pak Karinus, Pak Bernardus, Mbah Kasimah, Mbah Petrus Murbadi, dan Mbah Yohanes Saleh. Awalnya merupakan lingkungan di Gereja St. Aloysius Bergen (Paroki Katedral). Pada awal 1990-an, Romo Peco dan katekis Pak Puspayuwono mulai memberikan pelayanan. Umat harus berjuang memperoleh izin dari Kepala Desa dan mendapat pengawasan ibadat karena kecurigaan, tetapi secara perlahan terjalin toleransi yang kuat hingga saat ini tanpa adanya benturan agama.<br><br><strong>Lahan Gereja dan Perpindahan Status Administratif (1992–2022)</strong><br>Sekitar tahun 1992, Romo Peco membeli tanah 3/4 hektar untuk gereja lalu ditukar guling oleh Pak Surajan dengan pekarangan 3 rante di tengah kampung. SKT lahan tersebut sekarang disimpan di Paroki Margo Agung atas nama Supriyanto. Menariknya, hingga saat ini umat belum memiliki bangunan gereja permanen; semua ibadat dan Misa diadakan bergiliran di rumah umat, yang juga berfungsi sebagai kunjungan pastoral langsung. Pada 2022, lingkungan tersebut pindah ke Paroki Margo Agung dan baru resmi ditetapkan sebagai <strong>Stasi Santo Petrus Purwotani</strong> oleh Romo Philipus Suroyo.<br><br><strong>Semangat Beribadat dan Data Umat Terkini</strong><br>Sebelumnya Misa hanya diterima pada Minggu ke-5 dan kini umat sering bergabung ke Stasi Marga Lestari di Hari Minggu. Semangat umat sangat tinggi, terbukti dengan partisipasi utuh saat ada ibadah lokal di stasi. Saat ini, jumlah umat Stasi Purwotani tercatat ada <strong>7 Kepala Keluarga (25 jiwa)</strong>.',
         chairmen: ['Surajan (Ketua Lingkungan, 1990–?)', 'Sempat ada kekosongan ketua', 'Albertus Kasimin (Ketua Lingkungan, ?–2021)', 'Benediktus Daman (Ketua Stasi, 2022–Sekarang)']
     }
 };
@@ -211,11 +211,11 @@ function ensureStasiModalInDOM() {
             'opacity:0', 'transition:opacity 0.3s ease'
         ].join(';');
         modal.innerHTML = `
-            <div id="stasiModalCard" style="
+            <div id="stasiModalCard" role="dialog" aria-modal="true" aria-labelledby="stasiModalHeading" style="
                 background:var(--surface);
                 border-radius:1.25rem;
                 border:1px solid var(--border);
-                box-shadow:0 32px 80px rgba(0,0,0,0.5);
+                box-shadow:0 32px 80px rgba(0,0,0,0.45);
                 width:100%;
                 max-width:860px;
                 max-height:100%;
@@ -224,17 +224,16 @@ function ensureStasiModalInDOM() {
                 overflow:hidden;
                 position:relative;
                 opacity:0;
-                transform:scale(0.94) translateY(16px);
-                transition:opacity 0.3s ease, transform 0.3s cubic-bezier(0.16,1,0.3,1);
-                will-change:opacity,transform;
+                transform:scale(0.96) translateY(12px);
+                transition:opacity 0.25s ease, transform 0.28s cubic-bezier(0.22,1,0.36,1);
             ">
-                <button id="stasiModalClose" aria-label="Tutup" style="
+                <button type="button" id="stasiModalClose" aria-label="Tutup detail stasi" style="
                     position:absolute;top:1rem;right:1rem;z-index:10;
-                    width:2.5rem;height:2.5rem;border-radius:50%;
-                    background:var(--bg-alt);color:var(--ink-soft);
+                    width:44px;height:44px;border-radius:50%;
+                    background:var(--bg-alt);color:var(--ink);
                     border:1px solid var(--border);cursor:pointer;
                     display:flex;align-items:center;justify-content:center;
-                    font-size:1.1rem;font-weight:700;
+                    font-size:1.05rem;font-weight:700;
                     transition:background 0.2s,color 0.2s;
                 ">&#x2715;</button>
                 <div id="modalContent" style="
@@ -363,38 +362,36 @@ async function openStasiModal(id) {
     }
 
     content.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pr-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pr-12">
             <div>
-                <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2" style="background:var(--gold-muted);color:var(--gold)">
-                    <span>✝</span> Pelindung: ${data.patron}
+                <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-md mb-2" style="background:var(--gold-muted);color:var(--gold)">
+                    <span aria-hidden="true">✝</span> Pelindung: ${data.patron}
                 </div>
-                <h2 class="text-2xl md:text-3xl font-bold leading-tight" style="color:var(--ink)">${data.title}</h2>
+                <h2 id="stasiModalHeading" class="text-2xl md:text-3xl font-bold leading-tight font-serif" style="color:var(--ink)">${data.title}</h2>
             </div>
             ${data.gmapsUrl ? `
-                <a href="${data.gmapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 text-xs py-2 px-4 shadow-sm">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Buka Google Maps
+                <a href="${data.gmapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs">
+                    Buka Google Maps ↗
                 </a>
             ` : ''}
         </div>
 
         ${imageHtml}
 
-        <!-- Patron Box -->
-        <div class="p-5 md:p-6 rounded-2xl mb-6" style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25)">
+        <div class="p-5 md:p-6 rounded-2xl mb-6" style="background:var(--surface-alt);border:1px solid rgba(133,94,8,0.22)">
             <div class="flex flex-wrap items-center justify-between gap-2.5 mb-2.5">
                 <div class="text-sm md:text-base font-bold flex items-center gap-1.5" style="color:var(--gold)">
-                    <span>✝</span> Mengenal Pelindung: ${data.patron}
+                    <span aria-hidden="true">✝</span> Mengenal Pelindung: ${data.patron}
                 </div>
-                ${data.patronFeast ? `<span class="inline-flex items-center text-[11px] md:text-xs px-3 py-1 rounded-full font-bold whitespace-nowrap flex-shrink-0 tracking-wide" style="background:var(--gold-muted);color:var(--gold);border:1px solid rgba(201,168,76,0.25)">Pesta: ${data.patronFeast}</span>` : ''}
+                ${data.patronFeast ? `<span class="inline-flex items-center text-xs px-3 py-1 rounded-md font-bold whitespace-nowrap flex-shrink-0" style="background:var(--gold-muted);color:var(--gold);border:1px solid rgba(133,94,8,0.22)">Pesta: ${data.patronFeast}</span>` : ''}
             </div>
             <div class="text-xs font-semibold mb-2" style="color:var(--ink)">${data.patronRole || ''}</div>
-            <p class="text-xs md:text-sm leading-relaxed text-gray-600" style="text-align:justify">${data.patronBio || ''}</p>
+            <p class="text-sm leading-relaxed" style="color:var(--ink-soft)">${data.patronBio || ''}</p>
         </div>
 
-        <!-- Address Bar -->
         ${data.address ? `
-            <div class="flex items-start gap-2.5 text-xs text-gray-600 mb-6 p-3.5 rounded-xl" style="background:var(--bg-alt);border:1px solid var(--border)">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="flex-shrink-0 mt-0.5" style="color:var(--gold)"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <div class="flex items-start gap-2.5 text-xs mb-6 p-3.5 rounded-xl" style="background:var(--bg-alt);border:1px solid var(--border);color:var(--ink-soft)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="flex-shrink-0 mt-0.5" style="color:var(--gold)" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                 <div class="flex-grow">
                     <strong style="color:var(--ink)">Alamat:</strong> ${data.address}
                 </div>
@@ -404,18 +401,12 @@ async function openStasiModal(id) {
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
             <div class="md:col-span-2">
-                <div class="flex items-center gap-2 mb-3">
-                    <div class="w-1 h-5 rounded-full" style="background:var(--gold)"></div>
-                    <h4 class="font-bold text-base" style="color:var(--ink)">Sejarah Stasi</h4>
-                </div>
-                <div class="text-gray-600 leading-relaxed text-sm" style="text-align:justify;white-space:pre-line">${data.history}</div>
+                <h3 class="font-bold text-base mb-3" style="color:var(--ink)">Sejarah Stasi</h3>
+                <div class="leading-relaxed text-sm" style="color:var(--ink-soft);white-space:pre-line">${data.history}</div>
             </div>
             <div>
                 <div class="sticky top-4 p-5 rounded-2xl" style="background:var(--bg-alt);border:1px solid var(--border)">
-                    <div class="flex items-center gap-2 mb-3">
-                        <div class="w-1 h-5 rounded-full" style="background:var(--gold)"></div>
-                        <h4 class="font-bold text-sm" style="color:var(--ink)">Daftar Ketua Stasi</h4>
-                    </div>
+                    <h3 class="font-bold text-sm mb-3" style="color:var(--ink)">Daftar Ketua Stasi</h3>
                     <ul class="max-h-64 overflow-y-auto custom-scrollbar space-y-1">
                         ${chairmenList}
                     </ul>
@@ -488,19 +479,22 @@ function ensureLightboxInDOM() {
         lb.id = 'lightbox';
         lb.style.setProperty('display', 'none', 'important');
         lb.style.setProperty('pointer-events', 'none', 'important');
+        lb.setAttribute('role', 'dialog');
+        lb.setAttribute('aria-modal', 'true');
+        lb.setAttribute('aria-label', 'Pratinjau foto');
         lb.innerHTML = `
-            <button class="lb-close" title="Tutup">&times;</button>
-            <button class="lb-prev" title="Sebelumnya">&#10094;</button>
-            <button class="lb-next" title="Selanjutnya">&#10095;</button>
+            <button type="button" class="lb-close" aria-label="Tutup pratinjau">&times;</button>
+            <button type="button" class="lb-prev" aria-label="Foto sebelumnya">&#10094;</button>
+            <button type="button" class="lb-next" aria-label="Foto berikutnya">&#10095;</button>
             <div id="lightbox-content" style="max-width:min(95vw,900px);width:100%;display:flex;flex-direction:column;align-items:center;gap:0.75rem;">
                 <img id="lightbox-img" src="" alt="" style="max-height:65vh;max-width:100%;display:block;object-fit:contain;border-radius:0.75rem;box-shadow:0 24px 64px rgba(0,0,0,0.6);">
-                <div id="lightbox-info-box" style="width:100%;max-width:560px;background:rgba(28,28,30,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.12);border-radius:0.875rem;padding:0.875rem 1.125rem;text-align:center;">
+                <div id="lightbox-info-box" style="width:100%;max-width:560px;background:rgba(24,22,20,0.9);border:1px solid rgba(255,255,255,0.14);border-radius:0.875rem;padding:0.875rem 1.125rem;text-align:center;">
                     <div style="display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-bottom:0.35rem;">
-                        <span id="lightbox-badge" style="display:none;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;padding:0.2rem 0.6rem;border-radius:999px;color:white;"></span>
-                        <span id="lightbox-date" style="display:none;font-size:0.7rem;color:#fbbf24;font-weight:600;"></span>
+                        <span id="lightbox-badge" style="display:none;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;padding:0.2rem 0.6rem;border-radius:999px;color:white;"></span>
+                        <span id="lightbox-date" style="display:none;font-size:0.75rem;color:#E5C158;font-weight:600;"></span>
                     </div>
-                    <h4 id="lightbox-title" style="color:white;font-size:0.9rem;font-weight:700;line-height:1.35;margin:0;"></h4>
-                    <p id="lightbox-desc" style="display:none;color:rgba(209,213,219,1);font-size:0.78rem;margin:0.35rem 0 0;line-height:1.55;"></p>
+                    <h4 id="lightbox-title" style="color:white;font-size:0.95rem;font-weight:700;line-height:1.35;margin:0;"></h4>
+                    <p id="lightbox-desc" style="display:none;color:rgba(246,243,236,0.85);font-size:0.82rem;margin:0.35rem 0 0;line-height:1.55;"></p>
                 </div>
             </div>
             <div id="lightbox-counter"></div>
@@ -892,7 +886,7 @@ function updateGreetings() {
     const greetingText = getGreetingText();
     const heroGreeting = document.getElementById('greeting-hero');
     const oldGreeting  = document.getElementById('greeting');
-    if (heroGreeting) heroGreeting.textContent = `${greetingText} — Berkah Dalem`;
+    if (heroGreeting) heroGreeting.textContent = `${greetingText}, Berkah Dalem`;
     if (oldGreeting)  oldGreeting.textContent  = `${greetingText}, Berkah Dalem.`;
 }
 
@@ -1045,20 +1039,28 @@ function applyContactSiteContent(content) {
     setTextContentById('contact-hero-title', contact.hero?.title);
     setTextContentById('contact-hero-subtitle', contact.hero?.subtitle);
 
-    const phoneStr = sekretariat.phone || '(0721) 1234567';
-    let numeric = String(phoneStr).trim().replace(/[^\d+]/g, '');
-    if (numeric.startsWith('0')) {
-        numeric = '62' + numeric.substring(1);
-    } else if (numeric.startsWith('+62')) {
-        numeric = '62' + numeric.substring(3);
+    const phoneStr = (sekretariat.phone || '').trim();
+    const waActionEl = document.getElementById('contact-wa-link');
+    const phoneActionEl = document.getElementById('contact-phone-link');
+    const phoneRowEl = document.getElementById('contact-phone-row');
+    if (phoneStr) {
+        let numeric = String(phoneStr).replace(/[^\d+]/g, '');
+        if (numeric.startsWith('0')) numeric = '62' + numeric.substring(1);
+        else if (numeric.startsWith('+62')) numeric = '62' + numeric.substring(3);
+        const waLink = `https://wa.me/${numeric}`;
+        const callLink = `tel:${numeric.startsWith('62') ? '0' + numeric.substring(2) : numeric}`;
+        setTextContentById('contact-wa-text', 'WhatsApp Sekretariat');
+        setAttrById('contact-wa-link', 'href', waLink);
+        setTextContentById('contact-phone-text', `Telepon: ${phoneStr}`);
+        setAttrById('contact-phone-link', 'href', callLink);
+        if (waActionEl) waActionEl.style.display = '';
+        if (phoneActionEl) phoneActionEl.style.display = '';
+        if (phoneRowEl) phoneRowEl.style.display = '';
+    } else {
+        if (waActionEl) waActionEl.style.display = 'none';
+        if (phoneActionEl) phoneActionEl.style.display = 'none';
+        if (phoneRowEl) phoneRowEl.style.display = 'none';
     }
-    const waLink = `https://wa.me/${numeric}`;
-    const callLink = `tel:${numeric.startsWith('62') ? '0' + numeric.substring(2) : numeric}`;
-
-    setTextContentById('contact-wa-text', 'WhatsApp Sekretariat');
-    setAttrById('contact-wa-link', 'href', waLink);
-    setTextContentById('contact-phone-text', `Telepon: ${phoneStr}`);
-    setAttrById('contact-phone-link', 'href', callLink);
 
     setTextContentById('contact-sekretariat-title', sekretariat.title);
     setTextContentById('contact-address', sekretariat.address);
@@ -1231,92 +1233,63 @@ function updateStasiCardsDOM() {
 
 
 async function syncHomeGalleryFromSupabase() {
-    const container = document.getElementById('gallery-container');
-    if (!container) return;
-    
-    if (typeof db === 'undefined') return;
-    try {
-        const { data, error } = await db.from('galeri')
-            .select('*')
-            .order('urutan')
-            .order('created_at', { ascending: false })
-            .limit(10);
-            
-        if (!error && data && data.length > 0) {
-            container.innerHTML = data.map(item => `
-                <div class="gallery-item flex-none w-72 snap-center group" style="aspect-ratio:4/3">
-                  <img src="${item.foto_url || 'assets/img/placeholder.jpg'}" alt="${item.judul}" class="w-full h-full object-cover">
-                  <div class="gallery-overlay">
-                    <span class="gallery-title">${item.judul}</span>
-                    <span class="gallery-sub">${item.keterangan || item.kategori}</span>
-                  </div>
-                </div>
-            `).join('');
-        } else {
-            container.innerHTML = '<div class="text-sm text-gray-500 italic p-4">Belum ada foto kegiatan.</div>';
-        }
-    } catch (e) {
-        console.warn('Sync home gallery error:', e);
-    }
+    // Home gallery rendering is owned by index.html so the layout never double-flashes.
 }
 
-// ── Main DOM Ready Initializer ───────────────────────────────
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const target = e.target;
+    if (!target || target.tagName === 'BUTTON' || target.tagName === 'A' || target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT') return;
+    const card = target.closest('.gallery-item, .gallery-card, [data-lightbox], .stasi-card[data-stasi]');
+    if (!card) return;
+    e.preventDefault();
+    card.click();
+});
+
 document.addEventListener('DOMContentLoaded', async () => {
-    // 0. Sync dynamic Stasi from DB
     await syncStasiFromSupabase();
-
-
-    // 0a. Sync home schedule
     await syncHomeScheduleFromSupabase();
-
-    // 0b. Sync home gallery
-    await syncHomeGalleryFromSupabase();
-
-
-    // 0b. Load editable site content for public pages
     await refreshSiteContentOnPage();
 
-    // 1. Setup Scroll-to-top
     ensureScrollTopInDOM();
-
-    // 2. Setup Gallery & Lightbox triggers
     setupGalleryClicks();
     if (typeof setupTouchTapForScrollContainers === 'function') {
         setupTouchTapForScrollContainers();
     }
     setupFilters();
 
-    // 2b. Scroll Reveal — IntersectionObserver
-    // Make above-fold elements visible immediately, rest on scroll
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                revealObserver.unobserve(entry.target); // fire once
+    if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.06, rootMargin: '0px 0px -16px 0px' });
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight) {
+                el.classList.add('visible');
+            } else {
+                revealObserver.observe(el);
             }
         });
-    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
-
-    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
-        // If already in viewport (above the fold), mark visible immediately
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight) {
+    } else {
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
             el.classList.add('visible');
-        } else {
-            revealObserver.observe(el);
-        }
-    });
+        });
+    }
 
-    // 3. Update greeting once more to ensure all elements caught
     updateGreetings();
 
-    // 5. Contact form submission & validation (Supabase integrated)
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
         contactForm.addEventListener('submit', async function(e) {
             e.preventDefault();
             const btn      = contactForm.querySelector('button[type="submit"]');
-            const textEl   = document.getElementById('submitText');
+            const textEl   = document.getElementById('contact-submit-text') || document.getElementById('submitText');
             const alertBox = document.getElementById('contact-alert');
             const origText = textEl ? textEl.textContent : (btn ? btn.textContent : 'Kirim Pesan');
 
@@ -1340,7 +1313,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (!message) { missing.push('Pesan');        if (pesanEl) missingEls.push(pesanEl); }
 
             if (missing.length > 0) {
-                // Highlight empty inputs with dynamic clearing on user interaction
                 missingEls.forEach(el => {
                     el.classList.add('input-error');
                     const cleanHandler = () => {
@@ -1353,25 +1325,21 @@ document.addEventListener('DOMContentLoaded', async () => {
                 });
 
                 if (alertBox) {
-                    alertBox.className = 'mb-5 flex items-center gap-2.5 p-3.5 rounded-xl text-sm font-medium bg-red-50 text-red-700 border border-red-200';
-                    alertBox.innerHTML = `<span class="flex-shrink-0 text-base font-bold cursor-pointer hover:text-red-900 transition-colors" onclick="this.parentElement.style.display='none'" title="Tutup">✕</span><div class="flex-grow leading-relaxed">Mohon lengkapi kolom wajib: <strong class="font-bold text-red-800">${missing.join(', ')}</strong></div>`;
+                    alertBox.className = 'mb-5 flex items-center gap-2.5 p-3.5 rounded-xl text-sm font-medium bg-red-50 text-red-800 border border-red-200';
+                    alertBox.innerHTML = `<button type="button" class="flex-shrink-0 text-base font-bold cursor-pointer hover:text-red-900 bg-transparent border-0" onclick="this.parentElement.style.display='none'" aria-label="Tutup peringatan">✕</button><div class="flex-grow leading-relaxed">Mohon lengkapi kolom wajib: <strong class="font-bold text-red-900">${missing.join(', ')}</strong></div>`;
                     alertBox.style.display = 'flex';
-                    
-                    // Smoothly scroll into view so mobile user sees it instantly
                     alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
 
-                // Focus first missing input
                 if (missingEls.length > 0) {
                     missingEls[0].focus({ preventScroll: true });
                 }
 
-                // Show instant floating toast on viewport (pops up immediately on screen!)
                 showToast(`Mohon lengkapi: ${missing.join(', ')}`, 'error');
                 return;
             }
 
-            if (textEl) textEl.textContent = 'Mengirim pesan…';
+            if (textEl) textEl.textContent = 'Mengirim pesan...';
             if (btn) btn.disabled = true;
             if (alertBox) alertBox.style.display = 'none';
 
@@ -1383,6 +1351,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         telepon:    telepon || null,
                         subjek:     subject,
                         pesan:      message,
+                        dibaca:     false,
                         created_at: new Date().toISOString()
                     };
 
@@ -1391,21 +1360,16 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
 
                 showAlert(
-                    'Pesan Berhasil Terkirim!',
-                    `Terima kasih <strong>${name}</strong>. Pesan Anda telah kami terima dan akan segera ditindaklanjuti oleh sekretariat paroki.`,
+                    'Pesan Berhasil Terkirim',
+                    `Terima kasih <strong>${escapeHtml(name)}</strong>. Pesan Anda telah kami terima dan akan segera ditindaklanjuti oleh sekretariat paroki.`,
                     'success'
                 );
                 contactForm.reset();
             } catch (err) {
                 console.error('Gagal mengirim pesan kontak:', err);
-                // Give specific, actionable error messages per error code
-                let errMsg;
-                if (err?.code === '42P01') {
-                    errMsg = 'Tabel pesan belum disiapkan di database. Hubungi administrator.';
-                } else if (err?.code === '42501' || err?.message?.includes('row-level security') || err?.message?.includes('security policy')) {
-                    errMsg = 'Konfigurasi izin database belum lengkap. Hubungi administrator untuk mengaktifkan RLS policy tabel "pesan".';
-                } else {
-                    errMsg = err?.message || 'Terjadi kesalahan jaringan. Coba lagi.';
+                let errMsg = err?.message || 'Terjadi kesalahan jaringan. Coba lagi.';
+                if (err?.code === 'permission-denied' || String(err?.message || '').includes('permission')) {
+                    errMsg = 'Izin pengiriman pesan di Firestore Rules belum diaktifkan. Hubungi administrator paroki.';
                 }
                 showAlert('Gagal Mengirim', errMsg, 'error');
             } finally {
@@ -1415,37 +1379,21 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
-    // 6. FAQ Accordion
     document.querySelectorAll('.faq-question').forEach(q => {
         q.addEventListener('click', () => {
             const item = q.closest('.faq-item');
             if (!item) return;
             const isOpen = item.classList.contains('open');
-            document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
-            if (!isOpen) item.classList.add('open');
+            document.querySelectorAll('.faq-item.open').forEach(el => {
+                el.classList.remove('open');
+                el.querySelector('.faq-question')?.setAttribute('aria-expanded', 'false');
+            });
+            if (!isOpen) {
+                item.classList.add('open');
+                q.setAttribute('aria-expanded', 'true');
+            }
         });
     });
-
-    // 7. Scroll reveal animation (IntersectionObserver)
-    if ('IntersectionObserver' in window) {
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.05, rootMargin: '0px 0px -10px 0px' });
-
-        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
-            revealObserver.observe(el);
-        });
-    } else {
-        // Fallback for older browsers
-        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
-            el.classList.add('visible');
-        });
-    }
 });
 
 // ── Global Window Exports for public interaction ─────────────

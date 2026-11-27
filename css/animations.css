@@ -1,69 +1,27 @@
-/* ============================================================
-   ANIMATIONS & TRANSITIONS — 100% Blink-Free & Smooth (60fps)
-   ============================================================ */
+/* Motion choreography (MOTION 2) and overlay transitions */
 
-/* ── Instant & Rock-Solid Page Transitions ── */
+.animate-fade-in {
+  opacity: 1;
+}
 
-/* ── Keyframes for Interactive Elements ── */
-@keyframes smoothFadeIn {
-  from {
-    opacity: 0.7;
-    transform: translate3d(0, 4px, 0);
+@media (prefers-reduced-motion: no-preference) {
+  .reveal,
+  .reveal-left,
+  .reveal-right {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  to {
+
+  .reveal.visible,
+  .reveal-left.visible,
+  .reveal-right.visible {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 }
 
-@keyframes simpleFade {
-  from { opacity: 0.8; }
-  to   { opacity: 1; }
-}
-
-/* ── Hero & Page Header Entrance (Instant, Solid & Crisp) ── */
-.animate-fade-in {
-  opacity: 1;
-  transform: none;
-}
-
-/* ── Scroll Reveal Animations ── */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal-left {
-  opacity: 0;
-  transform: translateX(-40px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal-right {
-  opacity: 0;
-  transform: translateX(40px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal.visible,
-.reveal-left.visible,
-.reveal-right.visible {
-  opacity: 1;
-  transform: translate(0);
-}
-
-/* Page Transition */
-body {
-  animation: pageFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes pageFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* Prefers-reduced-motion: disable all animations for accessibility */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -71,37 +29,37 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal, .reveal-left, .reveal-right {
+  .reveal,
+  .reveal-left,
+  .reveal-right {
     opacity: 1 !important;
     transform: none !important;
-    transition: none !important;
   }
-  .animate-fade-in {
-    animation: none !important;
-    opacity: 1 !important;
-  }
-  body { animation: none !important; }
 }
 
-/* ── Skeleton Shimmer (loading placeholder) ── */
+/* Loading skeleton shimmer */
 @keyframes skeletonShimmer {
-  0%   { background-position: -400px 0; }
-  100% { background-position: 400px 0; }
+  0% { background-position: -320px 0; }
+  100% { background-position: 320px 0; }
 }
 
-.schedule-skeleton div,
-.schedule-row-skeleton td > div {
+.schedule-skeleton div {
   background: linear-gradient(
     90deg,
     var(--bg-alt) 25%,
-    rgba(201, 168, 76, 0.08) 50%,
+    rgba(133, 94, 8, 0.09) 50%,
     var(--bg-alt) 75%
   ) !important;
-  background-size: 800px 100% !important;
-  animation: skeletonShimmer 1.5s infinite linear;
+  background-size: 640px 100% !important;
+  animation: skeletonShimmer 1.4s infinite linear;
 }
 
-/* ── Lightbox Overlay ── */
+/* Lightbox overlay */
+body.modal-open {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
 #lightbox {
   position: fixed;
   inset: 0;
@@ -110,14 +68,14 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.92);
+  background: rgba(18, 16, 14, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   opacity: 0;
-  transition: opacity 0.25s ease;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 3.5rem 1rem 1.5rem;
+  transition: opacity 0.22s ease;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  padding: 4rem 1rem 1.5rem;
 }
 
 #lightbox:not(.active) {
@@ -125,50 +83,48 @@ body {
   pointer-events: none !important;
 }
 
-#lightbox.active  { display: flex !important; pointer-events: auto !important; opacity: 1; }
-#lightbox.closing { opacity: 0; }
+#lightbox.active {
+  display: flex !important;
+  pointer-events: auto !important;
+  opacity: 1;
+}
+
+#lightbox.closing {
+  opacity: 0;
+}
 
 #lightbox .lb-close,
 #lightbox .lb-prev,
 #lightbox .lb-next {
   position: fixed;
   z-index: 10000;
-  cursor: pointer;
-  border: none;
-  background: none;
-  transition: all 0.2s ease;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  transition: background-color var(--ease-fast), border-color var(--ease-fast);
 }
 
 #lightbox .lb-close {
   top: 1.25rem;
   right: 1.25rem;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.12);
-  color: white;
-  font-size: 1.25rem;
-  display: flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(255,255,255,0.18);
 }
 
 #lightbox .lb-close:hover {
-  background: #ef4444;
-  border-color: #ef4444;
+  background: var(--danger);
+  border-color: var(--danger);
 }
 
 #lightbox .lb-prev,
 #lightbox .lb-next {
   top: 50%;
   transform: translateY(-50%);
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.08);
-  color: white;
-  font-size: 1.1rem;
-  display: flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(255,255,255,0.12);
 }
 
 #lightbox .lb-prev:hover,
@@ -183,21 +139,19 @@ body {
 @media (min-width: 768px) {
   #lightbox .lb-prev { left: 1.75rem; }
   #lightbox .lb-next { right: 1.75rem; }
-  #lightbox .lb-prev,
-  #lightbox .lb-next { width: 3.25rem; height: 3.25rem; font-size: 1.3rem; }
-  #lightbox .lb-close { top: 1.75rem; right: 1.75rem; }
+  #lightbox .lb-close { top: 1.5rem; right: 1.5rem; }
 }
 
 #lightbox-img {
   max-width: 100%;
-  max-height: 70vh;
-  display: inline-block;
+  max-height: 68dvh;
+  display: block;
   border-radius: var(--r-md);
   object-fit: contain;
   transform: scale(0.98);
   opacity: 0;
-  transition: transform 0.25s ease, opacity 0.25s ease;
-  box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+  transition: transform 0.24s ease, opacity 0.24s ease;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
 }
 
 #lightbox.active #lightbox-img {
@@ -208,12 +162,11 @@ body {
 #lightbox-img.changing {
   transform: scale(0.96) !important;
   opacity: 0 !important;
-  transition: transform 0.12s ease, opacity 0.12s ease !important;
 }
 
 #lightbox-content {
   text-align: center;
-  max-width: min(95vw, 900px);
+  max-width: min(94vw, 900px);
   width: 100%;
   margin: 0 auto;
   display: flex;
@@ -222,99 +175,56 @@ body {
   gap: 0.75rem;
 }
 
-#lightbox-caption {
-  color: rgba(255,255,255,0.75);
-  font-size: 0.875rem;
-  margin-top: 1rem;
-  text-align: center;
-}
-
 #lightbox-counter {
   position: fixed;
-  top: 1.5rem;
+  top: 1.25rem;
   left: 50%;
   transform: translateX(-50%);
-  color: rgba(255,255,255,0.7);
+  color: rgba(255, 255, 255, 0.9);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.06em;
-  background: rgba(0,0,0,0.5);
-  padding: 0.3rem 0.9rem;
+  background: rgba(24, 22, 20, 0.72);
+  padding: 0.35rem 0.9rem;
   border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.12);
-  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-/* ── Global Modal Scroll Lock & Containment ── */
-body.modal-open {
-  overflow: hidden !important;
-  overscroll-behavior: none !important;
-}
-
-/* ── Lightbox Overlay ── */
-#lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  overflow: hidden;
-  overscroll-behavior: contain !important;
-}
-
-/* ── Modal (Stasi) ── */
-/* All stasi modal styling is handled by JS inline styles */
-/* Only need overscroll containment here */
 #modalContent {
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
 
+#stasiModalClose {
+  min-width: 44px;
+  min-height: 44px;
+}
+
 #stasiModalClose:hover {
-  background: #ef4444!important;
-  color: white!important;
-  border-color: #ef4444!important;
+  background: var(--danger) !important;
+  color: #FFFFFF !important;
+  border-color: var(--danger) !important;
 }
 
-.modal-close-btn {
-  background: var(--bg-alt);
-  color: var(--ink-soft);
-  border: 1px solid var(--border);
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
-}
-
-.modal-close-btn:hover {
-  background: #ef4444;
-  color: white;
-  border-color: #ef4444;
-  transform: scale(1.05);
-}
-
-/* ── Scroll To Top ── */
+/* Scroll to top button */
 #scroll-top {
   position: fixed;
-  bottom: 1.75rem;
-  right: 1.75rem;
-  width: 42px;
-  height: 42px;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--ink);
-  color: white;
-  border: none;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
   opacity: 0;
   pointer-events: none;
   transform: translate3d(0, 8px, 0);
-  transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease;
+  transition: opacity var(--ease-fast), transform var(--ease-fast), background-color var(--ease-fast);
   z-index: 50;
   font-size: 1rem;
 }
@@ -327,64 +237,38 @@ body.modal-open {
 
 #scroll-top:hover {
   background: var(--gold);
-  transform: translate3d(0, -2px, 0);
 }
 
-/* ── Custom Scrollbar ── */
 .custom-scrollbar::-webkit-scrollbar { width: 5px; }
 .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(184,134,11,0.3);
+  background: rgba(133, 94, 8, 0.32);
   border-radius: 10px;
 }
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: var(--gold);
-}
 
-/* ── Mobile Overrides ── */
 @media (max-width: 767px) {
-  /* Lightbox: center vertically on mobile */
   #lightbox {
-    padding: 2.5rem 0.5rem 1.5rem;
-    justify-content: center;
-    align-items: center;
+    padding: 3.5rem 0.5rem 1.5rem;
   }
 
   #lightbox-img {
-    max-height: 55vh;
-    border-radius: 0.5rem;
+    max-height: 55dvh;
   }
 
-  #lightbox-content {
-    max-width: 100%;
-    padding: 0 0.25rem;
-  }
+  #lightbox .lb-prev { left: 0.4rem; }
+  #lightbox .lb-next { right: 0.4rem; }
 
-  #lightbox-info-box {
-    font-size: 0.8rem;
-  }
-
-  #lightbox .lb-prev { left: 0.25rem; }
-  #lightbox .lb-next { right: 0.25rem; }
-  #lightbox .lb-prev,
-  #lightbox .lb-next {
-    width: 2.25rem;
-    height: 2.25rem;
-    font-size: 0.9rem;
-  }
-
-  /* Stasi modal card: mobile full-height */
   #stasiModalCard {
-    max-height: calc(100vh - 1rem) !important;
+    max-height: calc(100dvh - 1rem) !important;
     border-radius: 1rem !important;
   }
 
   #modalContent {
-    padding: 1rem 1rem 5rem !important;
+    padding: 1.15rem 1.15rem 3.5rem !important;
   }
 
-  /* Prevent scroll-to-top from hiding behind mobile dock */
   #scroll-top {
-    bottom: 4.75rem;
+    bottom: 5.25rem;
+    right: 1rem;
   }
 }

@@ -1,52 +1,45 @@
-/* ============================================================
-   PAROKI SANTO ANDREAS RASUL — DESIGN SYSTEM 2026
-   Palette: Warm Minimal — Cream · Charcoal · Gold
-   ============================================================ */
+/* Warm Editorial Sanctuary tokens — Cream, Obsidian, Aged Brass */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@600;700;800&display=swap');
-
-/* ── Design Tokens ── */
 :root {
-  /* Core colours */
-  --ink:          #111111;
-  --ink-soft:     #444444;
-  --ink-muted:    #888888;
+  --ink:          #181614;
+  --ink-soft:     #4A453E;
+  --ink-muted:    #665F56;
+  --stone:        #665F56;
 
-  --bg:           #F5F3EF;          /* warm off-white */
-  --bg-alt:       #EDEAE4;
+  --bg:           #F6F3EC;
+  --bg-alt:       #ECE7DC;
   --surface:      #FFFFFF;
-  --surface-alt:  #FAF9F6;
+  --surface-alt:  #FAF8F4;
 
-  --gold:         #B8860B;          /* rich gold — accent */
-  --gold-light:   #D4A017;
-  --gold-pale:    #F5E6C3;
-  --gold-muted:   rgba(184,134,11,0.12);
+  --gold:         #855E08;
+  --gold-bright:  #C89B3C;
+  --gold-light:   #E5C158;
+  --gold-pale:    #F3E8CE;
+  --gold-muted:   rgba(133, 94, 8, 0.10);
 
-  --charcoal:     #1C1C1E;
-  --slate:        #3A3A3C;
-  --stone:        #8A8A8E;
+  --charcoal:     #181614;
+  --slate:        #2F2B27;
+  --danger:       #B91C1C;
+  --success:      #047857;
 
-  /* Border */
-  --border:       rgba(0,0,0,0.08);
-  --border-dark:  rgba(0,0,0,0.15);
+  --border:       rgba(24, 22, 20, 0.09);
+  --border-dark:  rgba(24, 22, 20, 0.18);
 
-  /* Shadows */
-  --shadow-xs:    0 1px 4px rgba(0,0,0,0.06);
-  --shadow-sm:    0 2px 12px rgba(0,0,0,0.07);
-  --shadow-md:    0 6px 32px rgba(0,0,0,0.09);
-  --shadow-lg:    0 16px 56px rgba(0,0,0,0.12);
+  --shadow-xs:    0 1px 3px rgba(24, 22, 20, 0.05);
+  --shadow-sm:    0 4px 16px rgba(24, 22, 20, 0.06);
+  --shadow-md:    0 10px 30px rgba(24, 22, 20, 0.09);
+  --shadow-lg:    0 20px 52px rgba(24, 22, 20, 0.14);
 
-  /* Radii */
-  --r-sm:         0.625rem;   /* 10px */
-  --r-md:         1rem;       /* 16px */
-  --r-lg:         1.5rem;     /* 24px */
-  --r-xl:         2rem;       /* 32px */
+  --r-sm:         0.625rem;
+  --r-md:         0.875rem;
+  --r-lg:         1.125rem;
+  --r-xl:         1.5rem;
 
-  /* Transitions */
-  --ease:         0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --ease:         0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-fast:    0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ── Reset & Global Base ── */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -55,31 +48,33 @@
 
 html {
   overflow-y: scroll;
-  overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
   font-size: 16px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg);
   color: var(--ink);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ── Typography ── */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   letter-spacing: -0.02em;
   line-height: 1.2;
   color: var(--ink);
 }
 
-.font-serif {
-  font-family: 'Playfair Display', serif;
+.font-serif,
+.text-serif {
+  font-family: 'Playfair Display', Georgia, serif;
 }
 
 a {
@@ -87,15 +82,55 @@ a {
   text-decoration: none;
 }
 
+/* Base interaction affordance across all enabled controls */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* Keep focused fields above mobile keyboard and floating bottom dock */
+input,
+select,
+textarea {
+  scroll-margin-bottom: 7.5rem;
+}
+
 img {
   display: block;
   max-width: 100%;
-  -webkit-user-drag: none; /* Safari/Chrome: prevent image drag */
-  user-select: none;
-  -webkit-user-select: none;
+  height: auto;
+  -webkit-user-drag: none;
 }
 
-/* ── Utility Tokens ── */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 10000;
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--r-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: top var(--ease-fast);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
 .text-gold {
   color: var(--gold);
 }
@@ -104,49 +139,39 @@ img {
   color: var(--ink-muted);
 }
 
-.text-serif {
-  font-family: 'Playfair Display', serif;
-}
-
-.gold-line {
-  width: 40px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+.gold-line,
+.divider-gold {
+  width: 36px;
+  height: 2px;
+  background: var(--gold);
   border-radius: 99px;
 }
 
 .gold-line-center {
-  width: 40px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  width: 36px;
+  height: 2px;
+  background: var(--gold);
   border-radius: 99px;
   margin: 0 auto;
 }
 
-/* Section badge */
-.section-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: var(--gold-muted);
-  border: 1px solid rgba(184,134,11,0.25);
-  color: var(--gold);
-  font-size: 0.7rem;
+.section-kicker {
+  display: block;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
+  color: var(--gold);
+  margin-bottom: 0.45rem;
 }
 
 .section-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.65rem, 3.2vw, 2.45rem);
   font-weight: 700;
   color: var(--ink);
-  line-height: 1.2;
+  line-height: 1.18;
   letter-spacing: -0.02em;
-  margin-top: 0.75rem;
 }
 
 .section-title span {
@@ -155,8 +180,8 @@ img {
 
 .section-divider {
   width: 40px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  height: 2px;
+  background: var(--gold);
   border-radius: 99px;
   margin-top: 1rem;
 }

@@ -1,0 +1,265 @@
+- generic [active] [ref=f2e1]:
+  - generic:
+    - link "Langsung ke konten utama" [ref=f2e2] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner:
+      - navigation "Navigasi Utama" [ref=f2e3]:
+        - link "Paroki Santo Andreas Rasul Margo Agung" [ref=f2e4] [cursor=pointer]:
+          - /url: index.html
+          - generic [aria-hidden] [ref=f2e5]: ✝
+          - generic [ref=f2e6]:
+            - generic [ref=f2e7]: Paroki Santo Andreas Rasul
+            - generic [ref=f2e8]: Margo Agung
+        - list [ref=f2e9]:
+          - listitem [ref=f2e10]:
+            - link "Beranda" [ref=f2e11] [cursor=pointer]:
+              - /url: index.html
+          - listitem [ref=f2e12]:
+            - link "Profil" [ref=f2e13] [cursor=pointer]:
+              - /url: profil.html
+          - listitem [ref=f2e14]:
+            - link "Stasi" [ref=f2e15] [cursor=pointer]:
+              - /url: stasi.html
+          - listitem [ref=f2e16]:
+            - link "Jadwal Misa" [ref=f2e17] [cursor=pointer]:
+              - /url: jadwal.html
+          - listitem [ref=f2e18]:
+            - link "Galeri" [ref=f2e19] [cursor=pointer]:
+              - /url: galeri.html
+          - listitem [ref=f2e20]:
+            - link "Kontak" [ref=f2e21] [cursor=pointer]:
+              - /url: kontak.html
+  - main [ref=f2e22]:
+    - generic [ref=f2e24]:
+      - generic [ref=f2e25]:
+        - generic [ref=f2e26]:
+          - generic [ref=f2e27]: Keuskupan Tanjungkarang · Lampung Selatan
+          - heading "Paroki Santo Andreas Rasul" [level=1] [ref=f2e28]:
+            - text: Paroki
+            - generic [ref=f2e29]: Santo Andreas
+            - generic [ref=f2e30]: Rasul
+          - paragraph [ref=f2e31]: Gereja Katolik Paroki Santo Andreas Rasul Margo Agung hadir melayani umat dengan kasih, membangun persaudaraan sejati lintas lingkungan, dan menghidupi sabda Tuhan.
+          - generic [ref=f2e32]:
+            - link "Lihat Jadwal Misa" [ref=f2e33] [cursor=pointer]:
+              - /url: jadwal.html
+            - link "Kenali 9 Stasi" [ref=f2e35] [cursor=pointer]:
+              - /url: "#stasi-section"
+        - figure "Gereja Paroki Margo Agung Diresmikan 1964" [ref=f2e38]:
+          - img "Gedung Gereja Katolik Paroki Santo Andreas Rasul Margo Agung" [ref=f2e39]
+          - generic [ref=f2e40]:
+            - generic [ref=f2e41]: Gereja Paroki Margo Agung
+            - generic [ref=f2e42]: Diresmikan 1964
+      - generic [ref=f2e44]:
+        - generic [ref=f2e45]:
+          - generic [ref=f2e46]: "1961"
+          - generic [ref=f2e47]: Awal Komunitas Umat
+        - generic [ref=f2e48]:
+          - generic [ref=f2e49]: "2005"
+          - generic [ref=f2e50]: Berdiri Sebagai Paroki
+        - generic [ref=f2e51]:
+          - generic [ref=f2e52]: "9"
+          - generic [ref=f2e53]: Gereja & Stasi
+        - generic [ref=f2e54]:
+          - generic [ref=f2e55]: "9"
+          - generic [ref=f2e56]: Lingkungan Umat
+    - generic [ref=f2e58]:
+      - generic [ref=f2e59]:
+        - generic [ref=f2e60]: Warta & Sabda
+        - heading "Pengumuman & Renungan" [level=2] [ref=f2e61]
+        - paragraph [ref=f2e62]: Informasi kegiatan paroki dan permenungan sabda harian bagi umat.
+      - generic [ref=f2e63]:
+        - generic [ref=f2e65]:
+          - generic [ref=f2e66]:
+            - generic [ref=f2e67]:
+              - generic [aria-hidden] [ref=f2e68]: ✝
+              - heading "Pengumuman Paroki" [level=3] [ref=f2e69]
+            - link "Kirim Intensi Misa" [ref=f2e70] [cursor=pointer]:
+              - /url: kontak.html
+          - article [ref=f2e72]:
+            - generic [ref=f2e73]: 1 Januari 2026
+            - heading "Pelayanan Sekretariat & Pengajuan Intensi Misa" [level=4] [ref=f2e74]
+            - paragraph [ref=f2e75]: Pendaftaran intensi Misa syukur, arwah, dan konsultasi sakramen dilayani melalui Sekretariat Paroki pada jam operasional (Senin-Jumat 08:00-15:00 WIB, Sabtu-Minggu 08:00-12:00 WIB).
+        - generic [ref=f2e77]:
+          - generic [ref=f2e78]:
+            - generic [ref=f2e79]:
+              - generic [ref=f2e80]:
+                - generic [aria-hidden] [ref=f2e81]: ✝
+                - generic [ref=f2e82]:
+                  - generic [ref=f2e83]: Renungan Harian
+                  - generic [ref=f2e84]: Jumat, 27 November 2026
+              - generic [ref=f2e85]: Masa Biasa
+            - heading "Harta yang Abadi di Surga" [level=4] [ref=f2e86]
+            - paragraph [ref=f2e87]: "Bacaan: Matius 6:19-21"
+            - blockquote [ref=f2e88]:
+              - paragraph [ref=f2e89]: "\"Tetapi kumpulkanlah bagimu harta di sorga; di sorga ngengat dan karat tidak merusakkannya dan pencuri tidak membongkar serta mencurinya. Karena di mana hartamu berada, di situ juga hatimu berada.\""
+            - paragraph [ref=f2e91]: Materi duniawi bersifat sementara, namun kasih, perbuatan baik, dan iman kepada Allah tinggal selamanya. Mari menginvestasikan waktu untuk kebaikan sesama.
+          - generic [ref=f2e92]:
+            - button "Baca Doa Harian" [ref=f2e93] [cursor=pointer]
+            - button "Bagikan Sabda" [ref=f2e94] [cursor=pointer]
+    - generic [ref=f2e98]:
+      - generic [ref=f2e99]:
+        - generic [ref=f2e100]: Jadwal Mingguan
+        - heading "Jadwal Misa Gereja Paroki" [level=2] [ref=f2e101]
+        - paragraph [ref=f2e103]: Waktu perayaan Ekaristi di Gereja Paroki Margo Agung dan stasi sekitarnya.
+        - generic [ref=f2e104]:
+          - link "Lihat Jadwal Lengkap" [ref=f2e105] [cursor=pointer]:
+            - /url: jadwal.html
+          - link "Profil & Pelindung" [ref=f2e107] [cursor=pointer]:
+            - /url: profil.html
+      - generic [ref=f2e108]:
+        - generic [ref=f2e109]:
+          - generic [ref=f2e110]:
+            - generic [ref=f2e111]: Gereja Paroki
+            - generic [ref=f2e112]: Minggu
+            - generic [ref=f2e113]: Misa Umat
+          - generic [ref=f2e114]: 07:30 WIB
+        - generic [ref=f2e116]:
+          - generic [ref=f2e117]:
+            - generic [ref=f2e118]: Misa Khusus
+            - generic [ref=f2e119]: Jumat Pertama
+            - generic [ref=f2e120]: Dilanjutkan Adorasi Sakramen Mahakudus di Gereja Paroki
+          - generic [ref=f2e121]: 18:00 WIB
+    - generic [ref=f2e124]:
+      - generic [ref=f2e125]:
+        - generic [ref=f2e126]:
+          - generic [ref=f2e127]: Dokumentasi
+          - heading "Galeri Paroki" [level=2] [ref=f2e128]
+        - generic [ref=f2e129]:
+          - button "Geser galeri ke kiri" [ref=f2e130] [cursor=pointer]: ❮
+          - button "Geser galeri ke kanan" [ref=f2e131] [cursor=pointer]: ❯
+          - link "Lihat Semua Foto" [ref=f2e132] [cursor=pointer]:
+            - /url: galeri.html
+      - generic [ref=f2e133]:
+        - 'button "Lihat foto: Kebersamaan Orang Muda Katolik Paroki" [ref=f2e134] [cursor=pointer]':
+          - img "Kebersamaan Orang Muda Katolik Paroki"
+          - generic [ref=f2e135]:
+            - generic [ref=f2e136]: omk
+            - generic [ref=f2e137]: Kebersamaan Orang Muda Katolik Paroki
+        - 'button "Lihat foto: Gereja Paroki Santo Andreas Rasul Margo Agung" [ref=f2e138] [cursor=pointer]':
+          - img "Gereja Paroki Santo Andreas Rasul Margo Agung"
+          - generic [ref=f2e139]:
+            - generic [ref=f2e140]: liturgi
+            - generic [ref=f2e141]: Gereja Paroki Santo Andreas Rasul Margo Agung
+        - 'button "Lihat foto: Gereja Stasi Santa Maria Marga Lestari" [ref=f2e142] [cursor=pointer]':
+          - img "Gereja Stasi Santa Maria Marga Lestari"
+          - generic [ref=f2e143]:
+            - generic [ref=f2e144]: liturgi
+            - generic [ref=f2e145]: Gereja Stasi Santa Maria Marga Lestari
+        - 'button "Lihat foto: Gereja Stasi Santo Fransiskus Xaverius Jatimulyo" [ref=f2e146] [cursor=pointer]':
+          - img "Gereja Stasi Santo Fransiskus Xaverius Jatimulyo"
+          - generic [ref=f2e147]:
+            - generic [ref=f2e148]: perayaan
+            - generic [ref=f2e149]: Gereja Stasi Santo Fransiskus Xaverius Jatimulyo
+    - generic [ref=f2e151]:
+      - generic [ref=f2e152]:
+        - generic [ref=f2e153]:
+          - generic [ref=f2e154]: Wilayah Pastoral
+          - heading "9 Stasi Paroki" [level=2] [ref=f2e155]
+          - paragraph [ref=f2e156]: Paroki Margo Agung menaungi gereja paroki beserta delapan stasi di Lampung Selatan.
+        - link "Jelajahi Semua Stasi" [ref=f2e157] [cursor=pointer]:
+          - /url: stasi.html
+      - generic [ref=f2e158]:
+        - button "Gereja Paroki Margo Agung Margo Agung Santo Andreas Rasul · Paroki Detail" [ref=f2e159] [cursor=pointer]:
+          - generic [ref=f2e160]:
+            - img "Gereja Paroki Margo Agung" [ref=f2e161]
+            - generic [ref=f2e162]:
+              - generic [ref=f2e163]: Margo Agung
+              - generic [ref=f2e164]: Santo Andreas Rasul · Paroki
+          - generic [ref=f2e165]: Detail
+        - button "Stasi Marga Lestari Marga Lestari Santa Maria Detail" [ref=f2e166] [cursor=pointer]:
+          - generic [ref=f2e167]:
+            - img "Stasi Marga Lestari" [ref=f2e168]
+            - generic [ref=f2e169]:
+              - generic [ref=f2e170]: Marga Lestari
+              - generic [ref=f2e171]: Santa Maria
+          - generic [ref=f2e172]: Detail
+        - button "Stasi Rejomulyo Rejomulyo Tritunggal Mahakudus Detail" [ref=f2e173] [cursor=pointer]:
+          - generic [ref=f2e174]:
+            - img "Stasi Rejomulyo" [ref=f2e175]
+            - generic [ref=f2e176]:
+              - generic [ref=f2e177]: Rejomulyo
+              - generic [ref=f2e178]: Tritunggal Mahakudus
+          - generic [ref=f2e179]: Detail
+        - button "Stasi Sindangsari Sindangsari Santo Stefanus Detail" [ref=f2e180] [cursor=pointer]:
+          - generic [ref=f2e181]:
+            - img "Stasi Sindangsari" [ref=f2e182]
+            - generic [ref=f2e183]:
+              - generic [ref=f2e184]: Sindangsari
+              - generic [ref=f2e185]: Santo Stefanus
+          - generic [ref=f2e186]: Detail
+        - button "Stasi Jatimulyo Jatimulyo Santo Fransiskus Xaverius Detail" [ref=f2e187] [cursor=pointer]:
+          - generic [ref=f2e188]:
+            - img "Stasi Jatimulyo" [ref=f2e189]
+            - generic [ref=f2e190]:
+              - generic [ref=f2e191]: Jatimulyo
+              - generic [ref=f2e192]: Santo Fransiskus Xaverius
+          - generic [ref=f2e193]: Detail
+        - button "Stasi Way Galih Way Galih Santo Yohanes De Britto Detail" [ref=f2e194] [cursor=pointer]:
+          - generic [ref=f2e195]:
+            - img "Stasi Way Galih" [ref=f2e196]
+            - generic [ref=f2e197]:
+              - generic [ref=f2e198]: Way Galih
+              - generic [ref=f2e199]: Santo Yohanes De Britto
+          - generic [ref=f2e200]: Detail
+        - button "Stasi Sukadamai Sukadamai Santo Yusuf Detail" [ref=f2e201] [cursor=pointer]:
+          - generic [ref=f2e202]:
+            - img "Stasi Sukadamai" [ref=f2e203]
+            - generic [ref=f2e204]:
+              - generic [ref=f2e205]: Sukadamai
+              - generic [ref=f2e206]: Santo Yusuf
+          - generic [ref=f2e207]: Detail
+        - button "Stasi Pendowo Pendowo Santo Aloysius Detail" [ref=f2e208] [cursor=pointer]:
+          - generic [ref=f2e209]:
+            - img "Stasi Pendowo" [ref=f2e210]
+            - generic [ref=f2e211]:
+              - generic [ref=f2e212]: Pendowo
+              - generic [ref=f2e213]: Santo Aloysius
+          - generic [ref=f2e214]: Detail
+        - button "Purwotani Santo Petrus Detail" [ref=f2e215] [cursor=pointer]:
+          - generic [ref=f2e216]:
+            - generic [aria-hidden] [ref=f2e217]: ✝
+            - generic [ref=f2e218]:
+              - generic [ref=f2e219]: Purwotani
+              - generic [ref=f2e220]: Santo Petrus
+          - generic [ref=f2e221]: Detail
+  - contentinfo [ref=f2e223]:
+    - generic [ref=f2e224]:
+      - generic [ref=f2e225]:
+        - generic [ref=f2e226]:
+          - generic [ref=f2e227]:
+            - generic [aria-hidden] [ref=f2e228]: ✝
+            - generic [ref=f2e229]:
+              - generic [ref=f2e230]: Paroki Santo Andreas Rasul
+              - generic [ref=f2e231]: Margo Agung
+          - paragraph [ref=f2e232]: Melayani umat dengan penuh kasih, membangun persaudaraan sejati, dan menghidupi sabda Tuhan.
+          - generic [ref=f2e233]:
+            - link "Instagram OMK Paroki Margo Agung" [ref=f2e234] [cursor=pointer]:
+              - /url: https://www.instagram.com/omk_parokimargaagung?igsh=MW4wODZ0dTRjZGkwZA==
+            - link "YouTube Paroki Santo Andreas Rasul" [ref=f2e237] [cursor=pointer]:
+              - /url: https://youtube.com/@parokisantoandreasrasulmar119?si=g3ct2ltcxme66UYq
+        - generic [ref=f2e240]:
+          - heading "Jadwal Misa Gereja Paroki" [level=2] [ref=f2e241]
+          - list [ref=f2e242]:
+            - listitem [ref=f2e243]:
+              - generic [ref=f2e245]:
+                - generic [ref=f2e246]: Minggu
+                - text: 07:30 WIB
+            - listitem [ref=f2e247]:
+              - link "Lihat Seluruh Jadwal →" [ref=f2e248] [cursor=pointer]:
+                - /url: jadwal.html
+        - generic [ref=f2e249]:
+          - heading "Sekretariat" [level=2] [ref=f2e250]
+          - list [ref=f2e251]:
+            - listitem [ref=f2e252]:
+              - generic [ref=f2e257]: Jl. Margo Agung, Marga Kaya, Jati Agung, Kabupaten Lampung Selatan, Lampung 35365
+            - listitem [ref=f2e258]:
+              - link "parokimargaagung@gmail.com" [ref=f2e263] [cursor=pointer]:
+                - /url: mailto:parokimargaagung@gmail.com
+            - listitem [ref=f2e264]:
+              - generic [ref=f2e269]: "Senin - Jumat: 08:00 - 15:00 WIBSabtu - Minggu: 08:00 - 12:00 WIB"
+      - generic [ref=f2e270]:
+        - generic [ref=f2e271]: © 2026 Paroki Santo Andreas Rasul Margo Agung.
+        - generic [ref=f2e272]:
+          - generic [ref=f2e273]: Dibuat oleh umat dan untuk umat
+          - button "Masuk Pengurus Paroki" [ref=f2e274] [cursor=pointer]
+  - button "Kembali ke atas": ↑

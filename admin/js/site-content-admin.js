@@ -87,14 +87,11 @@
 
   function formatSiteContentError(err, fallbackMsg) {
     const message = String(err?.message || err || '');
-    if (message.includes('relation') && (message.includes('does not exist') || message.includes('not found'))) {
-      return 'Tabel website_content belum dibuat di Supabase. Jalankan supabase-schema.sql di SQL Editor.';
-    }
-    if (message.includes('row-level security') || message.includes('policy') || message.includes('permission denied') || message.includes('JWT')) {
-      return 'Akses ditolak: pastikan Anda login sebagai admin dan policy RLS untuk website_content sudah dibuat.';
+    if (message.includes('permission') || message.includes('PERMISSION_DENIED') || message.includes('JWT')) {
+      return 'Akses ditolak: pastikan Anda login sebagai admin dan Firestore Rules mengizinkan penulisan untuk admin.';
     }
     if (message.includes('Failed to fetch') || message.includes('network') || message.includes('NetworkError') || message.includes('offline')) {
-      return 'Koneksi ke Supabase gagal. Periksa internet atau URL/anon key Supabase.';
+      return 'Koneksi ke Firebase gagal. Periksa internet atau konfigurasi Firebase Anda.';
     }
     return fallbackMsg ? `${fallbackMsg} (${message || 'unknown error'})` : (message || 'Terjadi kesalahan.');
   }

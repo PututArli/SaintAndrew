@@ -6,338 +6,301 @@
 <title>Profil - Paroki Margo Agung</title>
 <meta name="description" content="Profil dan sejarah Paroki Santo Andreas Rasul Margo Agung, dari transmigrasi hingga menjadi paroki mandiri.">
 <link rel="icon" href="assets/crossIcon.png" type="image/png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-config.js?v=1787122903"></script>
-<script src="js/site-content.js"></script>
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261127">
 </head>
 <body class="flex flex-col min-h-screen">
-<script src="js/page-loader.js?v=1787122903"></script>
+<script src="js/page-loader.js?v=20261127"></script>
 
 <modern-navbar active-page="profil.html"></modern-navbar>
 
-<main class="flex-grow">
+<main id="main-content" class="flex-grow">
 
-  <!-- Page Hero -->
-  <div class="page-hero">
-    <div class="page-hero-title animate-fade-in" id="profile-hero-title">Profil Paroki</div>
-    <p class="page-hero-subtitle animate-fade-in" id="profile-hero-subtitle">Mengenal lebih dalam sejarah dan organisasi Paroki Margo Agung</p>
-  </div>
+  <header class="page-hero">
+    <h1 class="page-hero-title" id="profile-hero-title">Profil Paroki</h1>
+    <p class="page-hero-subtitle" id="profile-hero-subtitle">Mengenal lebih dalam sejarah, pelindung rohani, dan struktur Paroki Margo Agung</p>
+  </header>
 
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-12 sm:space-y-16">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6 py-10 sm:py-16 space-y-14 sm:space-y-20">
 
-    <!-- ── Struktur Organisasi ── -->
     <section class="reveal">
-      <div class="text-center mb-10">
-        <h2 class="section-title mt-3" id="profile-org-title">Struktur <span>Organisasi</span> Gereja</h2>
-        <p class="text-gray-500 text-sm mt-3 max-w-2xl mx-auto" id="profile-org-subtitle">Layaknya sebuah organisasi, Gereja Katolik memiliki hierarki yang teratur dari tingkat keuskupan hingga komunitas basis.</p>
+      <div class="mb-8">
+        <span class="section-kicker" id="profile-org-badge">Organisasi Gereja</span>
+        <h2 class="section-title" id="profile-org-title">Struktur <span>Organisasi</span> Gereja</h2>
+        <p class="text-sm mt-2 max-w-2xl" style="color:var(--ink-soft)" id="profile-org-subtitle">
+          Gereja Katolik memiliki susunan pelayanan pastoral yang teratur dari tingkat keuskupan hingga komunitas basis.
+        </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-        <div class="glass-card p-8 hover:scale-[1.02] transition-transform reveal reveal-left">
-          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mb-5 font-bold" style="background:var(--gold-muted);color:var(--gold)">✝</div>
+        <div class="card p-7 sm:p-8">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold mb-5" style="background:var(--gold-muted);color:var(--gold)" aria-hidden="true">✝</div>
           <h3 class="text-xl font-bold mb-3" style="color:var(--ink)" id="profile-paroki-heading">Apa itu Paroki?</h3>
           <div class="divider-gold mb-4"></div>
           <p class="text-sm leading-relaxed" style="color:var(--ink-soft)">
-            <strong class="font-bold" style="color:var(--ink)">Paroki</strong> <span id="profile-paroki-text">adalah badan komunitas kaum beriman kristiani yang dibentuk secara tetap dalam wilayah keuskupan. Reksa pastoral dipercayakan kepada Pastor Kepala Paroki di bawah otoritas Uskup wilayah — berfungsi sebagai tempat koordinasi administrasi, kepengurusan, dan layanan sakramental di daerahnya.</span>
+            <strong class="font-bold" style="color:var(--ink)">Paroki</strong> <span id="profile-paroki-text">adalah badan komunitas kaum beriman kristiani yang dibentuk secara tetap dalam wilayah keuskupan. Reksa pastoral dipercayakan kepada Pastor Kepala Paroki di bawah otoritas Uskup wilayah, berfungsi sebagai pusat koordinasi administrasi, kepengurusan, dan layanan sakramental.</span>
           </p>
         </div>
 
-        <div class="glass-card p-8 hover:scale-[1.02] transition-transform reveal reveal-right">
-          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-xl font-bold mb-5" style="background:var(--gold-muted);color:var(--gold)">✝</div>
+        <div class="card p-7 sm:p-8">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold mb-5" style="background:var(--gold-muted);color:var(--gold)" aria-hidden="true">✝</div>
           <h3 class="text-xl font-bold mb-3" style="color:var(--ink)" id="profile-stasi-heading">Apa itu Stasi?</h3>
           <div class="divider-gold mb-4"></div>
           <p class="text-sm leading-relaxed" style="color:var(--ink-soft)">
-            <strong class="font-bold" style="color:var(--ink)">Stasi</strong> <span id="profile-stasi-text">adalah unit struktural di bawah naungan paroki yang mewadahi komunitas umat beriman yang tersebar di berbagai wilayah. Stasi memiliki kapel atau bangunan peribadatan sendiri dan dikelola oleh pengurus inti lokal bersama pastor paroki.</span>
+            <strong class="font-bold" style="color:var(--ink)">Stasi</strong> <span id="profile-stasi-text">adalah unit struktural di bawah naungan paroki yang mewadahi komunitas umat beriman yang tersebar di berbagai wilayah. Stasi memiliki kapel atau bangunan peribadatan sendiri dan dikelola oleh pengurus lokal bersama pastor paroki.</span>
           </p>
         </div>
-
       </div>
     </section>
 
-    <!-- ── Aesthetic Divider ── -->
-    <!-- ── Visi & Misi ── -->
     <section class="reveal">
-      <div class="text-center mb-10">
-        <h2 class="section-title mt-3" id="profile-vision-title">Visi &amp; <span>Misi</span> Paroki</h2>
-        </div>
+      <div class="mb-8">
+        <span class="section-kicker" id="profile-vision-badge">Arah &amp; Tujuan</span>
+        <h2 class="section-title" id="profile-vision-title">Visi &amp; <span>Misi</span> Paroki</h2>
+      </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-        <!-- Visi -->
-        <div class="devotion-card reveal reveal-left">
-          <div class="mb-5 flex items-center gap-3">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-lg font-bold" style="background:rgba(184,134,11,0.2);border:1px solid rgba(184,134,11,0.3);color:var(--gold-light)">✦</div>
-            <div>
-              <div class="text-xs font-bold uppercase tracking-widest" style="color:var(--gold-light)" id="profile-vision-label">Visi</div>
-              <div class="font-bold text-white text-lg" id="profile-vision-heading">Tujuan Jangka Panjang</div>
-            </div>
+        <div class="devotion-card flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-widest mb-1" style="color:#E5C158" id="profile-vision-label">Visi</div>
+            <h3 class="font-bold text-white text-xl mb-4" id="profile-vision-heading">Tujuan Jangka Panjang</h3>
+            <p class="leading-relaxed text-sm sm:text-base" style="color:rgba(246,243,236,0.88)" id="profile-vision-text">
+              Menjadi persekutuan umat beriman yang berlandaskan Ekaristi, mandiri, misioner, dan berbelarasa terhadap sesama yang miskin dan menderita di tengah masyarakat yang majemuk.
+            </p>
           </div>
-          <p class="text-white/80 leading-relaxed text-sm" id="profile-vision-text">
-            Menjadi persekutuan umat beriman yang berlandaskan Ekaristi, mandiri, misioner, dan berbelarasa terhadap sesama yang miskin dan menderita di tengah masyarakat yang majemuk.
-          </p>
         </div>
 
-        <!-- Misi -->
-        <div class="glass-card p-8 reveal reveal-right">
-          <div class="mb-5 flex items-center gap-3">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl font-bold" style="background:var(--gold-muted);color:var(--gold)">✦</div>
-            <div>
-              <div class="text-xs font-bold uppercase tracking-widest" style="color:var(--gold)" id="profile-mission-label">Misi</div>
-              <div class="font-bold text-xl" style="color:var(--ink)" id="profile-mission-heading">Langkah Nyata</div>
-            </div>
-          </div>
-          <ul class="space-y-3">
+        <div class="card p-7 sm:p-8">
+          <div class="text-xs font-bold uppercase tracking-widest mb-1" style="color:var(--gold)" id="profile-mission-label">Misi</div>
+          <h3 class="font-bold text-xl mb-5" style="color:var(--ink)" id="profile-mission-heading">Langkah Nyata</h3>
+          <ol class="space-y-4 list-none">
             <li class="flex items-start gap-3 text-sm" style="color:var(--ink-soft)">
-              <span class="mt-0.5 text-lg flex-shrink-0" style="color:var(--gold)">✦</span>
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0" style="background:var(--gold-muted);color:var(--gold)">01</span>
               <span id="profile-mission-item-1">Menghidupkan kelompok kategorial dan wilayah/stasi melalui pendalaman iman.</span>
             </li>
             <li class="flex items-start gap-3 text-sm" style="color:var(--ink-soft)">
-              <span class="mt-0.5 text-lg flex-shrink-0" style="color:var(--gold)">✦</span>
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0" style="background:var(--gold-muted);color:var(--gold)">02</span>
               <span id="profile-mission-item-2">Meningkatkan kepedulian sosial terhadap umat yang kurang mampu.</span>
             </li>
             <li class="flex items-start gap-3 text-sm" style="color:var(--ink-soft)">
-              <span class="mt-0.5 text-lg flex-shrink-0" style="color:var(--gold)">✦</span>
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0" style="background:var(--gold-muted);color:var(--gold)">03</span>
               <span id="profile-mission-item-3">Membangun dialog dan kerjasama yang baik dengan umat beragama lain.</span>
             </li>
-          </ul>
+          </ol>
         </div>
-
       </div>
     </section>
 
-    <!-- ── Aesthetic Divider ── -->
-    <!-- ── Santo & Santa Pelindung Stasi & Paroki ── -->
     <section class="reveal">
-      <div class="text-center mb-10">
-        <h2 class="section-title mt-3" id="profile-saints-title">Santo &amp; Santa <span>Pelindung</span></h2>
-        <p class="text-sm mt-3 max-w-2xl mx-auto" style="color:var(--stone)" id="profile-saints-subtitle">
-          Mengenal riwayat hidup dan keteladanan iman para kudus pelindung gereja paroki serta stasi-stasi di lingkungan Paroki Santo Andreas Rasul Margo Agung.
+      <div class="mb-8">
+        <span class="section-kicker" id="profile-saints-badge">Pelindung Rohani</span>
+        <h2 class="section-title" id="profile-saints-title">Santo &amp; Santa <span>Pelindung</span></h2>
+        <p class="text-sm mt-2 max-w-2xl" style="color:var(--ink-soft)" id="profile-saints-subtitle">
+          Mengenal riwayat hidup dan keteladanan iman para kudus pelindung gereja paroki serta stasi-stasi di Paroki Santo Andreas Rasul Margo Agung.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- 1. Santo Andreas Rasul -->
-        <div class="glass-card p-6 flex flex-col justify-between reveal delay-1 hover:shadow-lg transition-all border border-[rgba(201,168,76,0.25)]">
+        <article class="card p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold flex-shrink-0" style="background:var(--gold-muted);color:var(--gold);border:1px solid rgba(201,168,76,0.25)">✝</div>
-              <span class="inline-flex items-center text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider whitespace-nowrap flex-shrink-0" style="background:rgba(201,168,76,0.12);color:var(--gold);border:1px solid rgba(201,168,76,0.22)">Pesta: 30 Nov</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider" style="color:var(--gold)">Gereja Paroki Margo Agung</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md whitespace-nowrap" style="background:var(--gold-muted);color:var(--gold)">Pesta: 30 Nov</span>
             </div>
-            <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--gold)">Gereja Paroki Margo Agung</div>
-            <h3 class="text-lg font-bold mb-2" style="color:var(--ink)">Santo Andreas Rasul</h3>
-            <div class="text-xs font-semibold mb-3" style="color:var(--stone)">Rasul Pertama &amp; Saudara Simon Petrus</div>
-            <p class="text-xs leading-relaxed text-gray-600 mb-4" style="text-align:justify">
-              Andreas adalah nelayan dari Betsaida dan salah satu murid pertama yang dipanggil Yesus. Ia memiliki teladan luar biasa dalam selalu membawa orang lain kepada Kristus—ia mempertemukan Petrus kepada Sang Mesias dan membawa anak pemilik lima roti serta dua ikan ke hadapan Yesus. Andreas mewartakan Injil hingga ke Yunani dan wafat sebagai martir di kayu salib berbentuk silang huruf "X" (Salib Santo Andreas) karena merasa tidak pantas disalibkan serupa dengan Kristus.
+            <h3 class="text-lg font-bold mb-1" style="color:var(--ink)">Santo Andreas Rasul</h3>
+            <div class="text-xs font-semibold mb-3" style="color:var(--ink-muted)">Rasul Pertama &amp; Saudara Simon Petrus</div>
+            <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color:var(--ink-soft)">
+              Andreas adalah nelayan dari Betsaida dan salah satu murid pertama yang dipanggil Yesus. Ia memiliki teladan luar biasa dalam membawa orang lain kepada Kristus, mempertemukan Petrus dengan Sang Mesias serta membawa anak pemilik lima roti dan dua ikan ke hadapan Yesus. Andreas mewartakan Injil hingga ke Yunani dan wafat sebagai martir di kayu salib berbentuk silang huruf "X" (Salib Santo Andreas).
             </p>
           </div>
-          <div class="pt-3 border-t text-[11px] font-medium flex items-center gap-1.5" style="border-color:var(--border);color:var(--stone)">
-            <strong>Keteladanan:</strong> Semangat merangkul &amp; membawa sesama kepada Tuhan
+          <div class="pt-3 border-t text-xs" style="border-color:var(--border);color:var(--ink-muted)">
+            <strong style="color:var(--ink)">Keteladanan:</strong> Semangat merangkul dan membawa sesama kepada Tuhan
           </div>
-        </div>
+        </article>
 
-        <!-- 2. Santa Maria -->
-        <div class="glass-card p-6 flex flex-col justify-between reveal delay-2 hover:shadow-lg transition-all border border-[rgba(201,168,76,0.25)]">
+        <article class="card p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold flex-shrink-0" style="background:var(--gold-muted);color:var(--gold);border:1px solid rgba(201,168,76,0.25)">✝</div>
-              <span class="inline-flex items-center text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider whitespace-nowrap flex-shrink-0" style="background:rgba(201,168,76,0.12);color:var(--gold);border:1px solid rgba(201,168,76,0.22)">Pesta: 1 Jan &amp; 15 Ags</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider" style="color:var(--gold)">Stasi Marga Lestari</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md whitespace-nowrap" style="background:var(--gold-muted);color:var(--gold)">1 Jan &amp; 15 Ags</span>
             </div>
-            <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--gold)">Stasi Marga Lestari</div>
-            <h3 class="text-lg font-bold mb-2" style="color:var(--ink)">Santa Perawan Maria</h3>
-            <div class="text-xs font-semibold mb-3" style="color:var(--stone)">Bunda Yesus Kristus &amp; Teladan Iman Sempurna</div>
-            <p class="text-xs leading-relaxed text-gray-600 mb-4" style="text-align:justify">
-              Santa Maria adalah Ibunda Yesus Kristus dan teladan ketaatan iman tertinggi bagi Gereja. Melalui kerendahan hatinya mengucapkan <em>"Fiat"</em> (Terjadilah padaku menurut kehendak-Mu), karya penebusan Allah masuk ke dunia. Maria setia menyertai perjalanan Kristus sejak palungan di Betlehem hingga kaki salib di Golgota, serta senantiasa mendoakan para rasul. Di Marga Lestari, devosi Bunda Maria terinspirasi dari Sendang Sono sebagai pelindung umat.
+            <h3 class="text-lg font-bold mb-1" style="color:var(--ink)">Santa Perawan Maria</h3>
+            <div class="text-xs font-semibold mb-3" style="color:var(--ink-muted)">Bunda Yesus Kristus &amp; Teladan Iman</div>
+            <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color:var(--ink-soft)">
+              Santa Maria adalah Ibunda Yesus Kristus dan teladan ketaatan iman tertinggi bagi Gereja. Melalui kerendahan hatinya mengucapkan <em>"Fiat"</em>, karya penebusan Allah masuk ke dunia. Di Marga Lestari, devosi Bunda Maria terinspirasi dari Sendang Sono sebagai pelindung umat.
             </p>
           </div>
-          <div class="pt-3 border-t text-[11px] font-medium flex items-center gap-1.5" style="border-color:var(--border);color:var(--stone)">
-            <strong>Keteladanan:</strong> Ketaatan tulus, kerendahan hati, &amp; doa yang hening
+          <div class="pt-3 border-t text-xs" style="border-color:var(--border);color:var(--ink-muted)">
+            <strong style="color:var(--ink)">Keteladanan:</strong> Ketaatan tulus, kerendahan hati, dan doa yang hening
           </div>
-        </div>
+        </article>
 
-        <!-- 3. Tritunggal Mahakudus -->
-        <div class="glass-card p-6 flex flex-col justify-between reveal delay-3 hover:shadow-lg transition-all border border-[rgba(201,168,76,0.25)]">
+        <article class="card p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold flex-shrink-0" style="background:var(--gold-muted);color:var(--gold);border:1px solid rgba(201,168,76,0.25)">✝</div>
-              <span class="inline-flex items-center text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider whitespace-nowrap flex-shrink-0" style="background:rgba(201,168,76,0.12);color:var(--gold);border:1px solid rgba(201,168,76,0.22)">Pesta: Trinitas (Mei/Juni)</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider" style="color:var(--gold)">Stasi Rejomulyo</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md whitespace-nowrap" style="background:var(--gold-muted);color:var(--gold)">Trinitas</span>
             </div>
-            <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--gold)">Stasi Rejomulyo</div>
-            <h3 class="text-lg font-bold mb-2" style="color:var(--ink)">Tritunggal Mahakudus</h3>
-            <div class="text-xs font-semibold mb-3" style="color:var(--stone)">Misteri Sentral Iman: Bapa, Putra, &amp; Roh Kudus</div>
-            <p class="text-xs leading-relaxed text-gray-600 mb-4" style="text-align:justify">
-              Tritunggal Mahakudus merupakan pokok iman Kristiani paling agung: Satu Allah yang esa dalam Tiga Pribadi Ilahi yang sehakikat—Allah Bapa Pencipta, Allah Putra Penebus, dan Allah Roh Kudus Pengudus. Ketiganya hidup dalam persekutuan kasih dan kesatuan yang sempurna. Hari rayanya dirayakan setiap hari Minggu pertama setelah Hari Raya Pentakosta (antara akhir Mei hingga Juni). Misteri kasih ini menginspirasi umat Stasi Rejomulyo untuk senantiasa hidup rukun dan bergotong-royong bersama masyarakat.
+            <h3 class="text-lg font-bold mb-1" style="color:var(--ink)">Tritunggal Mahakudus</h3>
+            <div class="text-xs font-semibold mb-3" style="color:var(--ink-muted)">Bapa, Putra, &amp; Roh Kudus</div>
+            <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color:var(--ink-soft)">
+              Tritunggal Mahakudus merupakan pokok iman Kristiani paling agung: Satu Allah yang esa dalam Tiga Pribadi Ilahi yang sehakikat, yakni Allah Bapa Pencipta, Allah Putra Penebus, dan Allah Roh Kudus Pengudus. Misteri kasih ini menginspirasi umat Stasi Rejomulyo untuk hidup rukun dan bergotong-royong.
             </p>
           </div>
-          <div class="pt-3 border-t text-[11px] font-medium flex items-center gap-1.5" style="border-color:var(--border);color:var(--stone)">
-            <strong>Keteladanan:</strong> Kesatuan kasih, keharmonisan, &amp; kerukunan sejati
+          <div class="pt-3 border-t text-xs" style="border-color:var(--border);color:var(--ink-muted)">
+            <strong style="color:var(--ink)">Keteladanan:</strong> Kesatuan kasih, keharmonisan, dan kerukunan sejati
           </div>
-        </div>
+        </article>
 
-        <!-- 4. Santo Stefanus -->
-        <div class="glass-card p-6 flex flex-col justify-between reveal delay-1 hover:shadow-lg transition-all border border-[rgba(201,168,76,0.25)]">
+        <article class="card p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold flex-shrink-0" style="background:var(--gold-muted);color:var(--gold);border:1px solid rgba(201,168,76,0.25)">✝</div>
-              <span class="inline-flex items-center text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider whitespace-nowrap flex-shrink-0" style="background:rgba(201,168,76,0.12);color:var(--gold);border:1px solid rgba(201,168,76,0.22)">Pesta: 26 Des</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider" style="color:var(--gold)">Stasi Sindangsari</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md whitespace-nowrap" style="background:var(--gold-muted);color:var(--gold)">Pesta: 26 Des</span>
             </div>
-            <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--gold)">Stasi Sindangsari</div>
-            <h3 class="text-lg font-bold mb-2" style="color:var(--ink)">Santo Stefanus</h3>
-            <div class="text-xs font-semibold mb-3" style="color:var(--stone)">Protomartir (Martir Pertama) &amp; Diakon Gereja</div>
-            <p class="text-xs leading-relaxed text-gray-600 mb-4" style="text-align:justify">
-              Santo Stefanus adalah protomartir (martir pertama dalam sejarah kekristenan) dan salah satu dari 7 diakon pertama jemaat Yerusalem yang melayani kaum miskin. Dipenuhi karunia Roh Kudus, ia berani bersaksi tentang Yesus. Saat dirajam batu hingga wafat, ia meneladani Kristus dengan berseru mendoakan para penganiayanya: <em>"Tuhan, janganlah tanggungkan dosa ini kepada mereka!"</em>
+            <h3 class="text-lg font-bold mb-1" style="color:var(--ink)">Santo Stefanus</h3>
+            <div class="text-xs font-semibold mb-3" style="color:var(--ink-muted)">Protomartir &amp; Diakon Gereja</div>
+            <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color:var(--ink-soft)">
+              Santo Stefanus adalah martir pertama dalam sejarah kekristenan dan salah satu dari tujuh diakon pertama jemaat Yerusalem yang melayani kaum miskin. Saat dirajam batu hingga wafat, ia meneladani Kristus dengan berseru mendoakan para penganiayanya.
             </p>
           </div>
-          <div class="pt-3 border-t text-[11px] font-medium flex items-center gap-1.5" style="border-color:var(--border);color:var(--stone)">
-            <strong>Keteladanan:</strong> Keberanian bersaksi &amp; pengampunan tanpa dendam
+          <div class="pt-3 border-t text-xs" style="border-color:var(--border);color:var(--ink-muted)">
+            <strong style="color:var(--ink)">Keteladanan:</strong> Keberanian bersaksi dan pengampunan tanpa dendam
           </div>
-        </div>
+        </article>
 
-        <!-- 5. Santo Fransiskus Xaverius -->
-        <div class="glass-card p-6 flex flex-col justify-between reveal delay-2 hover:shadow-lg transition-all border border-[rgba(201,168,76,0.25)]">
+        <article class="card p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold flex-shrink-0" style="background:var(--gold-muted);color:var(--gold);border:1px solid rgba(201,168,76,0.25)">✝</div>
-              <span class="inline-flex items-center text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider whitespace-nowrap flex-shrink-0" style="background:rgba(201,168,76,0.12);color:var(--gold);border:1px solid rgba(201,168,76,0.22)">Pesta: 3 Des</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider" style="color:var(--gold)">Stasi Jatimulyo Perdana</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md whitespace-nowrap" style="background:var(--gold-muted);color:var(--gold)">Pesta: 3 Des</span>
             </div>
-            <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--gold)">Stasi Jatimulyo Perdana</div>
-            <h3 class="text-lg font-bold mb-2" style="color:var(--ink)">Santo Fransiskus Xaverius</h3>
-            <div class="text-xs font-semibold mb-3" style="color:var(--stone)">Misionaris Agung &amp; Pelindung Misi Sedunia</div>
-            <p class="text-xs leading-relaxed text-gray-600 mb-4" style="text-align:justify">
-              Imam misionaris Yesuit asal Navarra (Spanyol) dan rekan seperjuangan Santo Ignatius Loyola. Dikenal sebagai salah satu misionaris terbesar sepanjang masa, ia mengarungi samudera ke India, Kepulauan Maluku Nusantara (Ambon, Ternate, Moro) pada 1546–1547, hingga Jepang. Dengan semangat <em>Ad Maiorem Dei Gloriam</em>, ia membaptis ribuan jiwa dan menabur benih iman Katolik.
+            <h3 class="text-lg font-bold mb-1" style="color:var(--ink)">Santo Fransiskus Xaverius</h3>
+            <div class="text-xs font-semibold mb-3" style="color:var(--ink-muted)">Misionaris Agung &amp; Pelindung Misi</div>
+            <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color:var(--ink-soft)">
+              Imam misionaris Yesuit asal Navarra dan rekan seperjuangan Santo Ignatius Loyola. Ia mengarungi samudera ke India, Kepulauan Maluku Nusantara pada 1546-1547, hingga Jepang dengan semangat <em>Ad Maiorem Dei Gloriam</em>.
             </p>
           </div>
-          <div class="pt-3 border-t text-[11px] font-medium flex items-center gap-1.5" style="border-color:var(--border);color:var(--stone)">
-            <strong>Keteladanan:</strong> Semangat misioner pantang menyerah demi kemuliaan Allah
+          <div class="pt-3 border-t text-xs" style="border-color:var(--border);color:var(--ink-muted)">
+            <strong style="color:var(--ink)">Keteladanan:</strong> Semangat misioner pantang menyerah demi kemuliaan Allah
           </div>
-        </div>
+        </article>
 
-        <!-- 6. Santo Yohanes De Britto -->
-        <div class="glass-card p-6 flex flex-col justify-between reveal delay-3 hover:shadow-lg transition-all border border-[rgba(201,168,76,0.25)]">
+        <article class="card p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold flex-shrink-0" style="background:var(--gold-muted);color:var(--gold);border:1px solid rgba(201,168,76,0.25)">✝</div>
-              <span class="inline-flex items-center text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider whitespace-nowrap flex-shrink-0" style="background:rgba(201,168,76,0.12);color:var(--gold);border:1px solid rgba(201,168,76,0.22)">Pesta: 4 Feb</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider" style="color:var(--gold)">Stasi Way Galih</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md whitespace-nowrap" style="background:var(--gold-muted);color:var(--gold)">Pesta: 4 Feb</span>
             </div>
-            <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--gold)">Stasi Way Galih</div>
-            <h3 class="text-lg font-bold mb-2" style="color:var(--ink)">Santo Yohanes De Britto</h3>
-            <div class="text-xs font-semibold mb-3" style="color:var(--stone)">Misionaris Yesuit &amp; Martir Pembela Perkawinan</div>
-            <p class="text-xs leading-relaxed text-gray-600 mb-4" style="text-align:justify">
-              Bangsawan istana Portugal yang meninggalkan kenyamanan hidup demi menjadi imam Yesuit dan misionaris di Madurai, India. Ia merintis inkulturasi dengan hidup berpakaian pertapa lokal (Pandaraswami) demi merangkul kaum kasta terendah. Pembelaannya yang teguh terhadap kekudusan sakramen perkawinan Kristiani menyebabkannya ditangkap dan gugur sebagai martir pemenggalan kepala.
+            <h3 class="text-lg font-bold mb-1" style="color:var(--ink)">Santo Yohanes De Britto</h3>
+            <div class="text-xs font-semibold mb-3" style="color:var(--ink-muted)">Misionaris Yesuit &amp; Martir</div>
+            <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color:var(--ink-soft)">
+              Bangsawan istana Portugal yang meninggalkan kenyamanan hidup demi menjadi imam Yesuit dan misionaris di Madurai, India. Ia merintis inkulturasi dengan hidup sederhana demi merangkul sesama serta membela kekudusan sakramen perkawinan.
             </p>
           </div>
-          <div class="pt-3 border-t text-[11px] font-medium flex items-center gap-1.5" style="border-color:var(--border);color:var(--stone)">
-            <strong>Keteladanan:</strong> Kerendahan hati berinkulturasi &amp; kesetiaan sakramen
+          <div class="pt-3 border-t text-xs" style="border-color:var(--border);color:var(--ink-muted)">
+            <strong style="color:var(--ink)">Keteladanan:</strong> Kerendahan hati berinkulturasi dan kesetiaan sakramen
           </div>
-        </div>
+        </article>
 
-        <!-- 7. Santo Yusuf -->
-        <div class="glass-card p-6 flex flex-col justify-between reveal delay-1 hover:shadow-lg transition-all border border-[rgba(201,168,76,0.25)]">
+        <article class="card p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold flex-shrink-0" style="background:var(--gold-muted);color:var(--gold);border:1px solid rgba(201,168,76,0.25)">✝</div>
-              <span class="inline-flex items-center text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider whitespace-nowrap flex-shrink-0" style="background:rgba(201,168,76,0.12);color:var(--gold);border:1px solid rgba(201,168,76,0.22)">Pesta: 19 Mar &amp; 1 Mei</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider" style="color:var(--gold)">Stasi Sukadamai</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md whitespace-nowrap" style="background:var(--gold-muted);color:var(--gold)">19 Mar &amp; 1 Mei</span>
             </div>
-            <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--gold)">Stasi Sukadamai</div>
-            <h3 class="text-lg font-bold mb-2" style="color:var(--ink)">Santo Yusuf</h3>
-            <div class="text-xs font-semibold mb-3" style="color:var(--stone)">Bapa Asuh Yesus &amp; Pelindung Gereja Universal</div>
-            <p class="text-xs leading-relaxed text-gray-600 mb-4" style="text-align:justify">
-              Pria yang tulus hati dan benar di hadapan Allah (<em>iustus</em>), suami Santa Maria, dan bapa asuh Yesus di bumi. Santo Yusuf melindungi Keluarga Kudus Nazaret dalam ketaatan penuh keheningan kepada petunjuk Allah. Sebagai tukang kayu yang jujur dan bersahaja, ia dinobatkan sebagai Pelindung Seluruh Gereja Universal, pelindung para buruh/pekerja, serta pelindung bapa keluarga beriman.
+            <h3 class="text-lg font-bold mb-1" style="color:var(--ink)">Santo Yusuf</h3>
+            <div class="text-xs font-semibold mb-3" style="color:var(--ink-muted)">Bapa Asuh Yesus &amp; Pelindung Gereja</div>
+            <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color:var(--ink-soft)">
+              Pria yang tulus hati dan benar di hadapan Allah, suami Santa Maria, dan bapa asuh Yesus di bumi. Sebagai tukang kayu yang jujur dan bersahaja, ia menjadi Pelindung Gereja Universal serta pelindung para pekerja dan keluarga beriman.
             </p>
           </div>
-          <div class="pt-3 border-t text-[11px] font-medium flex items-center gap-1.5" style="border-color:var(--border);color:var(--stone)">
-            <strong>Keteladanan:</strong> Ketaatan hening, kerja keras jujur, &amp; penjaga keluarga
+          <div class="pt-3 border-t text-xs" style="border-color:var(--border);color:var(--ink-muted)">
+            <strong style="color:var(--ink)">Keteladanan:</strong> Ketaatan hening, kerja keras jujur, dan penjaga keluarga
           </div>
-        </div>
+        </article>
 
-        <!-- 8. Santo Aloysius Gonzaga -->
-        <div class="glass-card p-6 flex flex-col justify-between reveal delay-2 hover:shadow-lg transition-all border border-[rgba(201,168,76,0.25)]">
+        <article class="card p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold flex-shrink-0" style="background:var(--gold-muted);color:var(--gold);border:1px solid rgba(201,168,76,0.25)">✝</div>
-              <span class="inline-flex items-center text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider whitespace-nowrap flex-shrink-0" style="background:rgba(201,168,76,0.12);color:var(--gold);border:1px solid rgba(201,168,76,0.22)">Pesta: 21 Juni</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider" style="color:var(--gold)">Stasi Pendowo</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md whitespace-nowrap" style="background:var(--gold-muted);color:var(--gold)">Pesta: 21 Juni</span>
             </div>
-            <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--gold)">Stasi Pendowo</div>
-            <h3 class="text-lg font-bold mb-2" style="color:var(--ink)">Santo Aloysius Gonzaga</h3>
-            <div class="text-xs font-semibold mb-3" style="color:var(--stone)">Pelindung Kaum Muda &amp; Para Pelajar</div>
-            <p class="text-xs leading-relaxed text-gray-600 mb-4" style="text-align:justify">
-              Pangeran bangsawan Italia yang menolak tahta kemewahan keluarga demi bergabung ke dalam Serikat Yesus. Hidupnya memancarkan kemurnian hati dan kedalaman doa. Saat wabah penyakit pes mematikan melanda Roma pada 1591, Aloysius dengan penuh belas kasih menggendong dan merawat pasien-pasien terlantar hingga ia tertular dan wafat pada usia 23 tahun.
+            <h3 class="text-lg font-bold mb-1" style="color:var(--ink)">Santo Aloysius Gonzaga</h3>
+            <div class="text-xs font-semibold mb-3" style="color:var(--ink-muted)">Pelindung Kaum Muda &amp; Pelajar</div>
+            <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color:var(--ink-soft)">
+              Pangeran bangsawan Italia yang menolak kemewahan demi bergabung ke dalam Serikat Yesus. Saat wabah pes melanda Roma pada 1591, Aloysius merawat pasien-pasien terlantar dengan penuh belas kasih hingga wafat pada usia 23 tahun.
             </p>
           </div>
-          <div class="pt-3 border-t text-[11px] font-medium flex items-center gap-1.5" style="border-color:var(--border);color:var(--stone)">
-            <strong>Keteladanan:</strong> Kemurnian hati, bela rasa tanpa pamrih, &amp; semangat muda
+          <div class="pt-3 border-t text-xs" style="border-color:var(--border);color:var(--ink-muted)">
+            <strong style="color:var(--ink)">Keteladanan:</strong> Kemurnian hati, bela rasa tanpa pamrih, dan semangat muda
           </div>
-        </div>
+        </article>
 
-        <!-- 9. Santo Petrus -->
-        <div class="glass-card p-6 flex flex-col justify-between reveal delay-3 hover:shadow-lg transition-all border border-[rgba(201,168,76,0.25)]">
+        <article class="card p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold flex-shrink-0" style="background:var(--gold-muted);color:var(--gold);border:1px solid rgba(201,168,76,0.25)">✝</div>
-              <span class="inline-flex items-center text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider whitespace-nowrap flex-shrink-0" style="background:rgba(201,168,76,0.12);color:var(--gold);border:1px solid rgba(201,168,76,0.22)">Pesta: 29 Juni &amp; 22 Feb</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider" style="color:var(--gold)">Stasi Purwotani</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md whitespace-nowrap" style="background:var(--gold-muted);color:var(--gold)">29 Juni &amp; 22 Feb</span>
             </div>
-            <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--gold)">Stasi Purwotani</div>
-            <h3 class="text-lg font-bold mb-2" style="color:var(--ink)">Santo Petrus (Rasul)</h3>
-            <div class="text-xs font-semibold mb-3" style="color:var(--stone)">Pemimpin Para Rasul &amp; Uskup Roma Pertama (Paus)</div>
-            <p class="text-xs leading-relaxed text-gray-600 mb-4" style="text-align:justify">
-              Simon Petrus adalah nelayan dari Galilea yang dipanggil Yesus menjadi "penjala manusia" dan batu karang dasar berdirinya Gereja. Sebagai pemimpin para rasul dan Paus perdana, transformasi iman Petrus menunjukkan bagaimana rahmat Tuhan menguatkan manusia rapuh menjadi gembala berani yang wafat sebagai martir disalib terbalik di Bukit Vatikan, Roma.
+            <h3 class="text-lg font-bold mb-1" style="color:var(--ink)">Santo Petrus Rasul</h3>
+            <div class="text-xs font-semibold mb-3" style="color:var(--ink-muted)">Pemimpin Para Rasul &amp; Paus Pertama</div>
+            <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color:var(--ink-soft)">
+              Simon Petrus adalah nelayan dari Galilea yang dipanggil Yesus menjadi penjala manusia dan batu karang dasar berdirinya Gereja. Transformasi imannya menunjukkan bagaimana rahmat Tuhan menguatkan manusia menjadi gembala yang berani.
             </p>
           </div>
-          <div class="pt-3 border-t text-[11px] font-medium flex items-center gap-1.5" style="border-color:var(--border);color:var(--stone)">
-            <strong>Keteladanan:</strong> Kepemimpinan penggembalaan &amp; keteguhan iman bangkit dari kerapuhan
+          <div class="pt-3 border-t text-xs" style="border-color:var(--border);color:var(--ink-muted)">
+            <strong style="color:var(--ink)">Keteladanan:</strong> Kepemimpinan penggembalaan dan keteguhan iman
           </div>
-        </div>
-
+        </article>
       </div>
     </section>
 
-    <!-- ── Aesthetic Divider ── -->
-    <!-- ── Sejarah Paroki ── -->
     <section class="reveal">
-      <div class="text-center mb-10">
-        <h2 class="section-title mt-3" id="profile-history-title">Sejarah <span>Paroki</span></h2>
-        </div>
+      <div class="mb-8">
+        <span class="section-kicker" id="profile-history-badge">Perjalanan Iman</span>
+        <h2 class="section-title" id="profile-history-title">Sejarah <span>Paroki</span></h2>
+      </div>
 
-      <!-- Timeline -->
-      <div class="glass-card p-8 md:p-12">
-        <div class="space-y-10">
-
-          <!-- Timeline item -->
-          <div class="flex gap-6 reveal reveal-left">
+      <div class="card p-7 sm:p-10">
+        <div class="space-y-8">
+          <div class="flex gap-5">
             <div class="flex flex-col items-center">
-              <div class="w-12 h-12 rounded-full flex items-center justify-center font-black text-white text-sm flex-shrink-0" style="background:var(--ink)" id="profile-history-year-1">1961</div>
-              <div class="w-0.5 flex-1 mt-3" style="background:var(--border)"></div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-white text-sm flex-shrink-0" style="background:var(--ink)" id="profile-history-year-1">1961</div>
+              <div class="w-px flex-1 mt-3" style="background:var(--border)"></div>
             </div>
-            <div class="pb-8">
+            <div class="pb-4">
               <h3 class="font-bold text-lg mb-2" style="color:var(--ink)" id="profile-history-title-1">Asal Usul Umat</h3>
-              <p class="text-sm leading-relaxed" style="color:var(--ink-soft)" id="profile-history-text-1">Akar umat Katolik di wilayah ini sebagian besar berasal dari para transmigran korban letusan Gunung Merapi dari Jawa Tengah serta para pekerja kebun PTPN 7. Rombongan pertama tiba di penampungan pada 27 Juni 1961. Pelayanan pastoral awalnya diberikan oleh para imam misionaris SCJ dari Tanjung Karang.</p>
+              <p class="text-sm leading-relaxed" style="color:var(--ink-soft)" id="profile-history-text-1">
+                Akar umat Katolik di wilayah ini sebagian besar berasal dari para transmigran korban letusan Gunung Merapi dari Jawa Tengah serta para pekerja kebun PTPN 7. Rombongan pertama tiba di penampungan pada 27 Juni 1961. Pelayanan pastoral awalnya diberikan oleh para imam misionaris SCJ dari Tanjung Karang.
+              </p>
             </div>
           </div>
 
-          <div class="flex gap-6 reveal reveal-left" style="transition-delay:0.1s">
+          <div class="flex gap-5">
             <div class="flex flex-col items-center">
-              <div class="w-12 h-12 rounded-full flex items-center justify-center font-black text-white text-sm flex-shrink-0" style="background:var(--ink)" id="profile-history-year-2">1964</div>
-              <div class="w-0.5 flex-1 mt-3" style="background:var(--border)"></div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-white text-sm flex-shrink-0" style="background:var(--ink)" id="profile-history-year-2">1964</div>
+              <div class="w-px flex-1 mt-3" style="background:var(--border)"></div>
             </div>
-            <div class="pb-8">
+            <div class="pb-4">
               <h3 class="font-bold text-lg mb-2" style="color:var(--ink)" id="profile-history-title-2">Pembangunan Gereja</h3>
-              <p class="text-sm leading-relaxed" style="color:var(--ink-soft)" id="profile-history-text-2">Gereja pertama berbentuk semi permanen selesai dibangun pada 1962–1963 di atas tanah seluas ¾ hektar di Blok C. Gereja tersebut diresmikan oleh Bapa Uskup Hermelink Gentiaras SCJ pada 27 Juni 1964. Rehabilitasi menjadi bangunan permanen seluas 528 m² dilakukan saat masih berstatus stasi di bawah Paroki Kedaton.</p>
+              <p class="text-sm leading-relaxed" style="color:var(--ink-soft)" id="profile-history-text-2">
+                Gereja pertama berbentuk semi permanen selesai dibangun pada 1962-1963 di atas tanah seluas 3/4 hektar di Blok C. Gereja tersebut diresmikan oleh Bapa Uskup Hermelink Gentiaras SCJ pada 27 Juni 1964. Rehabilitasi menjadi bangunan permanen seluas 528 m2 dilakukan saat masih berstatus stasi di bawah Paroki Kedaton.
+              </p>
             </div>
           </div>
 
-          <div class="flex gap-6 reveal reveal-left" style="transition-delay:0.2s">
+          <div class="flex gap-5">
             <div class="flex flex-col items-center">
-              <div class="w-12 h-12 rounded-full flex items-center justify-center font-black text-sm flex-shrink-0" style="background:var(--gold);color:white" id="profile-history-year-3">2005</div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0 text-white" style="background:var(--gold)" id="profile-history-year-3">2005</div>
             </div>
             <div>
               <h3 class="font-bold text-lg mb-2" style="color:var(--ink)" id="profile-history-title-3">Peningkatan Status Paroki</h3>
-              <p class="text-sm leading-relaxed" style="color:var(--ink-soft)" id="profile-history-text-3">Stasi Margo Agung ditetapkan sebagai Unit Pastoral sekitar tahun 1989. Statusnya resmi ditingkatkan menjadi <strong style="color:var(--gold)">Paroki pada 1 Januari 2005</strong> dengan Romo Yohanes Thedens Tana sebagai Pastor Paroki pertamanya. Data terakhir menunjukkan 217 KK dan 9 Lingkungan.</p>
+              <p class="text-sm leading-relaxed" style="color:var(--ink-soft)" id="profile-history-text-3">
+                Stasi Margo Agung ditetapkan sebagai Unit Pastoral sekitar tahun 1989. Statusnya resmi ditingkatkan menjadi <strong style="color:var(--gold)">Paroki pada 1 Januari 2005</strong> dengan Romo Yohanes Thedens Tana sebagai Pastor Paroki pertamanya, mencakup 9 lingkungan dan stasi.
+              </p>
             </div>
           </div>
-
         </div>
       </div>
     </section>
@@ -347,10 +310,12 @@
 
 <modern-footer></modern-footer>
 
-<script src="js/components/navbar.js"></script>
-<script src="js/components/footer.js"></script>
-<script src="js/components/ui-components.js"></script>
-<script src="js/script.js"></script>
-<script>document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){if(typeof window.hidePageLoader==="function")window.hidePageLoader();},200);});</script>
+<script src="js/supabase-config.js?v=20261127"></script>
+<script src="js/site-content.js?v=20261127"></script>
+<script src="js/components/navbar.js?v=20261127"></script>
+<script src="js/components/footer.js?v=20261127"></script>
+<script src="js/components/ui-components.js?v=20261127"></script>
+<script src="js/script.js?v=20261127"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){if(typeof window.hidePageLoader==='function')window.hidePageLoader();});</script>
 </body>
 </html>

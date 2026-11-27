@@ -7,36 +7,30 @@
 <meta name="description" content="Jadwal Misa dan pelayanan Sakramen di Paroki Santo Andreas Rasul Margo Agung, Lampung Selatan.">
 <link rel="icon" href="assets/crossIcon.png" type="image/png">
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261127">
 </head>
 <body class="flex flex-col min-h-screen">
-<script src="js/page-loader.js?v=1787122903"></script>
+<script src="js/page-loader.js?v=20261127"></script>
 
 <modern-navbar active-page="jadwal.html"></modern-navbar>
 
-<main class="flex-grow">
+<main id="main-content" class="flex-grow">
 
-  <!-- Page Hero -->
-  <div class="page-hero">
-    <div class="flex justify-center mb-4">
-      </div>
-    <div class="page-hero-title animate-fade-in">Jadwal Misa &amp; Pelayanan</div>
-    <p class="page-hero-subtitle animate-fade-in">Informasi waktu perayaan Ekaristi dan Sakramen Paroki Margo Agung</p>
-  </div>
+  <header class="page-hero">
+    <h1 class="page-hero-title">Jadwal Misa &amp; Pelayanan</h1>
+    <p class="page-hero-subtitle">Informasi waktu perayaan Ekaristi dan Sakramen Paroki Margo Agung</p>
+  </header>
 
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
+  <div class="max-w-5xl mx-auto px-5 sm:px-6 py-10 sm:py-14 space-y-12">
 
-
-    <!-- ── Gereja Paroki ── -->
     <section class="reveal">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
-        <!-- Left: Table Jadwal Utama -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
         <div class="lg:col-span-7">
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold" style="background:var(--gold-muted);color:var(--gold)">✝</div>
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold" style="background:var(--gold-muted);color:var(--gold)" aria-hidden="true">✝</div>
             <div>
-              <div class="text-xs font-bold uppercase tracking-widest" style="color:var(--gold)">Gereja Paroki Pusat</div>
+              <span class="text-xs font-bold uppercase tracking-widest block" style="color:var(--gold)">Gereja Paroki Pusat</span>
               <h2 class="font-bold text-xl" style="color:var(--ink)">Santo Andreas Rasul Margo Agung</h2>
             </div>
           </div>
@@ -47,42 +41,33 @@
                 <tr>
                   <th>Hari</th>
                   <th>Waktu</th>
-                  <th style="text-align:right">Keterangan</th>
+                  <th>Keterangan</th>
                 </tr>
               </thead>
               <tbody id="jadwalParokiBody">
                 <tr>
-                  <td class="font-medium" style="color:var(--ink)">Minggu</td>
-                  <td><span class="font-bold" style="color:var(--ink)">07:30 WIB</span></td>
-                  <td style="text-align:right"><span class="schedule-badge">Misa Umat</span></td>
+                  <td colspan="3" style="text-align:center;padding:1.5rem;color:var(--ink-soft)">Memuat jadwal gereja paroki...</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- Right: Info Misa Tambahan & Adorasi -->
         <div class="lg:col-span-5">
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold" style="background:var(--gold-muted);color:var(--gold)">✝</div>
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold" style="background:var(--gold-muted);color:var(--gold)" aria-hidden="true">✝</div>
             <div>
-              <div class="text-xs font-bold uppercase tracking-widest" style="color:var(--gold)">Info Tambahan</div>
+              <span class="text-xs font-bold uppercase tracking-widest block" style="color:var(--gold)">Info Tambahan</span>
               <h2 class="font-bold text-xl" style="color:var(--ink)">Misa Khusus &amp; Adorasi</h2>
             </div>
           </div>
 
-          <div class="glass-card p-5 sm:p-6" style="background:var(--surface);border:1px solid var(--border)">
-            <div id="misaKhususContainer" class="space-y-3 text-xs leading-relaxed" style="color:var(--ink-soft)">
-              <div class="p-3.5 rounded-xl transition-all" style="background:var(--bg-alt);border:1px solid var(--border)">
-                <div class="font-bold text-xs" style="color:var(--ink)">Misa Jumat Pertama</div>
-                <div class="text-[11px] font-semibold mt-0.5" style="color:var(--gold)">Setiap Jumat Pertama pkl 18:00 WIB</div>
-                <div class="text-[11px] text-gray-500 mt-1">Dilanjutkan Adorasi dan Salve Sakramen Mahakudus di Gereja Paroki.</div>
-              </div>
-
-              <div class="p-3.5 rounded-xl transition-all" style="background:var(--bg-alt);border:1px solid var(--border)">
-                <div class="font-bold text-xs" style="color:var(--ink)">Misa Lingkungan / Ujud Khusus</div>
-                <div class="text-[11px] font-semibold mt-0.5" style="color:var(--gold)">Sesuai Jadwal Wilayah &amp; Permohonan</div>
-                <div class="text-[11px] text-gray-500 mt-1">Dikoordinasikan bersama Ketua Lingkungan dan Sekretariat Paroki.</div>
+          <div class="card p-5">
+            <div id="misaKhususContainer" class="space-y-3 text-sm leading-relaxed" style="color:var(--ink-soft)">
+              <div class="p-3.5 rounded-xl" style="background:var(--bg-alt);border:1px solid var(--border)">
+                <div class="font-bold text-sm" style="color:var(--ink)">Misa Jumat Pertama</div>
+                <div class="text-xs font-semibold mt-0.5" style="color:var(--gold)">Setiap Jumat Pertama pkl 18:00 WIB</div>
+                <div class="text-xs mt-1" style="color:var(--ink-soft)">Dilanjutkan Adorasi dan Salve Sakramen Mahakudus di Gereja Paroki.</div>
               </div>
             </div>
           </div>
@@ -91,28 +76,25 @@
       </div>
     </section>
 
-    <!-- ── Aesthetic Divider ── -->
-    <!-- ── Jadwal Stasi ── -->
     <section class="reveal">
-      <div class="flex items-center gap-3 mb-4 sm:mb-5">
-        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-base font-bold" style="background:var(--gold-muted);color:var(--gold)">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--gold-muted);color:var(--gold)" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
         </div>
         <div>
-          <div class="text-xs font-bold uppercase tracking-widest" style="color:var(--gold)">Jadwal</div>
+          <span class="text-xs font-bold uppercase tracking-widest block" style="color:var(--gold)">Jadwal Wilayah</span>
           <h2 class="font-bold text-xl" style="color:var(--ink)">Misa Stasi</h2>
         </div>
       </div>
 
-      <div id="stasiJadwalGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4 sm:mb-5">
-        <div class="info-card" style="text-align:center;grid-column:1/-1;padding:2rem;color:var(--ink-soft);font-size:0.85rem">
-          Memuat jadwal stasi…
+      <div id="stasiJadwalGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+        <div class="card p-6 text-center text-sm" style="grid-column:1/-1;color:var(--ink-soft)">
+          Memuat jadwal stasi...
         </div>
       </div>
 
-      <!-- Info box -->
-      <div class="glass-card p-4 sm:p-5 flex items-start gap-3.5 reveal">
-        <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background:var(--gold-muted);color:var(--gold)">
+      <div class="card p-4 sm:p-5 flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background:var(--gold-muted);color:var(--gold)" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
         </div>
         <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--ink-soft)">
@@ -121,7 +103,6 @@
       </div>
     </section>
 
-    <!-- ── Callout Intensi Misa ── -->
     <callout-banner
       icon="✝"
       title="Pengajuan Intensi Misa &amp; Ujud Doa"
@@ -130,64 +111,56 @@
       btn-href="kontak.html">
     </callout-banner>
 
-    <!-- ── Aesthetic Divider ── -->
-    <!-- ── Pelayanan Sakramen ── -->
     <section class="reveal">
-      <div class="flex items-center gap-3 mb-4 sm:mb-5">
-        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold" style="background:var(--gold-muted);color:var(--gold)">✝</div>
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold" style="background:var(--gold-muted);color:var(--gold)" aria-hidden="true">✝</div>
         <div>
-          <div class="text-xs font-bold uppercase tracking-widest" style="color:var(--gold)">Pelayanan</div>
+          <span class="text-xs font-bold uppercase tracking-widest block" style="color:var(--gold)">Pelayanan</span>
           <h2 class="font-bold text-xl" style="color:var(--ink)">Sakramen</h2>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-        <div class="glass-card p-5 sm:p-6 hover:scale-[1.01] transition-transform">
-          <div class="flex items-center gap-3 mb-2.5">
-            <h4 class="font-bold text-base" style="color:var(--ink)">Sakramen Tobat / Rekonsiliasi</h4>
-          </div>
-          <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--ink-soft)">Setiap setengah jam sebelum perayaan Misa Minggu atau dengan perjanjian khusus melalui Pastor Paroki di sekretariat.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="card p-6">
+          <h3 class="font-bold text-base mb-2" style="color:var(--ink)">Sakramen Tobat / Rekonsiliasi</h3>
+          <p class="text-sm leading-relaxed" style="color:var(--ink-soft)">Setiap setengah jam sebelum perayaan Misa Minggu atau dengan perjanjian khusus melalui Pastor Paroki di sekretariat.</p>
         </div>
-        <div class="glass-card p-5 sm:p-6 hover:scale-[1.01] transition-transform">
-          <div class="flex items-center gap-3 mb-2.5">
-            <h4 class="font-bold text-base" style="color:var(--ink)">Sakramen Baptis Bayi</h4>
-          </div>
-          <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--ink-soft)">Minggu kedua setiap bulan genap. Pendaftaran maksimal 2 minggu sebelum pelaksanaan di sekretariat paroki.</p>
+        <div class="card p-6">
+          <h3 class="font-bold text-base mb-2" style="color:var(--ink)">Sakramen Baptis Bayi</h3>
+          <p class="text-sm leading-relaxed" style="color:var(--ink-soft)">Minggu kedua setiap bulan genap. Pendaftaran maksimal 2 minggu sebelum pelaksanaan di sekretariat paroki.</p>
         </div>
       </div>
     </section>
 
-    <!-- ── Aesthetic Divider ── -->
-    <!-- ── Tata Tertib & Panduan Menghadiri Misa ── -->
     <section class="reveal">
-      <div class="flex items-center gap-3 mb-4 sm:mb-5">
-        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold" style="background:var(--gold-muted);color:var(--gold)">✝</div>
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold" style="background:var(--gold-muted);color:var(--gold)" aria-hidden="true">✝</div>
         <div>
-          <div class="text-xs font-bold uppercase tracking-widest" style="color:var(--gold)">Tata Tertib</div>
+          <span class="text-xs font-bold uppercase tracking-widest block" style="color:var(--gold)">Tata Tertib</span>
           <h2 class="font-bold text-xl" style="color:var(--ink)">Panduan Menghadiri Perayaan Ekaristi</h2>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-        <div class="glass-card p-4 sm:p-5 hover:scale-[1.01] transition-transform">
-          <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold mb-2.5" style="background:var(--gold-muted);color:var(--gold)">01</div>
-          <h4 class="font-bold text-sm mb-1" style="color:var(--ink)">Kesiapan Hati &amp; Waktu</h4>
-          <p class="text-xs leading-relaxed" style="color:var(--ink-soft)">Hadir 15 menit sebelum perayaan Ekaristi dimulai untuk mempersiapkan batin dalam keheningan doa pribadi.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card p-5">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold mb-3" style="background:var(--gold-muted);color:var(--gold)">01</div>
+          <h3 class="font-bold text-sm mb-1.5" style="color:var(--ink)">Kesiapan Hati &amp; Waktu</h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--ink-soft)">Hadir 15 menit sebelum perayaan Ekaristi dimulai untuk mempersiapkan batin dalam doa pribadi.</p>
         </div>
-        <div class="glass-card p-4 sm:p-5 hover:scale-[1.01] transition-transform">
-          <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold mb-2.5" style="background:var(--gold-muted);color:var(--gold)">02</div>
-          <h4 class="font-bold text-sm mb-1" style="color:var(--ink)">Busana Pantas &amp; Sopan</h4>
-          <p class="text-xs leading-relaxed" style="color:var(--ink-soft)">Mengenakan pakaian yang rapi, pantas, dan bersahaja sebagai wujud hormat di hadapan Tuhan dan sesama umat.</p>
+        <div class="card p-5">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold mb-3" style="background:var(--gold-muted);color:var(--gold)">02</div>
+          <h3 class="font-bold text-sm mb-1.5" style="color:var(--ink)">Busana Pantas &amp; Sopan</h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--ink-soft)">Mengenakan pakaian yang rapi, pantas, dan bersahaja sebagai wujud hormat di hadapan Tuhan.</p>
         </div>
-        <div class="glass-card p-4 sm:p-5 hover:scale-[1.01] transition-transform">
-          <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold mb-2.5" style="background:var(--gold-muted);color:var(--gold)">03</div>
-          <h4 class="font-bold text-sm mb-1" style="color:var(--ink)">Puasa Ekaristi 1 Jam</h4>
-          <p class="text-xs leading-relaxed" style="color:var(--ink-soft)">Berpuasa dari makanan dan minuman (kecuali air putih dan obat) satu jam sebelum menyambut Komuni Kudus.</p>
+        <div class="card p-5">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold mb-3" style="background:var(--gold-muted);color:var(--gold)">03</div>
+          <h3 class="font-bold text-sm mb-1.5" style="color:var(--ink)">Puasa Ekaristi 1 Jam</h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--ink-soft)">Berpuasa dari makanan dan minuman (kecuali air putih dan obat) satu jam sebelum Komuni Kudus.</p>
         </div>
-        <div class="glass-card p-4 sm:p-5 hover:scale-[1.01] transition-transform">
-          <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold mb-2.5" style="background:var(--gold-muted);color:var(--gold)">04</div>
-          <h4 class="font-bold text-sm mb-1" style="color:var(--ink)">Keheningan Ibadat</h4>
-          <p class="text-xs leading-relaxed" style="color:var(--ink-soft)">Menonaktifkan nada dering ponsel dan menjaga suasana hening agar seluruh umat dapat beribadat dengan khidmat.</p>
+        <div class="card p-5">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold mb-3" style="background:var(--gold-muted);color:var(--gold)">04</div>
+          <h3 class="font-bold text-sm mb-1.5" style="color:var(--ink)">Keheningan Ibadat</h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--ink-soft)">Menonaktifkan nada dering ponsel dan menjaga suasana hening agar seluruh umat beribadat dengan khidmat.</p>
         </div>
       </div>
     </section>
@@ -197,25 +170,23 @@
 
 <modern-footer></modern-footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-config.js?v=1787122903"></script>
-<script src="js/site-content.js"></script>
-<script src="js/components/navbar.js"></script>
-<script src="js/components/footer.js"></script>
-<script src="js/components/ui-components.js"></script>
-<script src="js/script.js"></script>
+<script src="js/supabase-config.js?v=20261127"></script>
+<script src="js/site-content.js?v=20261127"></script>
+<script src="js/components/navbar.js?v=20261127"></script>
+<script src="js/components/footer.js?v=20261127"></script>
+<script src="js/components/ui-components.js?v=20261127"></script>
+<script src="js/script.js?v=20261127"></script>
 <script>
-// ── Load Jadwal from Supabase ──────────────────────
 const STASI_INFO = {
-  'margo-agung':  { label: 'Margo Agung',         sub: 'Santo Andreas Rasul' },
-  'marga-lestari':{ label: 'Marga Lestari',       sub: 'Santa Maria' },
-  'rejomulyo':    { label: 'Rejomulyo',            sub: 'Tritunggal Mahakudus' },
-  'sukadamai':    { label: 'Sukadamai',            sub: 'Santo Yusuf' },
-  'way-galih':    { label: 'Way Galih',            sub: 'S. Yohanes De Britto' },
-  'sindang-sari': { label: 'Sindang Sari',         sub: 'Santo Stefanus' },
-  'purwotani':    { label: 'Purwotani',            sub: 'Santo Petrus' },
-  'jatimulyo':    { label: 'Jatimulyo',            sub: 'S. Fransiskus Xaverius' },
-  'pendowo':      { label: 'Pendowo',              sub: 'Santo Aloysius' }
+  'margo-agung':  { label: 'Margo Agung',   sub: 'Santo Andreas Rasul' },
+  'marga-lestari':{ label: 'Marga Lestari', sub: 'Santa Maria' },
+  'rejomulyo':    { label: 'Rejomulyo',     sub: 'Tritunggal Mahakudus' },
+  'sukadamai':    { label: 'Sukadamai',     sub: 'Santo Yusuf' },
+  'way-galih':    { label: 'Way Galih',     sub: 'S. Yohanes De Britto' },
+  'sindang-sari': { label: 'Sindang Sari',  sub: 'Santo Stefanus' },
+  'purwotani':    { label: 'Purwotani',     sub: 'Santo Petrus' },
+  'jatimulyo':    { label: 'Jatimulyo',     sub: 'S. Fransiskus Xaverius' },
+  'pendowo':      { label: 'Pendowo',       sub: 'Santo Aloysius' }
 };
 
 (async () => {
@@ -226,86 +197,71 @@ const STASI_INFO = {
     if (error) throw error;
 
     if (!data || data.length === 0) {
-      if (parokiEl) parokiEl.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:1.5rem;color:var(--ink-soft);font-size:0.85rem">Belum ada jadwal gereja paroki.</td></tr>';
-      if (stasiEl) stasiEl.innerHTML = '<div class="info-card" style="text-align:center;grid-column:1/-1;padding:2rem;color:var(--ink-soft);font-size:0.85rem">Belum ada jadwal stasi.</div>';
+      if (parokiEl) parokiEl.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:1.5rem;color:var(--ink-soft)">Belum ada jadwal gereja paroki.</td></tr>';
+      if (stasiEl) stasiEl.innerHTML = '<div class="card p-6 text-center text-sm" style="grid-column:1/-1;color:var(--ink-soft)">Belum ada jadwal stasi.</div>';
       return;
     }
 
-    // Helper deteksi kategori stasi / lokasi
     const isGerejaParoki = (stasi) => ['margo-agung', 'marga-agung'].includes((stasi || '').toLowerCase());
     const isMisaKhusus  = (stasi) => ['misa-khusus', 'khusus', 'adorasi'].includes((stasi || '').toLowerCase());
 
-    // Update tabel jadwal gereja paroki
     const parokiRows = data.filter(r => isGerejaParoki(r.stasi));
     if (parokiEl) {
-      if (parokiRows.length > 0) {
-        parokiEl.innerHTML = parokiRows.map(r => `
-          <tr>
-            <td class="font-medium" style="color:var(--ink)">${escapeHtml(r.hari)}</td>
-            <td><span class="font-bold" style="color:var(--ink)">${escapeHtml(r.waktu)}</span></td>
-            <td style="text-align:right"><span class="schedule-badge">${escapeHtml(r.keterangan || 'Misa Umat')}</span></td>
-          </tr>
-        `).join('');
-      } else {
-        parokiEl.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:1.5rem;color:var(--ink-soft);font-size:0.85rem">Belum ada jadwal misa gereja paroki.</td></tr>';
-      }
+      parokiEl.innerHTML = parokiRows.length > 0
+        ? parokiRows.map(r => `
+            <tr>
+              <td>${escapeHtml(r.hari)}</td>
+              <td><span class="font-bold" style="color:var(--ink)">${escapeHtml(r.waktu)}</span></td>
+              <td style="text-align:right"><span class="schedule-badge">${escapeHtml(r.keterangan || 'Misa Umat')}</span></td>
+            </tr>`).join('')
+        : '<tr><td colspan="3" style="text-align:center;padding:1.5rem;color:var(--ink-soft)">Belum ada jadwal misa gereja paroki.</td></tr>';
     }
 
-    // Update info Misa Khusus & Adorasi
     const khususRows = data.filter(r => isMisaKhusus(r.stasi));
     const khususEl = document.getElementById('misaKhususContainer');
     if (khususEl) {
-      if (khususRows.length > 0) {
-        khususEl.innerHTML = khususRows.map(r => `
-          <div class="p-3.5 rounded-xl transition-all" style="background:var(--bg-alt);border:1px solid var(--border)">
-            <div class="font-bold text-xs" style="color:var(--ink)">${escapeHtml(r.hari || 'Misa Khusus')}</div>
-            <div class="text-[11px] font-semibold mt-0.5" style="color:var(--gold)">${escapeHtml(r.waktu || '')}</div>
-            ${r.keterangan ? `<div class="text-[11px] text-gray-500 mt-1">${escapeHtml(r.keterangan)}</div>` : ''}
-            ${r.minggu_ke ? `<div class="text-[10px] text-gray-400 mt-1 pt-1 border-t" style="border-color:var(--border)">${escapeHtml(r.minggu_ke)}</div>` : ''}
-          </div>
-        `).join('');
-      } else {
-        khususEl.innerHTML = '<div class="p-3.5 rounded-xl transition-all text-center" style="background:var(--bg-alt);border:1px dashed var(--border);color:var(--ink-soft);font-size:0.8rem;">Belum ada jadwal khusus atau adorasi.</div>';
-      }
+      khususEl.innerHTML = khususRows.length > 0
+        ? khususRows.map(r => `
+            <div class="p-3.5 rounded-xl" style="background:var(--bg-alt);border:1px solid var(--border)">
+              <div class="font-bold text-sm" style="color:var(--ink)">${escapeHtml(r.hari || 'Misa Khusus')}</div>
+              <div class="text-xs font-semibold mt-0.5" style="color:var(--gold)">${escapeHtml(r.waktu || '')}</div>
+              ${r.keterangan ? `<div class="text-xs mt-1" style="color:var(--ink-soft)">${escapeHtml(r.keterangan)}</div>` : ''}
+              ${r.minggu_ke ? `<div class="text-xs mt-1.5 pt-1.5 border-t" style="border-color:var(--border);color:var(--ink-muted)">${escapeHtml(r.minggu_ke)}</div>` : ''}
+            </div>`).join('')
+        : '<div class="p-4 rounded-xl text-center text-sm" style="background:var(--bg-alt);border:1px dashed var(--border);color:var(--ink-soft)">Belum ada jadwal khusus atau adorasi.</div>';
     }
 
-    // Update kartu jadwal stasi (kecuali paroki dan misa khusus)
     const stasiRows = data.filter(r => !isGerejaParoki(r.stasi) && !isMisaKhusus(r.stasi));
     const stasiList = [...new Set(stasiRows.map(r => r.stasi))];
-    
-    if (stasiEl) {
-      if (stasiList.length > 0) {
-        stasiEl.innerHTML = stasiList.map((stasiKey) => {
-          const rows = stasiRows.filter(r => r.stasi === stasiKey);
-          const keyLower = (stasiKey || '').toLowerCase();
-          const info = STASI_INFO[keyLower] || { label: stasiKey, sub: '' };
 
-          return `
-            <div class="info-card animate-fade-in" style="opacity:1 !important">
-              <div class="flex items-center gap-3 mb-3">
-                <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0" style="background:var(--gold-muted);color:var(--gold)">✝</div>
-                <div class="min-w-0">
-                  <h4 class="font-bold text-sm truncate" style="color:var(--ink)">${escapeHtml(info.label)}</h4>
-                  ${info.sub ? `<div class="text-[10px] text-gray-500 truncate">${escapeHtml(info.sub)}</div>` : ''}
+    if (stasiEl) {
+      stasiEl.innerHTML = stasiList.length > 0
+        ? stasiList.map((stasiKey) => {
+            const rows = stasiRows.filter(r => r.stasi === stasiKey);
+            const info = STASI_INFO[(stasiKey || '').toLowerCase()] || { label: stasiKey, sub: '' };
+            return `
+              <div class="info-card">
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0" style="background:var(--gold-muted);color:var(--gold)" aria-hidden="true">✝</div>
+                  <div class="min-w-0">
+                    <h3 class="font-bold text-sm truncate" style="color:var(--ink)">${escapeHtml(info.label)}</h3>
+                    ${info.sub ? `<div class="text-xs truncate" style="color:var(--ink-muted)">${escapeHtml(info.sub)}</div>` : ''}
+                  </div>
                 </div>
-              </div>
-              ${rows.map((r, idx) => `
-                <div class="${idx > 0 ? 'mt-3 pt-3 border-t' : ''}" style="border-color:var(--border)">
-                  <div class="font-black text-lg" style="color:var(--ink)">${escapeHtml(r.waktu)}</div>
-                  <div class="text-xs font-medium mt-0.5" style="color:var(--gold)">${escapeHtml(r.hari)}</div>
-                  ${r.keterangan ? `<div class="text-[11px] text-gray-500 mt-0.5">${escapeHtml(r.keterangan)}</div>` : ''}
-                  ${r.minggu_ke ? `<div class="mt-1.5 text-xs text-gray-400 border-t pt-1.5" style="border-color:var(--border)">${escapeHtml(r.minggu_ke)}</div>` : ''}
-                </div>
-              `).join('')}
-            </div>`;
-        }).join('');
-      } else {
-        stasiEl.innerHTML = '<div class="info-card" style="text-align:center;grid-column:1/-1;padding:2rem;color:var(--ink-soft);font-size:0.85rem">Belum ada jadwal stasi.</div>';
-      }
+                ${rows.map((r, idx) => `
+                  <div class="${idx > 0 ? 'mt-3 pt-3 border-t' : ''}" style="border-color:var(--border)">
+                    <div class="font-extrabold text-lg" style="color:var(--ink)">${escapeHtml(r.waktu)}</div>
+                    <div class="text-xs font-semibold mt-0.5" style="color:var(--gold)">${escapeHtml(r.hari)}</div>
+                    ${r.keterangan ? `<div class="text-xs mt-1" style="color:var(--ink-soft)">${escapeHtml(r.keterangan)}</div>` : ''}
+                    ${r.minggu_ke ? `<div class="mt-1.5 text-xs border-t pt-1.5" style="border-color:var(--border);color:var(--ink-muted)">${escapeHtml(r.minggu_ke)}</div>` : ''}
+                  </div>`).join('')}
+              </div>`;
+          }).join('')
+        : '<div class="card p-6 text-center text-sm" style="grid-column:1/-1;color:var(--ink-soft)">Belum ada jadwal stasi.</div>';
     }
-  } catch(e) {
-    if (parokiEl) parokiEl.innerHTML = '<tr><td colspan="3"><div class="text-center py-6"><div class="text-3xl mb-2 opacity-50">📡</div><div class="text-sm font-medium" style="color:var(--ink)">Gagal memuat jadwal</div><div class="text-xs mt-1" style="color:var(--ink-soft)">Silakan periksa koneksi internet Anda.</div></div></td></tr>';
-    if (stasiEl) stasiEl.innerHTML = '<div class="info-card text-center" style="grid-column:1/-1;padding:3rem 1rem"><div class="text-3xl mb-2 opacity-50">📡</div><div class="text-sm font-medium" style="color:var(--ink)">Gagal memuat jadwal stasi</div><div class="text-xs mt-1" style="color:var(--ink-soft)">Silakan periksa koneksi internet Anda.</div></div>';
+  } catch (e) {
+    if (parokiEl) parokiEl.innerHTML = '<tr><td colspan="3" class="p-6 text-center text-sm" style="color:var(--ink-soft)">Gagal memuat jadwal paroki. Periksa koneksi internet Anda.</td></tr>';
+    if (stasiEl) stasiEl.innerHTML = '<div class="card p-6 text-center text-sm" style="grid-column:1/-1;color:var(--ink-soft)">Gagal memuat jadwal stasi. Periksa koneksi internet Anda.</div>';
   } finally {
     if (typeof window.hidePageLoader === 'function') window.hidePageLoader();
   }

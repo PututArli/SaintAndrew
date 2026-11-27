@@ -1,13 +1,10 @@
-﻿// ============================================================
-//  SITE CONTENT STORE — Paroki Santo Andreas Rasul Margo Agung
-//  Shared content defaults + load/save helpers for public pages
-// ============================================================
+﻿// Shared site content defaults and Firestore load/save helpers.
 
 (function () {
   const DEFAULT_CONTENT = {
     brand: {
       name: 'Paroki Santo Andreas Rasul',
-      subtitle: 'Santo Andreas Rasul',
+      subtitle: 'Margo Agung',
       description: 'Melayani umat dengan penuh kasih, membangun persaudaraan sejati, dan menghidupi sabda Tuhan.',
       copyright: '© 2026 Paroki Santo Andreas Rasul Margo Agung.',
       tagline: 'Dibuat oleh umat dan untuk umat',
@@ -16,70 +13,70 @@
     },
     home: {
       hero: {
-        badge: 'Selamat Datang',
+        badge: 'Keuskupan Tanjungkarang · Lampung Selatan',
         titleLines: ['Paroki', 'Santo Andreas', 'Rasul'],
-        subtitle: 'Gereja Katolik Paroki Santo Andreas Rasul Margo Agung hadir untuk melayani umat dengan penuh kasih, membangun persaudaraan sejati, dan menghidupi sabda Tuhan.',
-        primaryCta: { text: 'Jadwal Misa', href: 'jadwal.html' },
-        secondaryCta: { text: 'Jelajahi 9 Stasi', href: '#stasi-section' }
+        subtitle: 'Gereja Katolik Paroki Santo Andreas Rasul Margo Agung hadir melayani umat dengan kasih, membangun persaudaraan sejati lintas lingkungan, dan menghidupi sabda Tuhan.',
+        primaryCta: { text: 'Lihat Jadwal Misa', href: 'jadwal.html' },
+        secondaryCta: { text: 'Kenali 9 Stasi', href: '#stasi-section' }
       },
       stats: [
-        { value: '9', label: 'Stasi' },
-        { value: '217+', label: 'Kepala Keluarga' },
-        { value: '2005', label: 'Tahun Berdiri' },
-        { value: '60+', label: 'Tahun Melayani' }
+        { value: '1961', label: 'Awal Komunitas Umat' },
+        { value: '2005', label: 'Berdiri Sebagai Paroki' },
+        { value: '9', label: 'Gereja & Stasi' },
+        { value: '9', label: 'Lingkungan Umat' }
       ],
       announcements: {
-        badge: 'Informasi Terkini',
+        badge: 'Warta & Sabda',
         title: 'Pengumuman & Renungan',
-        subtitle: 'Tetap terhubung dengan kegiatan dan pesan rohani paroki kita.',
+        subtitle: 'Informasi kegiatan paroki dan permenungan sabda harian bagi umat.',
         cardTitle: 'Pengumuman Paroki',
         devotionLabel: 'Renungan Harian'
       },
       schedule: {
         badge: 'Jadwal Mingguan',
         title: 'Jadwal Misa Gereja Paroki',
-        subtitle: 'Jadwal misa yang paling sering dicari umat di paroki.',
+        subtitle: 'Waktu perayaan Ekaristi di Gereja Paroki Margo Agung dan stasi sekitarnya.',
         linkText: 'Lihat Jadwal Lengkap'
       },
       gallery: {
-        badge: 'Foto Kegiatan',
+        badge: 'Dokumentasi',
         title: 'Galeri Paroki',
         linkText: 'Lihat Semua Foto'
       },
       stasi: {
-        badge: 'Komunitas Kami',
+        badge: 'Wilayah Pastoral',
         title: '9 Stasi Paroki',
-        subtitle: 'Paroki Margo Agung menaungi 9 stasi dengan sejarah yang kaya di Lampung Selatan.',
+        subtitle: 'Paroki Margo Agung menaungi gereja paroki beserta delapan stasi di Lampung Selatan.',
         linkText: 'Jelajahi Semua Stasi'
       }
     },
     contact: {
       hero: {
-        badge: 'Hubungi Kami',
+        badge: 'Sekretariat',
         title: 'Kontak & Sekretariat',
-        subtitle: 'Kami siap membantu dan menjawab setiap pertanyaan Anda'
+        subtitle: 'Hubungi sekretariat paroki untuk pelayanan sakramen, intensi Misa, atau informasi pastoral.'
       },
       quickActions: {
-        whatsapp: { label: 'WhatsApp Sekretariat', href: 'https://wa.me/6281234567890' },
-        phone: { label: 'Telepon: (0721) 1234567', href: 'tel:07211234567' }
+        whatsapp: { label: 'WhatsApp Sekretariat', href: '' },
+        phone: { label: 'Telepon Sekretariat', href: '' }
       },
       sekretariat: {
         title: 'Sekretariat Paroki',
         address: 'Jl. Margo Agung, Marga Kaya, Jati Agung, Kabupaten Lampung Selatan, Lampung 35365',
-        phone: '(0721) 1234567',
+        phone: '',
         email: 'parokimargaagung@gmail.com',
-        hoursWeekday: 'Senin – Jumat: 08:00 – 15:00 WIB',
-        hoursWeekend: 'Sabtu – Minggu: 08:00 – 12:00 WIB'
+        hoursWeekday: 'Senin - Jumat: 08:00 - 15:00 WIB',
+        hoursWeekend: 'Sabtu - Minggu: 08:00 - 12:00 WIB'
       },
       form: {
-        title: 'Kirim Pesan',
-        subtitle: 'Isi formulir di bawah ini dan kami akan merespons secepatnya.',
+        title: 'Kirim Pesan ke Sekretariat',
+        subtitle: 'Isi formulir di bawah ini untuk pertanyaan pelayanan atau pengajuan ujud Misa.',
         submitText: 'Kirim Pesan'
       },
       map: {
         badge: 'Peta Gereja',
         title: 'Lokasi & Petunjuk Arah',
-        subtitle: 'Kunjungi Gereja Paroki Santo Andreas Rasul Margo Agung. Klik tombol navigasi untuk langsung membuka rute di Google Maps ponsel atau komputer Anda.',
+        subtitle: 'Kunjungi Gereja Paroki Santo Andreas Rasul Margo Agung menggunakan panduan rute Google Maps.',
         addressLabel: 'Gereja Paroki',
         addressLine: 'Jl. Margo Agung, Marga Kaya, Jati Agung, Lampung Selatan',
         buttonText: 'Buka Google Maps ↗',
@@ -89,35 +86,35 @@
       faq: [
         {
           question: 'Apa syarat untuk pembaptisan bayi?',
-          answer: 'Persyaratan pendaftaran meliputi: 1) Fotokopi Akta Perkawinan Gereja orang tua, 2) Fotokopi Surat Baptis orang tua, 3) Fotokopi Akta Lahir anak, dan 4) Rekomendasi/Tanda tangan dari Ketua Lingkungan setempat.'
+          answer: 'Persyaratan pendaftaran meliputi: 1) Fotokopi Akta Perkawinan Gereja orang tua, 2) Fotokopi Surat Baptis orang tua, 3) Fotokopi Akta Lahir anak, dan 4) Rekomendasi atau tanda tangan dari Ketua Lingkungan setempat.'
         },
         {
           question: 'Bagaimana prosedur pendaftaran pernikahan?',
-          answer: 'Pengajuan dilakukan minimal 3 bulan sebelum hari-H. Calon mempelai diwajibkan mengikuti Kursus Persiapan Perkawinan (KPP) dan menyerahkan dokumen seperti surat baptis terbaru, akta lahir, dan rekomendasi dari ketua lingkungan.'
+          answer: 'Pengajuan dilakukan minimal 3 bulan sebelum hari pernikahan. Calon mempelai wajib mengikuti Kursus Persiapan Perkawinan (KPP) dan menyerahkan surat baptis terbaru, akta lahir, serta rekomendasi dari ketua lingkungan.'
         },
         {
           question: 'Apakah bisa berkonsultasi langsung dengan Pastor?',
-          answer: 'Tentu. Anda dapat membuat janji temu dengan Pastor Paroki melalui sekretariat pada jam operasional atau langsung setelah perayaan ekaristi selesai.'
+          answer: 'Bisa. Silakan buat janji temu dengan Pastor Paroki melalui sekretariat pada jam operasional atau langsung setelah perayaan Ekaristi selesai.'
         },
         {
           question: 'Bagaimana cara mendaftarkan intensi Misa?',
-          answer: 'Pendaftaran intensi Misa dapat dilakukan di sekretariat paroki pada jam operasional. Sertakan nama orang yang didoakan serta jenis intensi (hidup atau arwah). Hubungi sekretariat untuk informasi lebih lanjut.'
+          answer: 'Pendaftaran intensi Misa dapat dilakukan di sekretariat paroki pada jam operasional dengan menyertakan nama yang didoakan serta jenis intensi (syukur, permohonan, atau arwah).'
         }
       ]
     },
     profile: {
       hero: {
         title: 'Profil Paroki',
-        subtitle: 'Mengenal lebih dalam sejarah dan organisasi Paroki Margo Agung'
+        subtitle: 'Mengenal lebih dalam sejarah, pelindung rohani, dan struktur Paroki Margo Agung'
       },
       organization: {
         badge: 'Organisasi Gereja',
         title: 'Struktur Organisasi Gereja',
-        subtitle: 'Layaknya sebuah organisasi, Gereja Katolik memiliki hierarki yang teratur dari tingkat keuskupan hingga komunitas basis.',
+        subtitle: 'Gereja Katolik memiliki susunan pelayanan pastoral yang teratur dari tingkat keuskupan hingga komunitas basis.',
         parokiHeading: 'Apa itu Paroki?',
-        parokiText: 'Paroki adalah badan komunitas kaum beriman kristiani yang dibentuk secara tetap dalam wilayah keuskupan. Reksa pastoral dipercayakan kepada Pastor Kepala Paroki di bawah otoritas Uskup wilayah — berfungsi sebagai tempat koordinasi administrasi, kepengurusan, dan layanan sakramental di daerahnya.',
+        parokiText: 'adalah badan komunitas kaum beriman kristiani yang dibentuk secara tetap dalam wilayah keuskupan. Reksa pastoral dipercayakan kepada Pastor Kepala Paroki di bawah otoritas Uskup wilayah, berfungsi sebagai pusat koordinasi administrasi, kepengurusan, dan layanan sakramental.',
         stasiHeading: 'Apa itu Stasi?',
-        stasiText: 'Stasi adalah unit struktural di bawah naungan paroki yang mewadahi komunitas umat beriman yang tersebar di berbagai wilayah. Stasi memiliki kapel atau bangunan peribadatan sendiri dan dikelola oleh pengurus inti lokal bersama pastor paroki.'
+        stasiText: 'adalah unit struktural di bawah naungan paroki yang mewadahi komunitas umat beriman di wilayah tertentu. Stasi memiliki kapel atau bangunan peribadatan sendiri dan dikelola oleh pengurus lokal bersama pastor paroki.'
       },
       visionMission: {
         badge: 'Arah & Tujuan',
@@ -137,12 +134,12 @@
       saints: {
         badge: 'Pelindung Rohani',
         title: 'Santo & Santa Pelindung',
-        subtitle: 'Mengenal riwayat hidup dan keteladanan iman para kudus pelindung gereja paroki serta stasi-stasi di lingkungan Paroki Santo Andreas Rasul Margo Agung.'
+        subtitle: 'Mengenal riwayat hidup dan keteladanan iman para kudus pelindung gereja paroki serta stasi-stasi di Paroki Santo Andreas Rasul Margo Agung.'
       },
       history: {
         badge: 'Perjalanan Iman',
         title: 'Sejarah Paroki',
-        subtitle: 'Jejak perjalanan komunitas iman dari masa perintisan hingga paroki mandiri.',
+        subtitle: 'Jejak perjalanan komunitas iman dari masa perintisan hingga menjadi paroki mandiri.',
         items: [
           {
             year: '1961',
@@ -152,12 +149,12 @@
           {
             year: '1964',
             title: 'Pembangunan Gereja',
-            text: 'Gereja pertama berbentuk semi permanen selesai dibangun pada 1962–1963 di atas tanah seluas ¾ hektar di Blok C. Gereja tersebut diresmikan oleh Bapa Uskup Hermelink Gentiaras SCJ pada 27 Juni 1964. Rehabilitasi menjadi bangunan permanen seluas 528 m² dilakukan saat masih berstatus stasi di bawah Paroki Kedaton.'
+            text: 'Gereja pertama berbentuk semi permanen selesai dibangun pada 1962-1963 di atas tanah seluas 3/4 hektar di Blok C. Gereja tersebut diresmikan oleh Bapa Uskup Hermelink Gentiaras SCJ pada 27 Juni 1964. Rehabilitasi menjadi bangunan permanen seluas 528 m2 dilakukan saat masih berstatus stasi di bawah Paroki Kedaton.'
           },
           {
             year: '2005',
             title: 'Peningkatan Status Paroki',
-            text: 'Stasi Margo Agung ditetapkan sebagai Unit Pastoral sekitar tahun 1989. Statusnya resmi ditingkatkan menjadi Paroki pada 1 Januari 2005 dengan Romo Yohanes Thedens Tana sebagai Pastor Paroki pertamanya. Data terakhir menunjukkan 217 KK dan 9 Lingkungan.'
+            text: 'Stasi Margo Agung ditetapkan sebagai Unit Pastoral sekitar tahun 1989. Statusnya resmi ditingkatkan menjadi Paroki pada 1 Januari 2005 dengan Romo Yohanes Thedens Tana sebagai Pastor Paroki pertamanya, mencakup 9 lingkungan dan stasi.'
           }
         ]
       },
@@ -174,18 +171,18 @@
           'Bpk. Yohanes Supandi',
           'Bpk. Petrus Sukamto',
           'Bpk. Fx. Heri Hendarto (Alm)',
-          'Bpk. Andreas Kamajaya (2024–Sekarang)'
+          'Bpk. Andreas Kamajaya (2024-Sekarang)'
         ]
       }
     },
     footer: {
       brandName: 'Paroki Santo Andreas Rasul',
-      brandSubtitle: 'Santo Andreas Rasul',
+      brandSubtitle: 'Margo Agung',
       description: 'Melayani umat dengan penuh kasih, membangun persaudaraan sejati, dan menghidupi sabda Tuhan.',
       address: 'Jl. Margo Agung, Marga Kaya, Jati Agung, Lampung Selatan 35365',
-      phone: '(0721) 1234567',
+      phone: '',
       email: 'parokimargaagung@gmail.com',
-      hours: 'Sen–Jum: 08:00–15:00<br>Sab–Min: 08:00–12:00',
+      hours: 'Sen-Jum: 08:00-15:00<br>Sab-Min: 08:00-12:00',
       copyright: '© 2026 Paroki Santo Andreas Rasul Margo Agung.',
       tagline: 'Dibuat oleh umat dan untuk umat'
     }
@@ -267,11 +264,11 @@
 
   async function saveSiteContent(content) {
     const payload = normalizeContent(content);
-    if (typeof window.initSupabaseClient === 'function') {
-      window.initSupabaseClient();
+    if (typeof window.initFirebaseClient === 'function') {
+      window.initFirebaseClient();
     }
 
-    if (typeof db === 'undefined' || !db || !db.from || db.__isFallback) {
+    if (typeof db === 'undefined' || !db || !db.from) {
       throw new Error('Koneksi database belum tersedia.');
     }
 
@@ -313,7 +310,6 @@
   window.resetSiteContentToDefault = resetSiteContentToDefault;
   window.getSitePathValue = getPathValue;
 
-  // Kick off a silent initial load when possible.
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       loadSiteContent().catch(() => {});
