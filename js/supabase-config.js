@@ -32,8 +32,12 @@ window.USE_LOCAL_DB = false;
       { id: 'seed-misa-2', stasi: 'misa-khusus', hari: 'Jumat Pertama', waktu: '18:00 WIB', keterangan: 'Dilanjutkan Adorasi Sakramen Mahakudus di Gereja Paroki', minggu_ke: 'Setiap Jumat Pertama', urutan: 2, created_at: '2026-01-01T00:00:01Z' },
       { id: 'seed-misa-3', stasi: 'marga-lestari', hari: 'Minggu', waktu: '07:30 WIB', keterangan: 'Misa / Ibadat Sabda Mingguan', minggu_ke: '', urutan: 3, created_at: '2026-01-01T00:00:02Z' },
       { id: 'seed-misa-4', stasi: 'rejomulyo', hari: 'Minggu', waktu: '08:00 WIB', keterangan: 'Misa / Ibadat Sabda Mingguan', minggu_ke: '', urutan: 4, created_at: '2026-01-01T00:00:03Z' },
-      { id: 'seed-misa-5', stasi: 'jatimulyo', hari: 'Minggu', waktu: '08:00 WIB', keterangan: 'Misa / Ibadat Sabda Mingguan', minggu_ke: '', urutan: 5, created_at: '2026-01-01T00:00:04Z' },
-      { id: 'seed-misa-6', stasi: 'way-galih', hari: 'Minggu', waktu: '08:00 WIB', keterangan: 'Misa / Ibadat Sabda Mingguan', minggu_ke: '', urutan: 6, created_at: '2026-01-01T00:00:05Z' }
+      { id: 'seed-misa-5', stasi: 'sindang-sari', hari: 'Minggu', waktu: '08:00 WIB', keterangan: 'Misa / Ibadat Sabda Mingguan', minggu_ke: '', urutan: 5, created_at: '2026-01-01T00:00:04Z' },
+      { id: 'seed-misa-6', stasi: 'jatimulyo', hari: 'Minggu', waktu: '08:00 WIB', keterangan: 'Misa / Ibadat Sabda Mingguan', minggu_ke: '', urutan: 6, created_at: '2026-01-01T00:00:05Z' },
+      { id: 'seed-misa-7', stasi: 'way-galih', hari: 'Minggu', waktu: '08:00 WIB', keterangan: 'Misa / Ibadat Sabda Mingguan', minggu_ke: '', urutan: 7, created_at: '2026-01-01T00:00:06Z' },
+      { id: 'seed-misa-8', stasi: 'sukadamai', hari: 'Minggu', waktu: '08:30 WIB', keterangan: 'Misa / Ibadat Sabda Mingguan', minggu_ke: '', urutan: 8, created_at: '2026-01-01T00:00:07Z' },
+      { id: 'seed-misa-9', stasi: 'pendowo', hari: 'Minggu', waktu: '08:30 WIB', keterangan: 'Misa / Ibadat Sabda Mingguan', minggu_ke: '', urutan: 9, created_at: '2026-01-01T00:00:08Z' },
+      { id: 'seed-misa-10', stasi: 'purwotani', hari: 'Minggu', waktu: '08:00 WIB', keterangan: 'Ibadat Sabda & Kunjungan Pastoral', minggu_ke: '', urutan: 10, created_at: '2026-01-01T00:00:09Z' }
     ],
     galeri: [
       { id: 'seed-gal-1', judul: 'Kebersamaan Orang Muda Katolik Paroki', kategori: 'omk', foto_url: 'assets/img/galeri/kegiatanOMK.png', tanggal: '2025-06-20', keterangan: 'Dokumentasi kegiatan OMK Paroki Santo Andreas Rasul Margo Agung.', urutan: 1, created_at: '2025-06-20T00:00:00Z' },
@@ -301,6 +305,82 @@ window.USE_LOCAL_DB = false;
     };
   }
 
+  const SEED_STATE_KEY = 'sa_seed_state_v1';
+  let _seedStateCache = null;
+
+  function readLocalSeedState() {
+    try {
+      const raw = localStorage.getItem(SEED_STATE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+    } catch (e) {}
+    return { initialized: {} };
+  }
+
+  function writeLocalSeedState(state) {
+    try {
+      localStorage.setItem(SEED_STATE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  async function getSeedState(firestore) {
+    if (_seedStateCache) return _seedStateCache;
+    let state = readLocalSeedState();
+    try {
+      const doc = await firestore.collection('website_content').doc('seed_state').get();
+      if (doc.exists) {
+        const remote = doc.data() || {};
+        state = {
+          initialized: {
+            ...(state.initialized || {}),
+            ...(remote.initialized || {})
+          }
+        };
+        writeLocalSeedState(state);
+      }
+    } catch (e) {}
+    _seedStateCache = state;
+    return state;
+  }
+
+  async function markTableInitialized(firestore, table) {
+    const current = await getSeedState(firestore);
+    const next = {
+      initialized: {
+        ...(current.initialized || {}),
+        [table]: true
+      },
+      updated_at: new Date().toISOString()
+    };
+    _seedStateCache = next;
+    writeLocalSeedState(next);
+    try {
+      await firestore.collection('website_content').doc('seed_state').set(next, { merge: true });
+    } catch (e) {}
+  }
+
+  async function materializeSeedsIfNeeded(firestore, table, colRef) {
+    if (!DEFAULT_SEEDS[table]) return false;
+    const snap = await colRef.get();
+    if (!snap.empty) {
+      await markTableInitialized(firestore, table);
+      return false;
+    }
+    const state = await getSeedState(firestore);
+    if (state.initialized && state.initialized[table]) {
+      return false;
+    }
+    const seedRows = JSON.parse(JSON.stringify(DEFAULT_SEEDS[table]));
+    for (const item of seedRows) {
+      const docRef = item.id ? colRef.doc(String(item.id)) : colRef.doc();
+      await docRef.set({ ...item, id: docRef.id });
+    }
+    await markTableInitialized(firestore, table);
+    return true;
+  }
+
   function createFirebaseAdapter() {
     const queryBuilder = (table) => {
       const filters = [];
@@ -335,19 +415,31 @@ window.USE_LOCAL_DB = false;
           const colRef = fb.firestore.collection(table);
 
           if (action === 'select') {
-            const isAdminPage = location.pathname.includes('/admin');
             try {
-              // Fetch collection and sort/filter client-side so multi-field queries never require manual composite indexes.
+              // Fetch collection and sort/filter client-side so both Web and Admin stay 100% synced.
               const snap = await colRef.get();
               let rows = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-              if (!isAdminPage && rows.length === 0 && DEFAULT_SEEDS[table]) {
-                rows = JSON.parse(JSON.stringify(DEFAULT_SEEDS[table]));
+              if (rows.length > 0 && DEFAULT_SEEDS[table]) {
+                const state = await getSeedState(fb.firestore);
+                if (!state.initialized || !state.initialized[table]) {
+                  const next = {
+                    initialized: { ...(state.initialized || {}), [table]: true },
+                    updated_at: new Date().toISOString()
+                  };
+                  _seedStateCache = next;
+                  writeLocalSeedState(next);
+                }
+              } else if (rows.length === 0 && DEFAULT_SEEDS[table]) {
+                const state = await getSeedState(fb.firestore);
+                if (!state.initialized || !state.initialized[table]) {
+                  rows = JSON.parse(JSON.stringify(DEFAULT_SEEDS[table]));
+                }
               }
               return applyClientFiltersAndSorts(rows, filters, orders, limitCount, rangeBounds, singleMode);
             } catch (readErr) {
               const code = String(readErr?.code || '');
               const msg = String(readErr?.message || '');
-              if (!isAdminPage && (code.includes('permission-denied') || code.includes('failed-precondition') || msg.includes('permissions') || msg.includes('offline'))) {
+              if (code.includes('permission-denied') || code.includes('failed-precondition') || msg.includes('permissions') || msg.includes('offline')) {
                 console.warn(`Firestore (${table}) fallback to parish defaults:`, readErr.message);
                 const rows = DEFAULT_SEEDS[table] ? JSON.parse(JSON.stringify(DEFAULT_SEEDS[table])) : [];
                 return applyClientFiltersAndSorts(rows, filters, orders, limitCount, rangeBounds, singleMode);
@@ -357,6 +449,7 @@ window.USE_LOCAL_DB = false;
           }
 
           if (action === 'insert') {
+            await materializeSeedsIfNeeded(fb.firestore, table, colRef);
             const arr = Array.isArray(payload) ? payload : [payload];
             const inserted = [];
             for (const item of arr) {
@@ -365,11 +458,13 @@ window.USE_LOCAL_DB = false;
               await docRef.set(cleanItem);
               inserted.push(cleanItem);
             }
+            if (DEFAULT_SEEDS[table]) await markTableInitialized(fb.firestore, table);
             return { data: inserted, error: null };
           }
 
           if (action === 'update') {
             if (!filters.length) return { data: null, error: { message: 'Update membutuhkan filter .eq().' } };
+            await materializeSeedsIfNeeded(fb.firestore, table, colRef);
             const snap = await colRef.get();
             const updated = [];
             for (const doc of snap.docs) {
@@ -385,6 +480,7 @@ window.USE_LOCAL_DB = false;
 
           if (action === 'delete') {
             if (!filters.length) return { data: null, error: { message: 'Hapus membutuhkan filter .eq().' } };
+            await materializeSeedsIfNeeded(fb.firestore, table, colRef);
             const snap = await colRef.get();
             for (const doc of snap.docs) {
               const row = { id: doc.id, ...doc.data() };
@@ -393,6 +489,7 @@ window.USE_LOCAL_DB = false;
                 await doc.ref.delete();
               }
             }
+            if (DEFAULT_SEEDS[table]) await markTableInitialized(fb.firestore, table);
             return { data: null, error: null };
           }
 
@@ -405,6 +502,7 @@ window.USE_LOCAL_DB = false;
               await docRef.set(cleanItem, { merge: true });
               saved.push(cleanItem);
             }
+            if (DEFAULT_SEEDS[table]) await markTableInitialized(fb.firestore, table);
             return { data: saved, error: null };
           }
 

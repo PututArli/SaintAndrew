@@ -5,7 +5,7 @@
     brand: {
       name: 'Paroki Santo Andreas Rasul',
       subtitle: 'Margo Agung',
-      description: 'Melayani umat dengan penuh kasih, membangun persaudaraan sejati, dan menghidupi sabda Tuhan.',
+      description: 'Pusat pelayanan sakramen, perayaan Ekaristi, dan persekutuan umat Katolik di Jati Agung, Lampung Selatan.',
       copyright: '© 2026 Paroki Santo Andreas Rasul Margo Agung.',
       tagline: 'Dibuat oleh umat dan untuk umat',
       instagram: 'https://www.instagram.com/omk_parokimargaagung?igsh=MW4wODZ0dTRjZGkwZA==',
@@ -14,8 +14,8 @@
     home: {
       hero: {
         badge: 'Keuskupan Tanjungkarang · Lampung Selatan',
-        titleLines: ['Paroki', 'Santo Andreas', 'Rasul'],
-        subtitle: 'Gereja Katolik Paroki Santo Andreas Rasul Margo Agung hadir melayani umat dengan kasih, membangun persaudaraan sejati lintas lingkungan, dan menghidupi sabda Tuhan.',
+        titleLines: ['Paroki Santo Andreas Rasul', 'Margo Agung'],
+        subtitle: 'Pusat perayaan Ekaristi, pelayanan sakramen, dan persekutuan umat Katolik di Kecamatan Jati Agung serta delapan stasi wilayah Lampung Selatan.',
         primaryCta: { text: 'Lihat Jadwal Misa', href: 'jadwal.html' },
         secondaryCta: { text: 'Kenali 9 Stasi', href: '#stasi-section' }
       },
@@ -178,7 +178,7 @@
     footer: {
       brandName: 'Paroki Santo Andreas Rasul',
       brandSubtitle: 'Margo Agung',
-      description: 'Melayani umat dengan penuh kasih, membangun persaudaraan sejati, dan menghidupi sabda Tuhan.',
+      description: 'Pusat pelayanan sakramen, perayaan Ekaristi, dan persekutuan umat Katolik di Jati Agung, Lampung Selatan.',
       address: 'Jl. Margo Agung, Marga Kaya, Jati Agung, Lampung Selatan 35365',
       phone: '',
       email: 'parokimargaagung@gmail.com',

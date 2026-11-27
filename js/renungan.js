@@ -191,42 +191,42 @@ async function initDailyDevotion() {
         <div>
           <div class="mb-5 flex items-center justify-between flex-wrap gap-2">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold" style="background:rgba(229,193,88,0.16);border:1px solid rgba(229,193,88,0.34);color:#E5C158" aria-hidden="true">✝</div>
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold" style="background:rgba(124,83,10,0.14);border:1px solid rgba(124,83,10,0.28);color:var(--gold)" aria-hidden="true">✝</div>
               <div>
-                <div class="text-xs font-bold uppercase tracking-widest" style="color:#E5C158">Renungan Harian</div>
-                <div class="font-semibold text-xs mt-0.5" id="devotionDate" style="color:rgba(246,243,236,0.85)">${escapeHtml(devotion.tanggalFormatted)}</div>
+                <div class="text-xs font-bold uppercase tracking-widest" style="color:var(--gold)">Renungan Harian</div>
+                <div class="font-semibold text-xs mt-0.5" id="devotionDate" style="color:var(--ink-muted)">${escapeHtml(devotion.tanggalFormatted)}</div>
               </div>
             </div>
-            <span class="text-xs px-2.5 py-1 rounded-md font-semibold" style="background:rgba(255,255,255,0.08);color:rgba(246,243,236,0.9);border:1px solid rgba(255,255,255,0.14)">
+            <span class="text-xs px-2.5 py-1 rounded-md font-semibold" style="background:var(--surface);color:var(--ink-soft);border:1px solid var(--border-dark)">
               ${escapeHtml(devotion.liturgi)}
             </span>
           </div>
 
-          <h4 class="font-bold text-xl mb-1 font-serif leading-snug" style="color:#E5C158">
+          <h4 class="font-bold text-xl mb-1 font-serif leading-snug" style="color:var(--ink)">
             ${escapeHtml(devotion.tema)}
           </h4>
-          <p class="text-xs mb-4 italic font-medium" style="color:rgba(246,243,236,0.75)">
+          <p class="text-xs mb-4 italic font-medium" style="color:var(--ink-muted)">
             Bacaan: ${escapeHtml(devotion.perikop)}
           </p>
 
-          <blockquote class="my-4 pl-4 border-l-2 py-1" style="border-color:rgba(229,193,88,0.55)">
+          <blockquote class="my-4 pl-4 border-l-2 py-1" style="border-color:var(--gold)">
             <p class="devotion-verse text-sm lg:text-[0.95rem] font-serif">
               "${escapeHtml(devotion.ayat)}"
             </p>
           </blockquote>
 
-          <div class="mt-4 pt-4" style="border-top:1px solid rgba(255,255,255,0.12)">
-            <p class="text-sm leading-relaxed" style="color:rgba(246,243,236,0.85)">
+          <div class="mt-4 pt-4" style="border-top:1px solid rgba(28,25,23,0.12)">
+            <p class="text-sm leading-relaxed" style="color:var(--ink-soft)">
               ${escapeHtml(devotion.refleksi)}
             </p>
           </div>
         </div>
 
-        <div class="mt-6 pt-4 flex items-center justify-between flex-wrap gap-3" style="border-top:1px solid rgba(255,255,255,0.12)">
-          <button type="button" id="btnOpenDevotionModal" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg text-xs font-bold transition-colors" style="background:#E5C158;color:#181614">
+        <div class="mt-6 pt-4 flex items-center justify-between flex-wrap gap-3" style="border-top:1px solid rgba(28,25,23,0.12)">
+          <button type="button" id="btnOpenDevotionModal" class="btn-primary text-xs">
             Baca Doa Harian
           </button>
-          <button type="button" id="btnShareDevotion" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold text-white transition-colors" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2)">
+          <button type="button" id="btnShareDevotion" class="btn-secondary text-xs">
             <span id="copyText">Bagikan Sabda</span>
           </button>
         </div>

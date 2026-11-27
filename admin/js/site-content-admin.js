@@ -117,16 +117,17 @@
             </div>
           </div>
           <div class="site-content-quicknav">
+            <button type="button" class="site-content-jump" onclick="document.getElementById('sc-section-brand').scrollIntoView({behavior:'smooth'})">Identitas &amp; Footer</button>
             <button type="button" class="site-content-jump" onclick="document.getElementById('sc-section-home').scrollIntoView({behavior:'smooth'})">Beranda</button>
-            <button type="button" class="site-content-jump" onclick="document.getElementById('sc-section-contact').scrollIntoView({behavior:'smooth'})">Kontak</button>
-            <button type="button" class="site-content-jump" onclick="document.getElementById('sc-section-brand').scrollIntoView({behavior:'smooth'})">Identitas</button>
+            <button type="button" class="site-content-jump" onclick="document.getElementById('sc-section-profile').scrollIntoView({behavior:'smooth'})">Profil</button>
+            <button type="button" class="site-content-jump" onclick="document.getElementById('sc-section-contact').scrollIntoView({behavior:'smooth'})">Kontak &amp; FAQ</button>
           </div>
         </div>
 
         ${sectionCard('Identitas & Footer', 'Teks identitas yang dipakai navbar, footer, dan sosial media.', `
           <div id="sc-section-brand" class="site-content-grid site-content-grid-2">
             ${inputGroup('sc-brand-name', 'Nama Brand', brand.name || '', 'Paroki Santo Andreas Rasul')}
-            ${inputGroup('sc-brand-subtitle', 'Subjudul Brand', brand.subtitle || '', 'Santo Andreas Rasul')}
+            ${inputGroup('sc-brand-subtitle', 'Subjudul Brand', brand.subtitle || '', 'Margo Agung')}
             ${textareaGroup('sc-brand-description', 'Deskripsi Brand', brand.description || '', 'Teks deskripsi singkat', 3)}
             ${inputGroup('sc-brand-copyright', 'Copyright Brand', brand.copyright || '', '© 2026 ...')}
             ${inputGroup('sc-brand-tagline', 'Tagline Brand', brand.tagline || '', 'Dibuat oleh umat dan untuk umat')}
@@ -146,16 +147,22 @@
 
         ${sectionCard('Beranda', 'Teks hero, statistik, dan judul seksi yang tampil di halaman utama.', `
           <div id="sc-section-home" class="site-content-grid site-content-grid-2">
-            ${inputGroup('sc-home-hero-badge', 'Badge Hero', home.hero?.badge || '', 'Selamat Datang')}
+            ${inputGroup('sc-home-hero-badge', 'Badge Hero', home.hero?.badge || '', 'Keuskupan Tanjungkarang · Lampung Selatan')}
             ${textareaGroup('sc-home-hero-title-lines', 'Judul Hero per Baris', (home.hero?.titleLines || []).join('\n'), 'Satu baris per baris judul', 4)}
             ${textareaGroup('sc-home-hero-subtitle', 'Subjudul Hero', home.hero?.subtitle || '', 'Teks pembuka beranda', 4)}
-            ${inputGroup('sc-home-hero-primary-text', 'Teks CTA Utama', home.hero?.primaryCta?.text || '', 'Jadwal Misa')}
+            ${inputGroup('sc-home-hero-primary-text', 'Teks CTA Utama', home.hero?.primaryCta?.text || '', 'Lihat Jadwal Misa')}
             ${inputGroup('sc-home-hero-primary-href', 'Link CTA Utama', home.hero?.primaryCta?.href || '', 'jadwal.html')}
-            ${inputGroup('sc-home-hero-secondary-text', 'Teks CTA Kedua', home.hero?.secondaryCta?.text || '', 'Jelajahi 9 Stasi')}
+            ${inputGroup('sc-home-hero-secondary-text', 'Teks CTA Kedua', home.hero?.secondaryCta?.text || '', 'Kenali 9 Stasi')}
             ${inputGroup('sc-home-hero-secondary-href', 'Link CTA Kedua', home.hero?.secondaryCta?.href || '', '#stasi-section')}
           </div>
+          <div class="mt-5 pt-5 border-t border-gray-200">
+            <h4 class="text-sm font-bold text-gray-700 mb-3">Kartu Statistik Beranda</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${[0, 1, 2, 3].map(idx => statBlock(idx, home.stats?.[idx] || {})).join('')}
+            </div>
+          </div>
           <div class="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-4">
-            ${inputGroup('sc-home-announcement-badge', 'Badge Informasi', home.announcements?.badge || '', 'Informasi Terkini')}
+            ${inputGroup('sc-home-announcement-badge', 'Badge Informasi', home.announcements?.badge || '', 'Warta & Sabda')}
             ${inputGroup('sc-home-announcement-title', 'Judul Informasi', home.announcements?.title || '', 'Pengumuman & Renungan')}
             ${textareaGroup('sc-home-announcement-subtitle', 'Subjudul Informasi', home.announcements?.subtitle || '', 'Teks pengantar bagian informasi', 3)}
             ${inputGroup('sc-home-announcement-card-title', 'Judul Kartu Pengumuman', home.announcements?.cardTitle || '', 'Pengumuman Paroki')}
@@ -167,27 +174,40 @@
           </div>
         `)}
 
+        ${sectionCard('Profil Paroki', 'Teks hero, visi, misi, dan tonggak sejarah di halaman Profil.', `
+          <div id="sc-section-profile" class="site-content-grid site-content-grid-2">
+            ${inputGroup('sc-profile-hero-title', 'Judul Halaman Profil', profile.hero?.title || '', 'Profil Paroki')}
+            ${inputGroup('sc-profile-hero-subtitle', 'Subjudul Halaman Profil', profile.hero?.subtitle || '', 'Deskripsi singkat profil paroki')}
+            ${inputGroup('sc-profile-vision-title', 'Judul Seksi Visi & Misi', profile.visionMission?.title || '', 'Visi & Misi')}
+            ${textareaGroup('sc-profile-vision-text', 'Teks Visi Paroki', profile.visionMission?.visionText || '', 'Tujuan jangka panjang paroki', 3)}
+          </div>
+          <div class="mt-5 pt-5 border-t border-gray-200">
+            <h4 class="text-sm font-bold text-gray-700 mb-3">Langkah Misi Paroki</h4>
+            <div class="grid grid-cols-1 gap-3">
+              ${[0, 1, 2].map(idx => inputGroup(`sc-profile-mission-${idx + 1}`, `Misi ${idx + 1}`, profile.visionMission?.missionItems?.[idx] || '', 'Langkah misi paroki')).join('')}
+            </div>
+          </div>
+          <div class="mt-5 pt-5 border-t border-gray-200">
+            <h4 class="text-sm font-bold text-gray-700 mb-3">Sejarah Paroki</h4>
+            <div class="grid grid-cols-1 gap-4">
+              ${[0, 1, 2].map(idx => historyBlock(idx, profile.history?.items?.[idx] || {})).join('')}
+            </div>
+          </div>
+        `)}
+
         ${sectionCard('Kontak & Sekretariat', 'Teks dan data yang tampil di halaman kontak dan footer.', `
           <div id="sc-section-contact" class="site-content-grid site-content-grid-2">
             ${inputGroup('sc-contact-sekretariat-title', 'Judul Sekretariat', contact.sekretariat?.title || '', 'Sekretariat Paroki')}
             ${textareaGroup('sc-contact-sekretariat-address', 'Alamat Sekretariat', contact.sekretariat?.address || '', 'Alamat lengkap', 3)}
             ${inputGroup('sc-contact-sekretariat-phone', 'Telepon Sekretariat', contact.sekretariat?.phone || '', '(0721) 1234567')}
             ${inputGroup('sc-contact-sekretariat-email', 'Email Sekretariat', contact.sekretariat?.email || '', 'email@paroki.id', 'email')}
-            ${inputGroup('sc-contact-hours-weekday', 'Jam Weekday', contact.sekretariat?.hoursWeekday || '', 'Senin – Jumat: ...')}
-            ${inputGroup('sc-contact-hours-weekend', 'Jam Weekend', contact.sekretariat?.hoursWeekend || '', 'Sabtu – Minggu: ...')}
+            ${inputGroup('sc-contact-hours-weekday', 'Jam Weekday', contact.sekretariat?.hoursWeekday || '', 'Senin - Jumat: 08:00 - 15:00 WIB')}
+            ${inputGroup('sc-contact-hours-weekend', 'Jam Weekend', contact.sekretariat?.hoursWeekend || '', 'Sabtu - Minggu: 08:00 - 12:00 WIB')}
           </div>
           <div class="mt-5 pt-5 border-t border-gray-200">
             <h4 class="text-sm font-bold text-gray-700 mb-4">Pertanyaan Umum (FAQ)</h4>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              ${[1, 2, 3, 4].map(i => `
-                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
-                  <div class="font-semibold text-xs text-gray-500 mb-3 uppercase tracking-wider">FAQ ${i}</div>
-                  ${inputGroup(`sc-contact-faq-q-${i}`, 'Pertanyaan', contact.faq?.[i-1]?.question || '', 'Contoh: Apa syarat baptis?')}
-                  <div class="mt-3">
-                    ${textareaGroup(`sc-contact-faq-a-${i}`, 'Jawaban', contact.faq?.[i-1]?.answer || '', 'Jawaban lengkap...', 3)}
-                  </div>
-                </div>
-              `).join('')}
+              ${[1, 2, 3, 4].map(i => faqBlock(i - 1, contact.faq?.[i - 1] || {})).join('')}
             </div>
           </div>
         `)}
@@ -204,78 +224,111 @@
   }
 
   function collectSiteContentFromForm() {
-    return {
-      brand: {
-        name: fieldValue('sc-brand-name'),
-        subtitle: fieldValue('sc-brand-subtitle'),
-        description: fieldValue('sc-brand-description'),
-        copyright: fieldValue('sc-brand-copyright'),
-        tagline: fieldValue('sc-brand-tagline'),
-        instagram: fieldValue('sc-brand-instagram'),
-        youtube: fieldValue('sc-brand-youtube')
-      },
-      home: {
-        hero: {
-          badge: fieldValue('sc-home-hero-badge'),
-          titleLines: readLines('sc-home-hero-title-lines', ['Paroki', 'Santo Andreas', 'Rasul']),
-          subtitle: fieldValue('sc-home-hero-subtitle'),
-          primaryCta: {
-            text: fieldValue('sc-home-hero-primary-text'),
-            href: fieldValue('sc-home-hero-primary-href')
-          },
-          secondaryCta: {
-            text: fieldValue('sc-home-hero-secondary-text'),
-            href: fieldValue('sc-home-hero-secondary-href')
-          }
+    const base = JSON.parse(JSON.stringify(
+      (typeof window.getSiteContent === 'function' ? window.getSiteContent() : null) ||
+      window.SA_SITE_CONTENT_DEFAULTS || {}
+    ));
+
+    base.brand = {
+      ...(base.brand || {}),
+      name: fieldValue('sc-brand-name', base.brand?.name || ''),
+      subtitle: fieldValue('sc-brand-subtitle', base.brand?.subtitle || ''),
+      description: fieldValue('sc-brand-description', base.brand?.description || ''),
+      copyright: fieldValue('sc-brand-copyright', base.brand?.copyright || ''),
+      tagline: fieldValue('sc-brand-tagline', base.brand?.tagline || ''),
+      instagram: fieldValue('sc-brand-instagram', base.brand?.instagram || ''),
+      youtube: fieldValue('sc-brand-youtube', base.brand?.youtube || '')
+    };
+
+    base.home = {
+      ...(base.home || {}),
+      hero: {
+        ...(base.home?.hero || {}),
+        badge: fieldValue('sc-home-hero-badge', base.home?.hero?.badge || ''),
+        titleLines: readLines('sc-home-hero-title-lines', ['Paroki Santo Andreas Rasul', 'Margo Agung']),
+        subtitle: fieldValue('sc-home-hero-subtitle', base.home?.hero?.subtitle || ''),
+        primaryCta: {
+          text: fieldValue('sc-home-hero-primary-text', base.home?.hero?.primaryCta?.text || ''),
+          href: fieldValue('sc-home-hero-primary-href', base.home?.hero?.primaryCta?.href || '')
         },
-        announcements: {
-          badge: fieldValue('sc-home-announcement-badge'),
-          title: fieldValue('sc-home-announcement-title'),
-          subtitle: fieldValue('sc-home-announcement-subtitle'),
-          cardTitle: fieldValue('sc-home-announcement-card-title'),
-          devotionLabel: fieldValue('sc-home-renungan-label')
-        },
-        schedule: {
-          badge: fieldValue('sc-home-schedule-badge'),
-          title: fieldValue('sc-home-schedule-title'),
-          subtitle: fieldValue('sc-home-schedule-subtitle'),
-          linkText: fieldValue('sc-home-schedule-link')
+        secondaryCta: {
+          text: fieldValue('sc-home-hero-secondary-text', base.home?.hero?.secondaryCta?.text || ''),
+          href: fieldValue('sc-home-hero-secondary-href', base.home?.hero?.secondaryCta?.href || '')
         }
       },
-      contact: {
-        quickActions: {
-          whatsapp: {
-            label: 'WhatsApp Sekretariat',
-            href: ''
-          },
-          phone: {
-            label: 'Telepon Sekretariat',
-            href: ''
-          }
-        },
-        sekretariat: {
-          title: fieldValue('sc-contact-sekretariat-title'),
-          address: fieldValue('sc-contact-sekretariat-address'),
-          phone: fieldValue('sc-contact-sekretariat-phone'),
-          email: fieldValue('sc-contact-sekretariat-email'),
-          hoursWeekday: fieldValue('sc-contact-hours-weekday'),
-          hoursWeekend: fieldValue('sc-contact-hours-weekend')
-        },
-        faq: [1, 2, 3, 4].map(index => ({
-          question: fieldValue(`sc-contact-faq-q-${index}`),
-          answer: fieldValue(`sc-contact-faq-a-${index}`)
-        }))
+      stats: [1, 2, 3, 4].map((n, idx) => ({
+        value: fieldValue(`sc-home-stat-${n}-value`, base.home?.stats?.[idx]?.value || ''),
+        label: fieldValue(`sc-home-stat-${n}-label`, base.home?.stats?.[idx]?.label || '')
+      })),
+      announcements: {
+        ...(base.home?.announcements || {}),
+        badge: fieldValue('sc-home-announcement-badge', base.home?.announcements?.badge || ''),
+        title: fieldValue('sc-home-announcement-title', base.home?.announcements?.title || ''),
+        subtitle: fieldValue('sc-home-announcement-subtitle', base.home?.announcements?.subtitle || ''),
+        cardTitle: fieldValue('sc-home-announcement-card-title', base.home?.announcements?.cardTitle || ''),
+        devotionLabel: fieldValue('sc-home-renungan-label', base.home?.announcements?.devotionLabel || '')
       },
-      footer: {
-        description: fieldValue('sc-footer-description'),
-        address: fieldValue('sc-footer-address'),
-        phone: fieldValue('sc-footer-phone'),
-        email: fieldValue('sc-footer-email'),
-        hours: fieldValue('sc-footer-hours'),
-        copyright: fieldValue('sc-footer-copyright'),
-        tagline: fieldValue('sc-footer-tagline')
+      schedule: {
+        ...(base.home?.schedule || {}),
+        badge: fieldValue('sc-home-schedule-badge', base.home?.schedule?.badge || ''),
+        title: fieldValue('sc-home-schedule-title', base.home?.schedule?.title || ''),
+        subtitle: fieldValue('sc-home-schedule-subtitle', base.home?.schedule?.subtitle || ''),
+        linkText: fieldValue('sc-home-schedule-link', base.home?.schedule?.linkText || '')
       }
     };
+
+    base.profile = {
+      ...(base.profile || {}),
+      hero: {
+        ...(base.profile?.hero || {}),
+        title: fieldValue('sc-profile-hero-title', base.profile?.hero?.title || ''),
+        subtitle: fieldValue('sc-profile-hero-subtitle', base.profile?.hero?.subtitle || '')
+      },
+      visionMission: {
+        ...(base.profile?.visionMission || {}),
+        title: fieldValue('sc-profile-vision-title', base.profile?.visionMission?.title || ''),
+        visionText: fieldValue('sc-profile-vision-text', base.profile?.visionMission?.visionText || ''),
+        missionItems: [1, 2, 3].map((n, idx) => fieldValue(`sc-profile-mission-${n}`, base.profile?.visionMission?.missionItems?.[idx] || ''))
+      },
+      history: {
+        ...(base.profile?.history || {}),
+        items: [1, 2, 3].map((n, idx) => ({
+          year: fieldValue(`sc-profile-history-year-${n}`, base.profile?.history?.items?.[idx]?.year || ''),
+          title: fieldValue(`sc-profile-history-title-${n}`, base.profile?.history?.items?.[idx]?.title || ''),
+          text: fieldValue(`sc-profile-history-text-${n}`, base.profile?.history?.items?.[idx]?.text || '')
+        }))
+      }
+    };
+
+    base.contact = {
+      ...(base.contact || {}),
+      sekretariat: {
+        ...(base.contact?.sekretariat || {}),
+        title: fieldValue('sc-contact-sekretariat-title', base.contact?.sekretariat?.title || ''),
+        address: fieldValue('sc-contact-sekretariat-address', base.contact?.sekretariat?.address || ''),
+        phone: fieldValue('sc-contact-sekretariat-phone', base.contact?.sekretariat?.phone || ''),
+        email: fieldValue('sc-contact-sekretariat-email', base.contact?.sekretariat?.email || ''),
+        hoursWeekday: fieldValue('sc-contact-hours-weekday', base.contact?.sekretariat?.hoursWeekday || ''),
+        hoursWeekend: fieldValue('sc-contact-hours-weekend', base.contact?.sekretariat?.hoursWeekend || '')
+      },
+      faq: [1, 2, 3, 4].map((index, idx) => ({
+        question: fieldValue(`sc-contact-faq-q-${index}`, base.contact?.faq?.[idx]?.question || ''),
+        answer: fieldValue(`sc-contact-faq-a-${index}`, base.contact?.faq?.[idx]?.answer || '')
+      }))
+    };
+
+    base.footer = {
+      ...(base.footer || {}),
+      description: fieldValue('sc-footer-description', base.footer?.description || ''),
+      address: fieldValue('sc-footer-address', base.footer?.address || ''),
+      phone: fieldValue('sc-footer-phone', base.footer?.phone || ''),
+      email: fieldValue('sc-footer-email', base.footer?.email || ''),
+      hours: fieldValue('sc-footer-hours', base.footer?.hours || ''),
+      copyright: fieldValue('sc-footer-copyright', base.footer?.copyright || ''),
+      tagline: fieldValue('sc-footer-tagline', base.footer?.tagline || '')
+    };
+
+    return base;
   }
 
   async function loadSiteContentAdmin(forceReload = false) {

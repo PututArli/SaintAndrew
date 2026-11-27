@@ -7,10 +7,10 @@
 <meta name="description" content="Album foto dan dokumentasi kegiatan Gereja Katolik Paroki Santo Andreas Rasul Margo Agung.">
 <link rel="icon" href="assets/crossIcon.png" type="image/png">
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="css/style.css?v=20261127">
+<link rel="stylesheet" href="css/style.css?v=20261128">
 </head>
 <body class="flex flex-col min-h-screen">
-<script src="js/page-loader.js?v=20261127"></script>
+<script src="js/page-loader.js?v=20261128"></script>
 
 <modern-navbar active-page="galeri.html"></modern-navbar>
 
@@ -64,12 +64,12 @@
 
 <modern-footer></modern-footer>
 
-<script src="js/supabase-config.js?v=20261127"></script>
-<script src="js/site-content.js?v=20261127"></script>
-<script src="js/components/navbar.js?v=20261127"></script>
-<script src="js/components/footer.js?v=20261127"></script>
-<script src="js/components/ui-components.js?v=20261127"></script>
-<script src="js/script.js?v=20261127"></script>
+<script src="js/supabase-config.js?v=20261128"></script>
+<script src="js/site-content.js?v=20261128"></script>
+<script src="js/components/navbar.js?v=20261128"></script>
+<script src="js/components/footer.js?v=20261128"></script>
+<script src="js/components/ui-components.js?v=20261128"></script>
+<script src="js/script.js?v=20261128"></script>
 <script>
 const KAT_STYLE_MAP = {
   'omk':      { label: 'OMK', bg: '#0F766E' },
@@ -92,7 +92,7 @@ async function loadDynamicGaleri() {
         const formattedDate = item.tanggal ? new Date(item.tanggal).toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' }) : '';
         return `
           <div class="gallery-card card card-interactive group cursor-pointer overflow-hidden flex flex-col" data-category="${escapeHtml(catKey)}" tabindex="0" role="button" aria-label="Buka foto: ${escapeHtml(item.judul)}">
-            <div class="relative overflow-hidden aspect-[4/3]" style="background:#181614">
+            <div class="relative overflow-hidden aspect-[4/3]" style="background:var(--bg-alt)">
               <img src="${escapeHtml(item.foto_url)}" alt="${escapeHtml(item.judul)}" width="640" height="480" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='assets/img/galeri/kegiatanOMK.png'">
               <div class="gallery-badge" style="background:${kat.bg}">${escapeHtml(kat.label)}</div>
             </div>

@@ -141,17 +141,74 @@ const KAT_GALERI_MAP = {
   'kegiatan': { label: 'Kegiatan', bg: '#2563eb' }
 };
 
-const DEFAULT_GALERI_FALLBACK = [
-  {
-    id: 'default-omk-1',
-    judul: 'Ziarah & Rekreasi OMK 2025',
-    kategori: 'omk',
-    foto_url: 'assets/img/galeri/kegiatanOMK.png',
-    tanggal: '2025-06-20',
-    keterangan: 'Kebersamaan kaum muda paroki dalam membangun persaudaraan dan iman.',
-    urutan: 0
+let _adminSession = null;
+
+function updateAdminAuthUI(session) {
+  _adminSession = session || null;
+  const isLoggedIn = !!(session && session.user);
+  const emailEl = document.getElementById('admin-email');
+  const loginBtn = document.getElementById('btn-admin-login');
+  const logoutBtn = document.getElementById('btn-admin-logout');
+  const authBanner = document.getElementById('admin-auth-banner');
+
+  if (emailEl) {
+    if (isLoggedIn) {
+      emailEl.textContent = session.user.email || 'Admin';
+      emailEl.style.display = 'inline-flex';
+    } else {
+      emailEl.textContent = '';
+      emailEl.style.display = 'none';
+    }
   }
-];
+  if (loginBtn) loginBtn.style.display = isLoggedIn ? 'none' : 'inline-flex';
+  if (logoutBtn) logoutBtn.style.display = isLoggedIn ? 'inline-flex' : 'none';
+  if (authBanner) authBanner.style.display = isLoggedIn ? 'none' : 'flex';
+}
+
+function openAdminLoginModal() {
+  const alertEl = document.getElementById('admin-login-alert');
+  if (alertEl) alertEl.style.display = 'none';
+  openModal('modal-admin-login', false);
+  const emailEl = document.getElementById('admin-login-email');
+  if (emailEl) setTimeout(() => emailEl.focus(), 100);
+}
+
+async function submitAdminLogin(e) {
+  e.preventDefault();
+  const email = (document.getElementById('admin-login-email')?.value || '').trim();
+  const password = document.getElementById('admin-login-password')?.value || '';
+  const alertEl = document.getElementById('admin-login-alert');
+  const btn = document.getElementById('btn-submit-admin-login');
+  const btnText = document.getElementById('btn-admin-login-text');
+
+  if (alertEl) alertEl.style.display = 'none';
+  if (btn) btn.disabled = true;
+  if (btnText) btnText.textContent = 'Memverifikasi...';
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({ email, password });
+    if (error) {
+      if (alertEl) {
+        alertEl.textContent = error.message || 'Email atau kata sandi admin salah.';
+        alertEl.style.display = 'flex';
+      }
+      return;
+    }
+    updateAdminAuthUI(data?.session || (data?.user ? { user: data.user } : null));
+    closeModal('modal-admin-login', true);
+    toast('Berhasil masuk sebagai Admin Paroki.');
+    loadCounters();
+    showTab(_currentTab, null, false);
+  } catch (err) {
+    if (alertEl) {
+      alertEl.textContent = err?.message || 'Gagal melakukan login admin.';
+      alertEl.style.display = 'flex';
+    }
+  } finally {
+    if (btn) btn.disabled = false;
+    if (btnText) btnText.textContent = 'Masuk';
+  }
+}
 
 // State untuk delete
 let _deleteTable = '';
@@ -167,13 +224,13 @@ async function initDashboard() {
   try {
     if (typeof db !== 'undefined' && db && db.auth) {
       const { data: { session } = {} } = await db.auth.getSession();
-      if (session && session.user) {
-        const emailEl = document.getElementById('admin-email');
-        if (emailEl) emailEl.textContent = session.user.email;
-      }
+      updateAdminAuthUI(session);
+    } else {
+      updateAdminAuthUI(null);
     }
   } catch (authErr) {
     console.warn('Auth session check note:', authErr);
+    updateAdminAuthUI(null);
   }
 
   // Load initial active tab data & statistics (URL anonim tanpa hash)
@@ -645,7 +702,7 @@ async function loadCounters() {
   // 5. Galeri Foto Count
   try {
     const { count: cG, data: dG } = await db.from('galeri').select('id', { count: 'exact' });
-    const countG = (cG !== null && cG !== undefined) ? cG : (dG ? dG.length : 4);
+    const countG = (cG !== null && cG !== undefined) ? cG : (dG ? dG.length : 0);
     const el1 = document.getElementById('stat-galeri');
     const el2 = document.getElementById('count-galeri');
     if (el1) el1.textContent = countG;
@@ -653,18 +710,29 @@ async function loadCounters() {
   } catch (e) {
     const el1 = document.getElementById('stat-galeri');
     const el2 = document.getElementById('count-galeri');
-    if (el1) el1.textContent = '4';
-    if (el2) el2.textContent = '4';
+    if (el1) el1.textContent = '0';
+    if (el2) el2.textContent = '0';
   }
 
-  // 6. Pesan Masuk Count
+  // 6. Pesan Masuk Count (only queried when admin session is active to avoid permission-denied console errors)
   try {
-    const { count: cM, data: dM } = await db.from('pesan').select('id', { count: 'exact' }).eq('dibaca', false);
-    const countM = (cM !== null && cM !== undefined) ? cM : (dM ? dM.length : 0);
+    let activeSession = _adminSession;
+    if (!activeSession && db?.auth?.getSession) {
+      const res = await db.auth.getSession();
+      activeSession = res?.data?.session || null;
+    }
     const el1 = document.getElementById('stat-pesan');
     const el2 = document.getElementById('count-pesan');
-    if (el1) el1.textContent = countM;
-    if (el2) el2.textContent = countM ? `${countM} baru` : '0';
+    if (!activeSession || !activeSession.user) {
+      if (el1) el1.textContent = '0';
+      if (el2) el2.textContent = '0';
+    } else {
+      const { count: cM, data: dM, error: errM } = await db.from('pesan').select('id', { count: 'exact' }).eq('dibaca', false);
+      if (errM) throw errM;
+      const countM = (cM !== null && cM !== undefined) ? cM : (dM ? dM.length : 0);
+      if (el1) el1.textContent = countM;
+      if (el2) el2.textContent = countM ? `${countM} baru` : '0';
+    }
   } catch (e) {
     const el1 = document.getElementById('stat-pesan');
     const el2 = document.getElementById('count-pesan');
@@ -925,7 +993,7 @@ function formatDbError(error, defaultMsg = 'Terjadi kesalahan pada database.') {
   if (!error) return defaultMsg;
   const msg = error.message || (typeof error === 'string' ? error : JSON.stringify(error));
   if (msg.includes('permission') || msg.includes('PERMISSION_DENIED') || msg.includes('JWT')) {
-    return 'Akses ditolak: penyimpanan database memerlukan login admin dan Firestore Rules.';
+    return 'Akses ditolak: klik tombol "Masuk Admin" di kanan atas untuk login dengan akun Firebase admin.';
   }
   if (msg.includes('Failed to fetch') || msg.includes('network') || msg.includes('NetworkError') || msg.includes('offline')) {
     return 'Koneksi terputus: gagal terhubung ke Firebase. Periksa koneksi internet Anda.';
@@ -1907,10 +1975,8 @@ async function loadGaleri() {
     let allItems = [];
     _galeriMap = {};
 
-    if (!error && data && data.length > 0) {
+    if (!error && Array.isArray(data)) {
       allItems = data;
-    } else {
-      allItems = DEFAULT_GALERI_FALLBACK;
     }
 
     allItems.forEach(r => { _galeriMap[r.id] = r; });
@@ -2353,11 +2419,8 @@ async function confirmDelete(table, id, desc, cb) {
 
 async function execDelete() {
   try {
-    let error = null;
-    if (!String(_deleteId).startsWith('default-')) {
-      const res = await db.from(_deleteTable).delete().eq('id', _deleteId);
-      error = res.error;
-    }
+    const res = await db.from(_deleteTable).delete().eq('id', _deleteId);
+    const error = res.error;
 
     if (error) throw error;
 
@@ -2385,6 +2448,27 @@ async function loadPesan() {
   if (!container) return;
   container.innerHTML = '<div class="empty-state"><p>Memuat daftar pesan masuk…</p></div>';
 
+  let activeSession = _adminSession;
+  try {
+    if (!activeSession && db?.auth?.getSession) {
+      const authRes = await db.auth.getSession();
+      activeSession = authRes?.data?.session || null;
+      if (activeSession) updateAdminAuthUI(activeSession);
+    }
+  } catch (e) {}
+
+  if (!activeSession || !activeSession.user) {
+    container.innerHTML = `
+      <div class="empty-state" style="max-width:460px;margin:0 auto;">
+        <p style="font-weight:700;font-size:1rem;color:var(--ink);margin-bottom:6px">Login Admin Diperlukan</p>
+        <p style="font-size:0.84rem;color:var(--ink-soft);line-height:1.6;">
+          Pesan masuk berisi nama, email, dan nomor kontak pengirim sehingga dilindungi oleh aturan keamanan Firestore. Masuk terlebih dahulu sebagai Admin untuk membacanya.
+        </p>
+        <button type="button" class="btn btn-primary btn-sm" style="margin-top:14px" onclick="openAdminLoginModal()">Masuk Admin</button>
+      </div>`;
+    return;
+  }
+
   try {
     const { data, error } = await db.from('pesan').select('*').order('created_at', { ascending: false });
     if (error) throw error;
@@ -2393,10 +2477,16 @@ async function loadPesan() {
     renderPesanView(_pesanList);
   } catch (err) {
     console.error('Load pesan error:', err);
+    const errMsg = String(err?.message || '');
+    const isPerm = errMsg.toLowerCase().includes('permission') || errMsg.includes('PERMISSION_DENIED');
     container.innerHTML = `
-      <div class="empty-state">
-        <p style="color:var(--danger)">Gagal memuat pesan masuk: ${escapeHtml(err.message || 'Tabel belum tersedia')}</p>
-        <p style="font-size:0.8rem;color:var(--ink-soft);margin-top:8px">Pastikan koneksi Firebase dan Firestore Rules untuk koleksi <code>pesan</code> sudah aktif.</p>
+      <div class="empty-state" style="max-width:480px;margin:0 auto;">
+        <p style="color:var(--danger);font-weight:700">Gagal memuat pesan masuk: ${escapeHtml(errMsg || 'Akses ditolak')}</p>
+        <p style="font-size:0.82rem;color:var(--ink-soft);margin-top:8px;line-height:1.6">
+          ${isPerm
+            ? 'Anda sudah login, namun aturan Firestore untuk koleksi <code>pesan</code> belum mengizinkan baca bagi admin. Pastikan Rules di Firebase Console mengizinkan <code>allow read, update, delete: if request.auth != null;</code> lalu klik Publish.'
+            : 'Pastikan koneksi Firebase Anda aktif dan coba muat ulang.'}
+        </p>
         <button class="btn btn-ghost btn-sm" style="margin-top:12px" onclick="loadPesan()">Coba Lagi</button>
       </div>`;
   }
@@ -2589,6 +2679,8 @@ async function seedInitialDataToFirestore() {
 window.seedInitialDataToFirestore = seedInitialDataToFirestore;
 window.openFirebaseConfigModal = openFirebaseConfigModal;
 window.saveFirebaseConfigForm = saveFirebaseConfigForm;
+window.openAdminLoginModal = openAdminLoginModal;
+window.submitAdminLogin = submitAdminLogin;
 
 // Expose all dashboard functions safely to window
 const safeExports = {

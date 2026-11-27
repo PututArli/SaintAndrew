@@ -934,11 +934,21 @@ function renderProfileLeaderList(items) {
 function applyHomeSiteContent(content) {
     const home = content?.home || {};
     const hero = home.hero || {};
+    const lines = Array.isArray(hero.titleLines) ? hero.titleLines.filter(Boolean) : [];
 
     setTextContentById('hero-badge', hero.badge);
-    setTextContentById('hero-line-1', hero.titleLines?.[0]);
-    setTextContentById('hero-line-2', hero.titleLines?.[1]);
-    setTextContentById('hero-line-3', hero.titleLines?.[2]);
+    if (lines[0]) setTextContentById('hero-line-1', lines[0]);
+    if (lines[1]) setTextContentById('hero-line-2', lines[1]);
+    const line3El = document.getElementById('hero-line-3');
+    if (line3El) {
+        if (lines[2]) {
+            line3El.innerHTML = String(lines[2]);
+            line3El.style.display = '';
+        } else {
+            line3El.innerHTML = '';
+            line3El.style.display = 'none';
+        }
+    }
     setTextContentById('hero-subtitle', hero.subtitle);
     setTextContentById('hero-cta-primary-text', hero.primaryCta?.text);
     setAttrById('hero-cta-primary', 'href', hero.primaryCta?.href);
@@ -1246,43 +1256,87 @@ document.addEventListener('keydown', (e) => {
     card.click();
 });
 
-document.addEventListener('DOMContentLoaded', async () => {
-    await syncStasiFromSupabase();
-    await syncHomeScheduleFromSupabase();
-    await refreshSiteContentOnPage();
+function revealPassedElements() {
+    const targets = document.querySelectorAll('.reveal:not(.visible), .reveal-left:not(.visible), .reveal-right:not(.visible)');
+    if (!targets.length) return;
+    const thresholdY = window.innerHeight * 1.15;
+    targets.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= thresholdY) {
+            el.classList.add('visible');
+            if (window._saRevealObserver) {
+                try { window._saRevealObserver.unobserve(el); } catch (e) {}
+            }
+        }
+    });
+}
 
+function setupRevealObserver() {
+    const targets = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    if (!targets.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+        targets.forEach(el => el.classList.add('visible'));
+        return;
+    }
+
+    document.documentElement.classList.add('js-reveal-ready');
+
+    if (!window._saRevealObserver) {
+        window._saRevealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    window._saRevealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.02, rootMargin: '0px 0px 80px 0px' });
+    }
+
+    if (!window._saRevealScrollBound) {
+        window._saRevealScrollBound = true;
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                revealPassedElements();
+                ticking = false;
+            });
+        }, { passive: true });
+    }
+
+    revealPassedElements();
+    document.querySelectorAll('.reveal:not(.visible), .reveal-left:not(.visible), .reveal-right:not(.visible)').forEach(el => {
+        window._saRevealObserver.observe(el);
+    });
+}
+window.observeReveals = setupRevealObserver;
+
+document.addEventListener('DOMContentLoaded', async () => {
+    setupRevealObserver();
     ensureScrollTopInDOM();
     setupGalleryClicks();
     if (typeof setupTouchTapForScrollContainers === 'function') {
         setupTouchTapForScrollContainers();
     }
     setupFilters();
-
-    if ('IntersectionObserver' in window) {
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.06, rootMargin: '0px 0px -16px 0px' });
-
-        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight) {
-                el.classList.add('visible');
-            } else {
-                revealObserver.observe(el);
-            }
-        });
-    } else {
-        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
-            el.classList.add('visible');
-        });
-    }
-
     updateGreetings();
+
+    setTimeout(() => {
+        document.querySelectorAll('.reveal:not(.visible), .reveal-left:not(.visible), .reveal-right:not(.visible)').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 1.5) el.classList.add('visible');
+        });
+    }, 350);
+
+    await Promise.allSettled([
+        syncStasiFromSupabase(),
+        syncHomeScheduleFromSupabase(),
+        refreshSiteContentOnPage()
+    ]);
+
+    setupRevealObserver();
 
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {

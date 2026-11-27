@@ -1,30 +1,31 @@
-/* Warm Editorial Sanctuary tokens — Cream, Obsidian, Aged Brass */
+/* Warm Architectural Sanctuary tokens — Alabaster, Sandstone, Espresso Ink, Liturgical Bronze */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --ink:          #181614;
-  --ink-soft:     #4A453E;
-  --ink-muted:    #665F56;
-  --stone:        #665F56;
+  --ink:          #1C1917;
+  --ink-soft:     #44403C;
+  --ink-muted:    #57534E;
+  --stone:        #57534E;
 
-  --bg:           #F6F3EC;
-  --bg-alt:       #ECE7DC;
+  --bg:           #FAF8F5;
+  --bg-alt:       #F2EDE4;
   --surface:      #FFFFFF;
-  --surface-alt:  #FAF8F4;
+  --surface-alt:  #FBF9F5;
+  --surface-warm: #EDE5D5;
 
-  --gold:         #855E08;
-  --gold-bright:  #C89B3C;
+  --gold:         #7C530A;
+  --gold-bright:  #B8860B;
   --gold-light:   #E5C158;
   --gold-pale:    #F3E8CE;
-  --gold-muted:   rgba(133, 94, 8, 0.10);
+  --gold-muted:   rgba(124, 83, 10, 0.10);
 
-  --charcoal:     #181614;
-  --slate:        #2F2B27;
+  --charcoal:     #1C1917;
+  --slate:        #332E2A;
   --danger:       #B91C1C;
   --success:      #047857;
 
-  --border:       rgba(24, 22, 20, 0.09);
-  --border-dark:  rgba(24, 22, 20, 0.18);
+  --border:       rgba(28, 25, 23, 0.09);
+  --border-dark:  rgba(28, 25, 23, 0.22);
 
   --shadow-xs:    0 1px 3px rgba(24, 22, 20, 0.05);
   --shadow-sm:    0 4px 16px rgba(24, 22, 20, 0.06);

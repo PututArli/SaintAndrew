@@ -19,7 +19,7 @@ class ModernFooter extends HTMLElement {
                 </div>
               </div>
               <p class="text-sm leading-relaxed" id="footer-description" style="color:rgba(246,243,236,0.78);max-width:30ch">
-                Melayani umat dengan penuh kasih, membangun persaudaraan sejati, dan menghidupi sabda Tuhan.
+                Pusat pelayanan sakramen, perayaan Ekaristi, dan persekutuan umat Katolik di Jati Agung, Lampung Selatan.
               </p>
               <div class="flex gap-3 mt-5">
                 <a href="https://www.instagram.com/omk_parokimargaagung?igsh=MW4wODZ0dTRjZGkwZA==" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Instagram OMK Paroki Margo Agung" id="footer-instagram">
@@ -101,12 +101,12 @@ class ModernFooter extends HTMLElement {
             <form id="secretLoginForm" class="space-y-4" autocomplete="off">
               <div>
                 <label for="secretEmail" class="block text-xs font-semibold mb-1.5" style="color:var(--ink)">Email</label>
-                <input id="secretEmail" type="email" required placeholder="admin@paroki.com" class="form-input">
+                <input id="secretEmail" type="email" autocomplete="username" required placeholder="admin@paroki.com" class="form-input">
               </div>
 
               <div>
                 <label for="secretPassword" class="block text-xs font-semibold mb-1.5" style="color:var(--ink)">Kata Sandi</label>
-                <input id="secretPassword" type="password" required placeholder="Masukkan kata sandi" class="form-input">
+                <input id="secretPassword" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi" class="form-input">
               </div>
 
               <button id="secretSubmitBtn" type="submit" class="btn-primary w-full justify-center">
@@ -130,7 +130,7 @@ class ModernFooter extends HTMLElement {
         </div>
       </div>
 
-      <div id="adminQuickPill" class="fixed bottom-[5.5rem] left-3 md:bottom-5 md:left-6 z-[9990] hidden items-center gap-2 px-3.5 py-2 rounded-full shadow-xl" style="background:#181614;border:1px solid rgba(229,193,88,0.4)">
+      <div id="adminQuickPill" class="fixed bottom-5 left-4 md:bottom-5 md:left-6 z-[9990] hidden items-center gap-2 px-3.5 py-2 rounded-full shadow-xl" style="background:#1C1917;border:1px solid rgba(229,193,88,0.4)">
         <span class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0" aria-hidden="true"></span>
         <a href="admin/dashboard.html" class="text-xs font-semibold text-white hover:text-[#E5C158] transition-colors">
           Mode Admin <span class="text-white/75 font-normal hidden sm:inline">| Buka Dashboard</span>

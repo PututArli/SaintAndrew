@@ -17,11 +17,16 @@ node_modules/
 dist/
 build/
 
-# Temp files
+# Temp & QA artifacts
 *.tmp
 *.log
 *.bak
 ~$*
+.playwright-mcp/
+
+# Local docs not required for live publish
+DESIGN.md
+FIREBASE-SETUP.md
 
 # Environment files
 .env
