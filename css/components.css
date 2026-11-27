@@ -352,11 +352,9 @@ aesthetic-divider {
 }
 
 #gallery-container,
-#home-stasi-container,
 .overflow-x-auto {
   overflow-x: auto;
   overflow-y: hidden;
-  overscroll-behavior-y: none;
   touch-action: pan-x pan-y;
 }
 
