@@ -547,6 +547,19 @@ function openLightbox(src, alt, customData = null) {
     _isLightboxOpening = true;
     setTimeout(() => { _isLightboxOpening = false; }, 400);
 
+    const openStasiModalEl = document.getElementById('stasiModal');
+    if (openStasiModalEl && openStasiModalEl.style.display !== 'none') {
+        closeStasiModal(true);
+    }
+
+    const openDrawer = document.getElementById('mobile-nav-drawer');
+    if (openDrawer && openDrawer.classList.contains('open')) {
+        openDrawer.classList.remove('open');
+        openDrawer.setAttribute('aria-hidden', 'true');
+        document.getElementById('mobile-drawer-backdrop')?.classList.remove('open');
+        document.getElementById('mobile-menu-toggle')?.setAttribute('aria-expanded', 'false');
+    }
+
     const lb = ensureLightboxInDOM();
     if (customData && customData.single) {
         lightboxImages = [{

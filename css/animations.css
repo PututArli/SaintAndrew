@@ -70,7 +70,7 @@ body.modal-open {
 #lightbox {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 100050;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -104,7 +104,7 @@ body.modal-open {
 #lightbox .lb-prev,
 #lightbox .lb-next {
   position: fixed;
-  z-index: 10000;
+  z-index: 100060;
   width: 44px;
   height: 44px;
   border-radius: 50%;
